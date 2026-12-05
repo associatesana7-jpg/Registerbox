@@ -1,3 +1,4 @@
+import { searchDemandGuides } from './search-demand-guides';
 import { businessGuides } from './business-guides';
 import { gstFoodGuides } from './gst-food-guides';
 import { startupGuides } from './startup-guides';
@@ -12,7 +13,8 @@ import { gstExplainedGuide } from './gst-explained-guide';
 export type { BlogArticle } from './types';
 export const blogPublishedAt = '2026-10-20';
 export const blogDateLabel = '20 October 2026';
-export const blogArticles: BlogArticle[] = [...gstExplainedGuide, ...ecommerceGstGuide, ...fastGstGuide, ...gstr3bProcessGuide, ...directorEmployerGuides, ...shopProcessGuide, ...startupGuides, ...payrollFoodGuides, ...gstFoodGuides, ...businessGuides];
+const existingArticles: BlogArticle[] = [...gstExplainedGuide, ...ecommerceGstGuide, ...fastGstGuide, ...gstr3bProcessGuide, ...directorEmployerGuides, ...shopProcessGuide, ...startupGuides, ...payrollFoodGuides, ...gstFoodGuides, ...businessGuides];
+export const blogArticles: BlogArticle[] = [...searchDemandGuides, ...existingArticles.filter(article => !searchDemandGuides.some(update => update.slug === article.slug))];
 export function blogArticleDate(article: BlogArticle) { return article.publishedAt || blogPublishedAt; }
 export function blogArticleModifiedDate(article: BlogArticle) { return article.modifiedAt || blogArticleDate(article); }
 export function blogArticleDateLabel(article: BlogArticle) { return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${blogArticleDate(article)}T00:00:00Z`)); }

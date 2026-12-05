@@ -1,0 +1,142 @@
+{
+  "checkedAt": "2026-12-05",
+  "authorityPolicy": "Acts, rules and effective notifications take priority over FAQs and old portal labels. Third-party-hosted Gazette copies are explicitly labelled. No professional reviewer is claimed.",
+  "sources": {
+    "gst-form": {
+      "title": "CBIC: GST REG-01 instructions; no government application fee",
+      "url": "https://cbic-gst.gov.in/pdf/24092021-CGST-Rules-2017-Part-B-Forms.pdf"
+    },
+    "gst-apply": {
+      "title": "GST portal: applying for normal taxpayer registration",
+      "url": "https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm"
+    },
+    "gst-current": {
+      "title": "GSTN: November 2026 changes to GST REG-01",
+      "url": "https://cgstcustvmzone.gov.in/advisory-on-important-changes-in-form-gst-reg-01-for-gst-registration/"
+    },
+    "gst-docs": {
+      "title": "Karnataka Commercial Taxes: CBIC Circular 257/03/2026-GST and state adoption",
+      "url": "https://gst.karnataka.gov.in/Documents/CIRCULARS/SCN257311026.pdf"
+    },
+    "gst-s22": {
+      "title": "CBIC: CGST Act section 22, persons liable for registration",
+      "url": "https://taxinformation.cbic.gov.in/content-page/explore-act/1000291/1000001"
+    },
+    "gst-interstate": {
+      "title": "CBIC: Notification 10/2017-Integrated Tax, inter-State service suppliers",
+      "url": "https://cbic-gst.gov.in/hindi/pdf/integrated-tax/10_2017_IT.pdf"
+    },
+    "gst-law": {
+      "title": "India Code: Central Goods and Services Tax Act, 2017",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15689/1/a2017-12.pdf"
+    },
+    "gst-3b": {
+      "title": "GST portal: preparing, paying and filing GSTR-3B",
+      "url": "https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm"
+    },
+    "gst-nil": {
+      "title": "GST portal: GSTR-3B nil return eligibility and filing",
+      "url": "https://tutorial.gst.gov.in/userguide/returns/GSTR3B_-_File_Nil_Return.htm"
+    },
+    "gst-1": {
+      "title": "GST portal: GSTR-1 preparation and filing",
+      "url": "https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm"
+    },
+    "gst-fee": {
+      "title": "Government of India: late-fee rationalisation for GSTR-1 and GSTR-3B",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1722578&lang=2&reg=48&s=08"
+    },
+    "fssai-order": {
+      "title": "FSSAI: revised turnover threshold order, 13 March 2026",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf"
+    },
+    "fssai-faq": {
+      "title": "FSSAI: licensing reform FAQs, 27 March 2026",
+      "url": "https://fssai.gov.in/docs/whatsnew/advisories-orders/69c6a23234827order_27032026.pdf"
+    },
+    "fssai-rules": {
+      "title": "FSSAI: consolidated licensing regulations, version III, 4 December 2026",
+      "url": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Licensing_Registration_Version_III_04_12_2026.pdf"
+    },
+    "foscos": {
+      "title": "FSSAI: official FoSCoS application and status portal",
+      "url": "https://foscos.fssai.gov.in/"
+    },
+    "mca-spice": {
+      "title": "MCA: SPICe+ and linked filings FAQs",
+      "url": "https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html"
+    },
+    "mca-v3": {
+      "title": "MCA: incorporation FAQs and fee explanations",
+      "url": "https://www.mca.gov.in/Ministry/pdf/SPICe%2Band_linked_filings_FAQs_V3_13%20Jan_2022_updated.pdf"
+    },
+    "companies": {
+      "title": "India Code: Companies Act, 2013",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf"
+    },
+    "llp": {
+      "title": "India Code: Limited Liability Partnership Act, 2008",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2023/1/A2009-06.pdf"
+    },
+    "it-llp": {
+      "title": "Income Tax Department: LLP tax rates for AY 2026-27",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/partnership-firm-llp"
+    },
+    "it-company": {
+      "title": "Income Tax Department: domestic company taxation",
+      "url": "https://www.incometaxindia.gov.in/en/domestic-company"
+    },
+    "ka-fees": {
+      "title": "India Code: Karnataka Gazette, revised Shops Act fee Schedule I, 1 January 2025",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_KA_71_593_00001_08_1551352964205&filename=shops_and_commercial_rules_2024-6-7_%281%29.pdf&type=rule"
+    },
+    "ka-act": {
+      "title": "India Code: Karnataka Shops and Commercial Establishments Act and rules",
+      "url": "https://www.indiacode.nic.in/handle/123456789/7609"
+    },
+    "ka-2026": {
+      "title": "Karnataka Gazette 893: Act 38 of 2026, 4 September 2026 (official text, third-party-hosted copy)",
+      "url": "https://vishaalconsultancy.com/Gazette_notification.pdf"
+    },
+    "ka-gazette": {
+      "title": "Government of Karnataka: official Gazette archive",
+      "url": "https://erajyapatra.karnataka.gov.in/"
+    },
+    "ka-portal": {
+      "title": "Karnataka Labour Department: official e-Karmika portal",
+      "url": "https://ekarmika.karnataka.gov.in/"
+    },
+    "udyam": {
+      "title": "Ministry of MSME: official free Udyam registration portal",
+      "url": "https://udyamregistration.gov.in/"
+    },
+    "udyam-print": {
+      "title": "Ministry of MSME: print your Udyam certificate",
+      "url": "https://udyamregistration.gov.in/PrintUdyamCertificate.aspx"
+    },
+    "udyam-verify": {
+      "title": "Ministry of MSME: verify Udyam registration",
+      "url": "https://udyamregistration.gov.in/Udyam_Verify.aspx"
+    },
+    "udyam-info": {
+      "title": "Ministry of MSME: information to know before registering",
+      "url": "https://udyamregistration.gov.in/Important.aspx"
+    },
+    "annual-exempt": {
+      "title": "CBIC Notification 15/2025-Central Tax: annual-return exemption from FY 2024-25 onwards",
+      "url": "https://gst.karnataka.gov.in/Documents/NOTIFICATIONS/CTN1519092025.pdf"
+    },
+    "annual-rule": {
+      "title": "CBIC Notification 30/2021-Central Tax: substituted rule 80, annual returns and GSTR-9C",
+      "url": "https://cbic-gst.gov.in/pdf/central-tax/notfctn-30-central-tax-english-2021.pdf"
+    },
+    "annual-manual": {
+      "title": "GST portal: GSTR-9 filing manual",
+      "url": "https://tutorial.gst.gov.in/userguide/returns/Manual_gstr9.htm"
+    },
+    "annual-faq": {
+      "title": "GST portal: GSTR-9 FAQs and reporting checks",
+      "url": "https://tutorial.gst.gov.in/userguide/returns/FAQs_gstr9.htm"
+    }
+  }
+}

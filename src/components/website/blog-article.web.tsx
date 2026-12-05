@@ -9,6 +9,7 @@ import { BlogVideoPlayer } from './blog-video.web';
 import { blogVideos } from '@/data/blog-video';
 import { BlogCard, BlogFooter, BlogHeader, blogCategoryLabel } from './blog-chrome.web';
 import { Seo, siteUrl } from './seo.web';
+import { publicServices } from './service-pages';
 import './blog.css';
 import './blog-answer-first.css';
 import './blog-watch.css';
@@ -92,6 +93,13 @@ export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string;
               const guide = localizedArticle(target, locale);
               return guide ? <p className="rbg-context-link" key={target}><Link href={blogPath(locale, target) as Href}>{guide.title} →</Link></p> : null;
             })}
+            {section.internalLinks?.length ? <ul className="rbg-internal-links">{section.internalLinks.map(destination => {
+              const linked = destination.startsWith('/blog/') ? localizedArticle(destination.slice(6), locale) : undefined;
+              const href = linked ? blogPath(locale, linked.slug) : destination;
+              const serviceTitle = locale === 'en' ? publicServices.find(service => `/services/${service.slug}` === destination)?.title : undefined;
+              const label = linked?.title || serviceTitle || blogUi(locale, destination === '/contact' ? 'askUs' : destination === '/gst' ? 'openGst' : 'serviceDetails');
+              return <li key={destination}><Link href={href as Href}>{label} ↗</Link></li>;
+            })}</ul> : null}
             {section.sourceIds?.length ? <p className="rbg-citations">{blogUi(locale, 'sources')} {section.sourceIds.map(id => {
               const source = article.sources.find(item => item.id === id);
               return source ? <a key={id} href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a> : null;

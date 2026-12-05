@@ -52,7 +52,7 @@ function readPage(file) {
   return result;
 }
 function publicPath(pathname) {
-  return pathname === '/' || /^\/(?:blog|[a-z]{2,3}(?:-[A-Za-z]+)?\/blog|services|watch)(?:\/|$)/.test(pathname) || /^\/(?:contact|policies|privacy|delete-account)\/?$/.test(pathname);
+  return pathname === '/' || /^\/(?:blog|[a-z]{2,3}(?:-[A-Za-z]+)?\/blog|services|tools|watch)(?:\/|$)/.test(pathname) || /^\/(?:contact|policies|privacy|delete-account)\/?$/.test(pathname);
 }
 function auditLink(raw, base, context, { asset = false, navigation = false } = {}) {
   checkedLinks += 1;

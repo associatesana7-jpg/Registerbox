@@ -1,0 +1,119 @@
+[
+  {
+    "key": "costs-founders",
+    "prompt": "Use case: illustration-story. Asset type: RegisterBox editorial blog cover, 3:2 landscape. Use the supplied existing RegisterBox image as a STYLE AND CHARACTER REFERENCE. Match its painterly editorial linework, subtle paper grain, warm cream light, royal-blue and navy palette, muted terracotta accents, grounded Indian small-business setting. Retain recognizable appearance and clothing of the reference character(s). New composition for the requested scene. No readable words, numerals, letters, logos, seals, certificates, watermarks or app screenshots; all papers and screens use abstract unlettered shapes. This is an editorial illustration, not a customer photograph or proof of government approval. The same two Indian founders comparing a simple business setup budget at their desk in Bengaluru. A modest storefront model, two clearly separate small stacks of unmarked papers, calculator, blue folders. Friendly practical discussion, small Bengaluru skyline through window, uncluttered wide composition.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/costs-founders-1200.webp",
+      "public/images/blog/costs-founders-640.webp"
+    ]
+  },
+  {
+    "key": "filing-records",
+    "prompt": "Use case: illustration-story. Asset type: RegisterBox editorial blog cover, 3:2 landscape. Use the supplied existing RegisterBox image as a STYLE AND CHARACTER REFERENCE. Match its painterly editorial linework, subtle paper grain, warm cream light, royal-blue and navy palette, muted terracotta accents, grounded Indian small-business setting. Retain recognizable appearance and clothing of the reference character(s). New composition for the requested scene. No readable words, numerals, letters, logos, seals, certificates, watermarks or app screenshots; all papers and screens use abstract unlettered shapes. This is an editorial illustration, not a customer photograph or proof of government approval. The same Indian business owner in blue shirt carefully comparing two sets of invoices with a bookkeeper at a bright desk. A calculator, neatly separated blue and cream folders, an abstract calendar without any numbers, laptop showing only abstract unlettered rows. Calm, thoughtful reconciliation of business records.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/filing-records-1200.webp",
+      "public/images/blog/filing-records-640.webp"
+    ]
+  },
+  {
+    "key": "food-licence",
+    "prompt": "Use case: illustration-story. Asset type: RegisterBox editorial blog cover, 3:2 landscape. Use the supplied existing RegisterBox image as a STYLE AND CHARACTER REFERENCE. Match its painterly editorial linework, subtle paper grain, warm cream light, royal-blue and navy palette, muted terracotta accents, grounded Indian small-business setting. Retain recognizable appearance and clothing of the reference character(s). New composition for the requested scene. No readable words, numerals, letters, logos, seals, certificates, watermarks or app screenshots; all papers and screens use abstract unlettered shapes. This is an editorial illustration, not a customer photograph or proof of government approval. The same woman food entrepreneur with curled tied black hair, blue apron and cream-blue floral kurta in her home kitchen, pausing to review unmarked application papers on a clean side counter beside a closed laptop and takeaway boxes. Clean covered food trays and blue cabinets, calm practical paperwork moment, no food handling and paperwork touching each other.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/food-licence-1200.webp",
+      "public/images/blog/food-licence-640.webp"
+    ]
+  },
+  {
+    "key": "gst-address",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. A young Indian freelancer working at a compact home-office desk in an apartment, looking at a plain key and a simple unmarked home floor plan; cream wall and blue shelving. Wide view clearly emphasizes a genuine home workspace, no borrowed storefront model. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/gst-address-1200.webp",
+      "public/images/blog/gst-address-640.webp"
+    ]
+  },
+  {
+    "key": "gst-timeline",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. An Indian shop owner checking an abstract wall calendar with blank squares beside a laptop and a small stack of application papers. Different standing side-profile composition beside a window, no clock numerals, a simple round unnumbered clock. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/gst-timeline-1200.webp",
+      "public/images/blog/gst-timeline-640.webp"
+    ]
+  },
+  {
+    "key": "freelancer-gst",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. An Indian woman freelance designer wearing a muted terracotta top, working alone with a blue laptop and a pen tablet in a modest Bengaluru studio. A small plant and unmarked invoice envelope. Focus on independent service work, original composition and character. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/freelancer-gst-1200.webp",
+      "public/images/blog/freelancer-gst-640.webp"
+    ]
+  },
+  {
+    "key": "nil-return",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. An Indian shopkeeper in a small quiet blue-shuttered shop carefully checking an empty sales ledger and unused receipt pad at a counter. Zero customer activity conveyed visually without zeros or words, calm clear daylight. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/nil-return-1200.webp",
+      "public/images/blog/nil-return-640.webp"
+    ]
+  },
+  {
+    "key": "home-food",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. An Indian home baker wearing a blue apron carefully arranging cupcakes and a closed cake box on a clean cream kitchen counter, application folder on a separate dry shelf. A different character with a single long braid, oven and blue cupboards. No words. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/home-food-1200.webp",
+      "public/images/blog/home-food-640.webp"
+    ]
+  },
+  {
+    "key": "llp-company",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. Two Indian business partners at a meeting table comparing two different abstract organization models made of plain wooden blocks, one small pair linked together and one larger branching arrangement, blue folders and cream background. Thoughtful comparison, not a claim of financial returns. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/llp-company-1200.webp",
+      "public/images/blog/llp-company-640.webp"
+    ]
+  },
+  {
+    "key": "shop-karnataka",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. An Indian woman opening a small neighbourhood stationery shop in Bengaluru, blue awning, shelves of plain books, keys and unmarked paperwork on a counter, another worker arranging stock. Street-facing wide composition, no readable signage. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/shop-karnataka-1200.webp",
+      "public/images/blog/shop-karnataka-640.webp"
+    ]
+  },
+  {
+    "key": "udyam-certificate",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. An Indian craft business owner in a small workshop checking an unlettered digital document on a blue laptop, finished handmade baskets and packaging in the background. A plain blue folder beside laptop. No official certificate, seal or emblem. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/udyam-certificate-1200.webp",
+      "public/images/blog/udyam-certificate-640.webp"
+    ]
+  },
+  {
+    "key": "annual-gst",
+    "prompt": "Use case: illustration-story. Asset type: unique 3:2 landscape editorial cover for a RegisterBox blog. Reference image is STYLE ONLY: match its sophisticated painterly Indian editorial illustration, warm cream and royal-blue/ink-navy palette, muted terracotta, subtle paper grain and natural light. Make a distinctly different scene, camera composition, props and character arrangement from the reference and all other covers. Overhead editorial view of two Indian business owners' hands reconciling a full year's neatly separated invoice folders, ledger, calculator, laptop and plain unnumbered calendar sheets on a warm wooden table. Distinct top-down composition, only abstract shapes on papers. No text, letters, digits, words, logos, watermarks, approval marks, government seals or readable screen content. Not a real customer photograph or app screenshot.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/annual-gst-1200.webp",
+      "public/images/blog/annual-gst-640.webp"
+    ]
+  },
+  {
+    "key": "company-cost",
+    "prompt": "Use case: illustration-story. Unique 3:2 RegisterBox editorial blog cover about company incorporation cost in Bengaluru. Reference image is STYLE ONLY: painterly Indian editorial illustration, warm cream, royal blue, navy and muted orange, paper texture. A different original scene: Indian woman founder and male adviser standing at a tall office worktable, arranging plain company folders, a blue digital-signature USB token and a small abstract building model; calculator beside a closed laptop. Wider architectural view with Bengaluru city hints, different camera and poses from the reference. No writing, letters, numerals, logos, official seals, certificates or watermarks. Editorial illustration only, not a customer photo.",
+    "mode": "built-in image_gen",
+    "outputs": [
+      "public/images/blog/company-cost-1200.webp",
+      "public/images/blog/company-cost-640.webp"
+    ]
+  }
+]

@@ -13,10 +13,10 @@ export type BlogArticle = {
   publishedAt?: string;
   modifiedAt?: string;
   reviewedAt?: string;
-  image: 'formation' | 'food' | 'records' | 'gstr3b-process' | 'dir3-kyc' | 'esic-employer' | 'shop-registration' | 'fast-gst-registration' | 'ecommerce-gst-november-2026';
+  image: 'formation' | 'food' | 'records' | 'gstr3b-process' | 'dir3-kyc' | 'esic-employer' | 'shop-registration' | 'fast-gst-registration' | 'ecommerce-gst-november-2026' | 'costs-founders' | 'gst-address' | 'gst-timeline' | 'freelancer-gst' | 'filing-records' | 'nil-return' | 'home-food' | 'company-cost' | 'llp-company' | 'shop-karnataka' | 'udyam-certificate' | 'annual-gst' | 'food-licence';
   imageAlt: string;
   intro: string[];
-  sections: { id: string; heading: string; paragraphs: string[]; bullets?: string[]; sourceIds?: string[]; relatedSlugs?: string[] }[];
+  sections: { id: string; heading: string; paragraphs: string[]; bullets?: string[]; sourceIds?: string[]; relatedSlugs?: string[]; internalLinks?: string[] }[];
   faqs: { question: string; answer: string }[];
   sources: { id: string; title: string; url: string }[];
   searchQuestions: string[];

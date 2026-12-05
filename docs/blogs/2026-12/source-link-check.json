@@ -1,0 +1,219 @@
+{
+  "checkedAt": "2026-12-05",
+  "note": "HTTP reachability is not legal verification. Access blocks are inconclusive, not proof of a broken URL. Sources were separately researched in browser search.",
+  "results": [
+    {
+      "url": "https://cbic-gst.gov.in/hindi/pdf/integrated-tax/10_2017_IT.pdf",
+      "status": 200,
+      "finalUrl": "https://cbic-gst.gov.in/hindi/pdf/integrated-tax/10_2017_IT.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://cbic-gst.gov.in/pdf/24092021-CGST-Rules-2017-Part-B-Forms.pdf",
+      "status": 200,
+      "finalUrl": "https://cbic-gst.gov.in/pdf/24092021-CGST-Rules-2017-Part-B-Forms.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://cbic-gst.gov.in/pdf/central-tax/notfctn-30-central-tax-english-2021.pdf",
+      "status": 200,
+      "finalUrl": "https://cbic-gst.gov.in/pdf/central-tax/notfctn-30-central-tax-english-2021.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://cgstcustvmzone.gov.in/advisory-on-important-changes-in-form-gst-reg-01-for-gst-registration/",
+      "status": 200,
+      "finalUrl": "https://cgstcustvmzone.gov.in/advisory-on-important-changes-in-form-gst-reg-01-for-gst-registration/",
+      "contentType": "text/html; charset=UTF-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://erajyapatra.karnataka.gov.in/",
+      "status": 200,
+      "finalUrl": "https://erajyapatra.karnataka.gov.in/(S(35vc0niagepvfrmuzutiagge))/default.aspx?AcceptsCookies=no",
+      "contentType": "text/html; charset=utf-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://foscos.fssai.gov.in/",
+      "status": 200,
+      "finalUrl": "https://foscos.fssai.gov.in/",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://fssai.gov.in/docs/whatsnew/advisories-orders/69c6a23234827order_27032026.pdf",
+      "status": 200,
+      "finalUrl": "https://fssai.gov.in/docs/whatsnew/advisories-orders/69c6a23234827order_27032026.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://gst.karnataka.gov.in/Documents/CIRCULARS/SCN257311026.pdf",
+      "status": 200,
+      "finalUrl": "https://gst.karnataka.gov.in/Documents/CIRCULARS/SCN257311026.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://gst.karnataka.gov.in/Documents/NOTIFICATIONS/CTN1519092025.pdf",
+      "status": 200,
+      "finalUrl": "https://gst.karnataka.gov.in/Documents/NOTIFICATIONS/CTN1519092025.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://taxinformation.cbic.gov.in/content-page/explore-act/1000291/1000001",
+      "result": "network-inconclusive",
+      "error": "URLError"
+    },
+    {
+      "url": "https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm",
+      "status": 200,
+      "finalUrl": "https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm",
+      "status": 200,
+      "finalUrl": "https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm",
+      "status": 200,
+      "finalUrl": "https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://tutorial.gst.gov.in/userguide/returns/FAQs_gstr9.htm",
+      "status": 200,
+      "finalUrl": "https://tutorial.gst.gov.in/userguide/returns/FAQs_gstr9.htm",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://tutorial.gst.gov.in/userguide/returns/GSTR3B_-_File_Nil_Return.htm",
+      "status": 200,
+      "finalUrl": "https://tutorial.gst.gov.in/userguide/returns/GSTR3B_-_File_Nil_Return.htm",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://tutorial.gst.gov.in/userguide/returns/Manual_gstr9.htm",
+      "status": 200,
+      "finalUrl": "https://tutorial.gst.gov.in/userguide/returns/Manual_gstr9.htm",
+      "contentType": "text/html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://udyamregistration.gov.in/",
+      "status": 200,
+      "finalUrl": "https://udyamregistration.gov.in/",
+      "contentType": "text/html; charset=utf-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://udyamregistration.gov.in/Important.aspx",
+      "status": 200,
+      "finalUrl": "https://udyamregistration.gov.in/Important.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://udyamregistration.gov.in/PrintUdyamCertificate.aspx",
+      "status": 200,
+      "finalUrl": "https://udyamregistration.gov.in/Udyam_Login.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://udyamregistration.gov.in/Udyam_Verify.aspx",
+      "status": 200,
+      "finalUrl": "https://udyamregistration.gov.in/Default.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_KA_71_593_00001_08_1551352964205&filename=shops_and_commercial_rules_2024-6-7_%281%29.pdf&type=rule",
+      "result": "network-inconclusive",
+      "error": "URLError"
+    },
+    {
+      "url": "https://vishaalconsultancy.com/Gazette_notification.pdf",
+      "status": 200,
+      "finalUrl": "https://vishaalconsultancy.com/Gazette_notification.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
+      "status": 200,
+      "finalUrl": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Licensing_Registration_Version_III_04_12_2026.pdf",
+      "status": 200,
+      "finalUrl": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Licensing_Registration_Version_III_04_12_2026.pdf",
+      "contentType": "application/pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.incometax.gov.in/iec/foportal/help/partnership-firm-llp",
+      "status": 200,
+      "finalUrl": "https://www.incometax.gov.in/iec/foportal/help/partnership-firm-llp",
+      "contentType": "text/html; charset=UTF-8",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.incometaxindia.gov.in/en/domestic-company",
+      "status": 403,
+      "result": "blocked-or-rate-limited"
+    },
+    {
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15689/1/a2017-12.pdf",
+      "result": "network-inconclusive",
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2023/1/A2009-06.pdf",
+      "result": "network-inconclusive",
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf",
+      "result": "network-inconclusive",
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://www.indiacode.nic.in/handle/123456789/7609",
+      "result": "network-inconclusive",
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://www.mca.gov.in/Ministry/pdf/SPICe%2Band_linked_filings_FAQs_V3_13%20Jan_2022_updated.pdf",
+      "status": 403,
+      "result": "blocked-or-rate-limited"
+    },
+    {
+      "url": "https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html",
+      "status": 403,
+      "result": "blocked-or-rate-limited"
+    },
+    {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1722578&lang=2&reg=48&s=08",
+      "status": 200,
+      "finalUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1722578&lang=2&reg=48&s=08",
+      "contentType": "text/html; charset=utf-8",
+      "result": "reachable"
+    }
+  ]
+}

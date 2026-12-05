@@ -1,0 +1,719 @@
+{
+  "gst-registration-fees-bengaluru": {
+    "title": "बेंगलुरु में GST पंजीकरण का कितना खर्च आता है?",
+    "description": "सामान्य GST पंजीकरण आवेदन का सरकारी शुल्क नहीं है। सलाहकार या RegisterBox को दिया गया शुल्क तय सहायता के लिए है। भुगतान से पहले काम और अलग खर्च समझें।",
+    "intro": [
+      "सामान्य GST पंजीकरण आवेदन का सरकारी शुल्क नहीं है। सलाहकार या RegisterBox को दिया गया शुल्क तय सहायता के लिए है। भुगतान से पहले काम और अलग खर्च समझें।"
+    ],
+    "sections": {
+      "government-fee": {
+        "heading": "क्या सरकारी पोर्टल पर पंजीकरण मुफ्त है?",
+        "paragraphs": [
+          "GST REG-01 के निर्देश आवेदन शुल्क नहीं बताते हैं। आप सरकारी पोर्टल पर स्वयं आवेदन कर सकते हैं। निजी सेवा की रसीद को सरकारी भुगतान न समझें।"
+        ]
+      },
+      "quote-check": {
+        "heading": "कोटेशन में क्या होना चाहिए?",
+        "paragraphs": [
+          "आवेदक, राज्य, पंजीकरण का तरीका, दस्तावेज जाँच, आवेदन, स्पष्टीकरण का उत्तर और प्रमाणपत्र सौंपने का काम लिखित में लें। अतिरिक्त काम का शुल्क पहले तय करें।"
+        ]
+      },
+      "other-costs": {
+        "heading": "और कौन से खर्च हो सकते हैं?",
+        "paragraphs": [
+          "किराया समझौता, दस्तावेज सुधार या डिजिटल हस्ताक्षर का खर्च अलग हो सकता है। एक बार का पंजीकरण शुल्क अपने आप मासिक रिटर्न सहायता शामिल नहीं करता।"
+        ]
+      },
+      "compare-example": {
+        "heading": "दो कोटेशन कैसे तुलना करें?",
+        "paragraphs": [
+          "सिर्फ अंतिम कीमत नहीं, शामिल काम, जिम्मेदार व्यक्ति और मिलने वाले प्रमाण भी देखें। अधिक भुगतान सरकारी मंजूरी की गारंटी नहीं खरीदता।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "RegisterBox विवरण और दस्तावेज व्यवस्थित करने तथा तय आवेदन और प्रश्नों में सहायता कर सकता है। वर्तमान कीमत सेवा पृष्ठ पर देखें। Marathahalli या New Thippasandra आने से पहले फोन करें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या स्वयं आवेदन कर सकता हूँ?",
+        "answer": "हाँ। सरकारी GST पोर्टल का उपयोग करें; जरूरत हो तो अलग से सहायता चुनें।"
+      },
+      {
+        "question": "क्या शुल्क देने से GSTIN तय है?",
+        "answer": "नहीं। मंजूरी का निर्णय संबंधित प्राधिकरण करता है।"
+      },
+      {
+        "question": "क्या मासिक रिटर्न शामिल हैं?",
+        "answer": "केवल तब जब लिखित पैकेज में संबंधित फॉर्म और अवधि शामिल हों।"
+      }
+    ],
+    "imageAlt": "बेंगलुरु में GST पंजीकरण का कितना खर्च आता है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "gst-registration-without-office-rent-agreement": {
+    "title": "क्या अलग ऑफिस या किराया समझौते के बिना GST पंजीकरण हो सकता है?",
+    "description": "अलग व्यावसायिक ऑफिस हर मामले में जरूरी नहीं है। वास्तविक व्यवसाय स्थान और उसे इस्तेमाल करने के अधिकार का सही प्रमाण चाहिए। घर, सहमति या साझा जगह की अपनी शर्तें हैं।",
+    "intro": [
+      "अलग व्यावसायिक ऑफिस हर मामले में जरूरी नहीं है। वास्तविक व्यवसाय स्थान और उसे इस्तेमाल करने के अधिकार का सही प्रमाण चाहिए। घर, सहमति या साझा जगह की अपनी शर्तें हैं।"
+    ],
+    "sections": {
+      "actual-premises": {
+        "heading": "व्यवसाय वास्तव में कहाँ चलता है?",
+        "paragraphs": [
+          "पूरा पता और वहाँ होने वाला काम लिखें। GST मंजूरी मकान के उपयोग, मालिक की अनुमति या स्थानीय नियमों के हर प्रश्न का उत्तर नहीं है।"
+        ]
+      },
+      "documents": {
+        "heading": "कौन से दस्तावेज चाहिए?",
+        "paragraphs": [
+          "अक्टूबर 2026 के CBIC परिपत्र में स्वामित्व, किराया, सहमति और coworking के अलग प्रमाण हैं। समझौता उपलब्ध न होने के खास मार्ग में निर्धारित undertaking और कब्जे का प्रमाण चाहिए।"
+        ]
+      },
+      "missing-document": {
+        "heading": "मालिक दस्तावेज न दे तो क्या करें?",
+        "paragraphs": [
+          "कौन सा प्रमाण नहीं मिल रहा, पहले पहचानें। केवल नियमों में स्वीकार्य और वास्तविक विकल्प अपनाएँ। बिल बदलना, समझौता बनाना या साझा जगह को अपनी बताना गलत है।"
+        ]
+      },
+      "example": {
+        "heading": "घर से काम करने वाला क्या जाँचे?",
+        "paragraphs": [
+          "माता-पिता के घर में काम हो तो आवेदक, मालिक, पता और अनुमति का रिकॉर्ड मिलाएँ। बाद में गोदाम, स्टॉक या दूसरा स्थान जुड़ने पर फिर समीक्षा करें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे सहायता करता है?",
+        "paragraphs": [
+          "टीम वास्तविक परिसर व्यवस्था और दस्तावेजों की जाँच में मदद कर सकती है। सामान्य संपर्क संदेश में PAN, Aadhaar या निजी दस्तावेज न भेजें; तय सुरक्षित माध्यम अपनाएँ।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या घर का पता उपयोग कर सकता हूँ?",
+        "answer": "वास्तविक घर के लिए स्वामित्व, किराया या सहमति के उपयुक्त प्रमाण और स्थानीय प्रतिबंध जाँचें।"
+      },
+      {
+        "question": "क्या किराया समझौता हमेशा जरूरी है?",
+        "answer": "नहीं। सही मार्ग व्यवस्था पर निर्भर है; विशेष वैकल्पिक मार्ग की शर्तें पूरी होनी चाहिए।"
+      },
+      {
+        "question": "क्या केवल virtual address काफी है?",
+        "answer": "ऐसा न मानें। वास्तविक जगह, उपयोग का अधिकार, काम और सत्यापन की शर्तें देखें।"
+      }
+    ],
+    "imageAlt": "क्या अलग ऑफिस या किराया समझौते के बिना GST पंजीकरण हो सकता है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "gst-registration-time-delay-status": {
+    "title": "GST पंजीकरण में कितना समय लगता है और देरी हो तो क्या करें?",
+    "description": "समय आवेदन के मार्ग, पहचान सत्यापन, परिसर जाँच और स्पष्टीकरण पर निर्भर है। जल्दी तैयारी का अर्थ उसी दिन GSTIN जारी होना नहीं है।",
+    "intro": [
+      "समय आवेदन के मार्ग, पहचान सत्यापन, परिसर जाँच और स्पष्टीकरण पर निर्भर है। जल्दी तैयारी का अर्थ उसी दिन GSTIN जारी होना नहीं है।"
+    ],
+    "sections": {
+      "which-clock": {
+        "heading": "समय की गणना कब से होती है?",
+        "paragraphs": [
+          "तैयारी और सरकारी आवेदन जमा होने की तारीख अलग रखें। संदर्भ संख्या, पहचान सत्यापन, नोटिस और उत्तर का रिकॉर्ड बनाएँ। भुगतान की तारीख सरकारी प्रक्रिया शुरू होने का प्रमाण नहीं है।"
+        ]
+      },
+      "official-time": {
+        "heading": "सरकारी दिशानिर्देश क्या कहते हैं?",
+        "paragraphs": [
+          "परिपत्र 257/03/2026 में सामान्य सफल Aadhaar सत्यापन मार्ग के लिए सात कार्य दिवस और निर्दिष्ट अन्य मामलों में तीस दिन हैं। पात्र सरल मार्ग में तीन कार्य दिवस हैं; यह हर आवेदन की मंजूरी गारंटी नहीं है।"
+        ]
+      },
+      "status-check": {
+        "heading": "आवेदन लंबित हो तो क्या देखें?",
+        "paragraphs": [
+          "पोर्टल का सही status और पंजीकृत ईमेल जाँचें। REG-03 नोटिस के हर प्रश्न और समयसीमा के अनुसार REG-04 में उत्तर दें और उसकी पावती रखें।"
+        ]
+      },
+      "avoid-restart": {
+        "heading": "क्या फिर से आवेदन करना चाहिए?",
+        "paragraphs": [
+          "सिर्फ status न बदलने पर नया आवेदन न करें। पहले पुराने आवेदन का कदम और कानूनी अगला रास्ता समझें। जरूरत हो तो संबंधित अधिकार क्षेत्र की शिकायत प्रक्रिया देखें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox क्या कर सकता है?",
+        "paragraphs": [
+          "टीम घटनाक्रम, दस्तावेज प्रश्न और तय उत्तर या follow-up व्यवस्थित करने में मदद कर सकती है। अधिकारी का निर्णय या मंजूरी की तारीख RegisterBox तय नहीं करता।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या तीन घंटे में GSTIN मिल जाता है?",
+        "answer": "तैयारी तेज हो सकती है; सरकारी प्रक्रिया और जारी परिणाम अलग हैं।"
+      },
+      {
+        "question": "स्पष्टीकरण नोटिस का क्या मतलब है?",
+        "answer": "निर्दिष्ट जानकारी चाहिए। प्रश्न, अंतिम तारीख और उत्तर की पावती ध्यान से देखें।"
+      },
+      {
+        "question": "क्या लंबित का मतलब अस्वीकृत है?",
+        "answer": "नहीं। वास्तविक status, नोटिस और आदेश देखकर निर्णय लें।"
+      }
+    ],
+    "imageAlt": "GST पंजीकरण में कितना समय लगता है और देरी हो तो क्या करें? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "gst-registration-for-freelancers-small-business": {
+    "title": "क्या फ्रीलांसर और छोटे व्यवसाय को GST पंजीकरण चाहिए?",
+    "description": "सिर्फ फ्रीलांसिंग शुरू करना या कंपनी बनाना पर्याप्त जवाब नहीं है। राज्य, आपूर्ति, एक PAN का कुल कारोबार और विशेष नियम जाँचें। कर्नाटक की सामान्य करयोग्य सेवाओं में ₹20 लाख शुरुआती सीमा है।",
+    "intro": [
+      "सिर्फ फ्रीलांसिंग शुरू करना या कंपनी बनाना पर्याप्त जवाब नहीं है। राज्य, आपूर्ति, एक PAN का कुल कारोबार और विशेष नियम जाँचें। कर्नाटक की सामान्य करयोग्य सेवाओं में ₹20 लाख शुरुआती सीमा है।"
+    ],
+    "sections": {
+      "turnover": {
+        "heading": "कौन सा कारोबार जोड़ना चाहिए?",
+        "paragraphs": [
+          "लाभ या बैंक में आई शुद्ध रकम के बजाय कानूनी aggregate turnover देखें। उसी PAN की संबंधित गतिविधियों को पूरे भारत में जोड़ें और वैधानिक शामिल तथा बाहर की रकम समझें।"
+        ]
+      },
+      "other-state": {
+        "heading": "क्या दूसरे राज्य का ग्राहक होने पर GST जरूरी है?",
+        "paragraphs": [
+          "सेवाओं में हमेशा नहीं। Notification 10/2017-Integrated Tax पात्र अंतरराज्यीय सेवा प्रदाताओं को लागू सीमा तक छूट देता है। माल, निर्यात, platform और reverse charge के मामले अलग जाँचें।"
+        ]
+      },
+      "voluntary": {
+        "heading": "सीमा से नीचे स्वेच्छा से पंजीकरण लें?",
+        "paragraphs": [
+          "ग्राहक की जरूरत, invoicing, credit और रिटर्न के खर्च पर विचार करें। स्वैच्छिक पंजीकरण के बाद लागू GST जिम्मेदारियाँ आती हैं। पहले फॉर्म, अवधि और जिम्मेदार व्यक्ति तय करें।"
+        ]
+      },
+      "example": {
+        "heading": "डिजाइनर का उदाहरण क्या बताता है?",
+        "paragraphs": [
+          "भारतीय और विदेशी ग्राहक तथा उसी PAN की दूसरी गतिविधि हो तो सभी आपूर्ति, अनुबंध और वार्षिक रकम की समीक्षा करें। निष्कर्ष और दोबारा जाँच की तारीख लिखें; उदाहरण कोई कर निर्णय नहीं है।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "टीम गतिविधि, स्थान, कारोबार और दस्तावेज एकत्र कर समीक्षा का दायरा तय कर सकती है। पेशेवर कर निष्कर्ष के लिए योग्य सलाहकार की समीक्षा लें; पंजीकरण के साथ आगे की filing भी तय करें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या पहले दिन से GST अनिवार्य है?",
+        "answer": "हर मामले में नहीं। राज्य, आपूर्ति, कुल कारोबार, अनिवार्य नियम और छूट जाँचें।"
+      },
+      {
+        "question": "क्या सीमा लाभ पर आधारित है?",
+        "answer": "नहीं। लागू aggregate turnover की गणना करनी होती है।"
+      },
+      {
+        "question": "स्वैच्छिक पंजीकरण के बाद रिटर्न छोड़ सकते हैं?",
+        "answer": "नहीं। लागू निरंतर जिम्मेदारियाँ निभानी होंगी।"
+      }
+    ],
+    "imageAlt": "क्या फ्रीलांसर और छोटे व्यवसाय को GST पंजीकरण चाहिए? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "gst-return-filing-fees-bengaluru": {
+    "title": "GST रिटर्न की मासिक फीस में क्या शामिल होना चाहिए?",
+    "description": "कोटेशन में GSTIN, फॉर्म, अवधि, रिकॉर्ड, मिलान और समीक्षा साफ हों। निजी सहायता शुल्क, कर, ब्याज और सरकारी late fee अलग हैं।",
+    "intro": [
+      "कोटेशन में GSTIN, फॉर्म, अवधि, रिकॉर्ड, मिलान और समीक्षा साफ हों। निजी सहायता शुल्क, कर, ब्याज और सरकारी late fee अलग हैं।"
+    ],
+    "sections": {
+      "scope": {
+        "heading": "मासिक काम में क्या आए?",
+        "paragraphs": [
+          "बिक्री और खरीद रिकॉर्ड, फर्क का मिलान और filing से पहले आपकी समीक्षा तय करें। GSTR-1 और GSTR-3B अलग हैं; एक की पावती दोनों की filing का प्रमाण नहीं है।"
+        ]
+      },
+      "cost-drivers": {
+        "heading": "कोटेशन अलग क्यों होते हैं?",
+        "paragraphs": [
+          "Invoice संख्या, आपूर्ति प्रकार, राज्यों, platform और रिकॉर्ड की गुणवत्ता से काम बदलता है। सुधार, पुराने मामलों, notices और financial statements का दायरा पहले पूछें।"
+        ]
+      },
+      "tax-vs-fee": {
+        "heading": "कौन से भुगतान अलग रखें?",
+        "paragraphs": [
+          "सहायता की रसीद, कर challan और filed-return acknowledgement अलग प्रमाण हैं। शुल्क देने से कर नहीं भरता और challan देने से रिटर्न अपने आप file नहीं होता।"
+        ]
+      },
+      "package": {
+        "heading": "RegisterBox पैकेज कैसे पढ़ें?",
+        "paragraphs": [
+          "वर्तमान अंतिम शुल्क और शामिल अवधि देखें। पहले महीने का परिचय पैकेज स्थायी मासिक दर नहीं है। GSTR-9, GSTR-9C, audit और पुराने सुधार शामिल हैं या नहीं, अलग पूछें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "टीम कैसे मदद करती है?",
+        "paragraphs": [
+          "GST workspace में चुने व्यवसाय और अवधि के रिकॉर्ड, review और अधिकृत filing परिणाम व्यवस्थित करें। पात्र nil return की अलग मुफ्त सेवा है; पहले पूरी nil eligibility जाँचें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या filing फीस में GST कर शामिल है?",
+        "answer": "ऐसा न मानें। सहायता शुल्क, कर भुगतान और पावती अलग जाँचें।"
+      },
+      {
+        "question": "क्या annual plan में GSTR-9C शामिल है?",
+        "answer": "केवल स्पष्ट लिखित scope में शामिल होने पर।"
+      },
+      {
+        "question": "क्या सिर्फ invoice संख्या से कीमत तुलना करूँ?",
+        "answer": "नहीं। आपूर्ति और मिलान की जटिलता भी देखें।"
+      }
+    ],
+    "imageAlt": "GST रिटर्न की मासिक फीस में क्या शामिल होना चाहिए? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "nil-gst-return-late-fees-filing-cost": {
+    "title": "Nil GST रिटर्न मुफ्त है तो क्या late fee फिर भी लग सकती है?",
+    "description": "पात्र nil GSTR-1 और GSTR-3B के लिए RegisterBox सेवा शुल्क ₹0 है। इससे सरकारी late fee या अन्य देय राशि समाप्त नहीं होती। बिक्री न होना अकेले nil होने का प्रमाण नहीं है।",
+    "intro": [
+      "पात्र nil GSTR-1 और GSTR-3B के लिए RegisterBox सेवा शुल्क ₹0 है। इससे सरकारी late fee या अन्य देय राशि समाप्त नहीं होती। बिक्री न होना अकेले nil होने का प्रमाण नहीं है।"
+    ],
+    "sections": {
+      "nil-check": {
+        "heading": "रिटर्न वास्तव में nil कब है?",
+        "paragraphs": [
+          "संबंधित फॉर्म की शर्तें और पूरे रिकॉर्ड जाँचें। खरीद, input credit, reverse charge, पुराने adjustments और बकाया ब्याज या fee nil मार्ग बदल सकते हैं।"
+        ]
+      },
+      "late-fee": {
+        "heading": "कितनी late fee हो सकती है?",
+        "paragraphs": [
+          "GST manual nil-liability मामलों में प्रत्येक CGST और SGST के ₹10 प्रतिदिन, कुल ₹20 बताता है। लागू form, period, notifications और relief जाँचें; 2021 की निर्दिष्ट nil श्रेणियों की संयुक्त cap ₹500 थी।"
+        ]
+      },
+      "not-shortcut": {
+        "heading": "क्या बिल बचाने के लिए nil चुन सकता हूँ?",
+        "paragraphs": [
+          "नहीं। रिकॉर्ड के अनुसार सही रिटर्न दें। पहले गलत nil file हुआ हो तो वैधानिक सुधार की समीक्षा लें; उसे संतुलित करने के लिए दूसरा गलत रिटर्न न दें।"
+        ]
+      },
+      "filing-proof": {
+        "heading": "Filing पूरी होने का प्रमाण क्या है?",
+        "paragraphs": [
+          "सही GSTIN, form और period का filed status और acknowledgement देखें। Draft, consent या challan अकेले पर्याप्त नहीं; दोनों लागू फॉर्म की अलग पावती रखें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox की मुफ्त सेवा कैसे लें?",
+        "paragraphs": [
+          "Free nil filing पृष्ठ और GST workspace से पात्रता तथा अधिकृत कदम देखें। पात्र मुफ्त सेवा में paid checkout नहीं है। Regular return या पुराने सुधार का scope अलग तय करें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "₹0 सेवा शुल्क का अर्थ कोई सरकारी बकाया नहीं?",
+        "answer": "नहीं। सरकारी बकाया अलग जाँचना होगा।"
+      },
+      {
+        "question": "बिक्री नहीं लेकिन खरीद हुई तो nil है?",
+        "answer": "खरीद, credit और अन्य disclosures की समीक्षा करें; केवल बिक्री न होना पर्याप्त नहीं।"
+      },
+      {
+        "question": "दोनों फॉर्म की अलग पावती चाहिए?",
+        "answer": "जहाँ GSTR-1 और GSTR-3B लागू हैं, हाँ।"
+      }
+    ],
+    "imageAlt": "Nil GST रिटर्न मुफ्त है तो क्या late fee फिर भी लग सकती है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "fssai-home-kitchen-cloud-kitchen": {
+    "title": "क्या होम किचन और होम बेकर को FSSAI पंजीकरण चाहिए?",
+    "description": "घर से भोजन बेचना या social media पर आदेश लेना अपने आप छूट नहीं देता। वास्तविक गतिविधि, परिसर और वर्तमान पात्रता से FSSAI पंजीकरण या licence का सही मार्ग चुनें।",
+    "intro": [
+      "घर से भोजन बेचना या social media पर आदेश लेना अपने आप छूट नहीं देता। वास्तविक गतिविधि, परिसर और वर्तमान पात्रता से FSSAI पंजीकरण या licence का सही मार्ग चुनें।"
+    ],
+    "sections": {
+      "current-route": {
+        "heading": "वर्तमान कारोबार सीमा क्या है?",
+        "paragraphs": [
+          "1 अप्रैल 2026 से turnover bands हैं: ₹1.5 करोड़ तक registration, उससे ऊपर ₹50 करोड़ तक State licence और उससे ऊपर Central licence। गतिविधि और FoSCoS की पूरी पात्रता भी जाँचें; पुराने व्यवसाय migration निर्देश देखें।"
+        ]
+      },
+      "prepare": {
+        "heading": "कौन सी तैयारी करें?",
+        "paragraphs": [
+          "भोजन, उत्पादन, पता, स्थान उपयोग की अनुमति और वास्तविक काम लिखें। FoSCoS की लागू दस्तावेज सूची लें और Schedule 4 के अनुसार पानी, सफाई, भंडारण तथा सुरक्षित handling की व्यवस्था करें।"
+        ]
+      },
+      "fee": {
+        "heading": "कितना शुल्क लगता है?",
+        "paragraphs": [
+          "Schedule 3 में Basic Registration का सरकारी शुल्क ₹100 प्रतिवर्ष है। RegisterBox के पात्र एक-परिसर नए Basic पैकेज में पहला वार्षिक सरकारी शुल्क शामिल है; अन्य licence और आगे के खर्च अलग जाँचें।"
+        ]
+      },
+      "approval": {
+        "heading": "क्या भुगतान के बाद शुरू कर सकते हैं?",
+        "paragraphs": [
+          "भुगतान या application reference जारी licence नहीं है। लागू कानूनी commencement शर्तें और प्राधिकरण के निर्देश अपनाएँ। Pending status या Tatkal headline को अपने काम की मंजूरी न समझें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "टीम गतिविधि, परिसर, आवेदन मार्ग, दस्तावेज और तय submission तथा query में सहायता कर सकती है। खाद्य सुरक्षा की जिम्मेदारी जारी रहती है; Bengaluru locality और नए या पुराने kitchen की स्थिति बताएँ।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या Instagram बेकर को नियम जाँचने चाहिए?",
+        "answer": "हाँ। बिक्री का माध्यम अपने आप छूट नहीं देता।"
+      },
+      {
+        "question": "क्या पुरानी ₹12 लाख सीमा अभी लागू है?",
+        "answer": "मार्च 2026 के आदेश ने 1 अप्रैल 2026 से registration band ₹1.5 करोड़ तक किया। पूरी पात्रता FoSCoS पर जाँचें।"
+      },
+      {
+        "question": "क्या इससे सभी स्थानीय अनुमति मिल जाती हैं?",
+        "answer": "नहीं। परिसर और स्थानीय आवश्यकताएँ अलग हैं।"
+      }
+    ],
+    "imageAlt": "क्या होम किचन और होम बेकर को FSSAI पंजीकरण चाहिए? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05",
+    "modifiedAt": "2026-12-05"
+  },
+  "company-registration-cost-bengaluru": {
+    "title": "बेंगलुरु में कंपनी बनाने का कितना खर्च आता है?",
+    "description": "कंपनी की कुल लागत में लागू सरकारी filing, राज्य stamp duty, digital signatures और चुनी सहायता शामिल हो सकती है। साथ में पहले साल की नियमित compliance का बजट बनाएँ।",
+    "intro": [
+      "कंपनी की कुल लागत में लागू सरकारी filing, राज्य stamp duty, digital signatures और चुनी सहायता शामिल हो सकती है। साथ में पहले साल की नियमित compliance का बजट बनाएँ।"
+    ],
+    "sections": {
+      "fee-parts": {
+        "heading": "Setup bill में क्या शामिल है?",
+        "paragraphs": [
+          "अधिकृत पूँजी, राज्य, directors और विशेष मामलों के अनुसार quote लें। Name reservation, linked forms, DSC, resubmission और certificate handover स्पष्ट हों। सरकारी तथा निजी रकम अलग रखें।"
+        ]
+      },
+      "zero-fee": {
+        "heading": "क्या zero filing fee का मतलब मुफ्त कंपनी है?",
+        "paragraphs": [
+          "नहीं। MCA की SPICe+ FAQ पात्र ₹15 लाख तक authorised capital वाली कंपनी के filing concession का उल्लेख करती है। लागू राज्य stamp duty और दूसरे खर्च फिर भी जाँचने होते हैं।"
+        ]
+      },
+      "capital": {
+        "heading": "क्या share capital सलाहकार फीस है?",
+        "paragraphs": [
+          "नहीं। Share capital कंपनी की पूँजी है; निजी फीस सहायता का भुगतान है। मालिकाना हिस्सा, योगदान और director की भूमिका पहले तय करें।"
+        ]
+      },
+      "recurring": {
+        "heading": "बाद में क्या बजट चाहिए?",
+        "paragraphs": [
+          "Accounts, statutory audit, annual तथा event-based MCA filing और लागू tax, GST व payroll duties देखें। बिक्री न होना कंपनी की सभी जिम्मेदारियाँ समाप्त नहीं करता।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "टीम founders, ownership, capital और office details एकत्र कर तय तैयारी coordinate कर सकती है। भुगतान से पहले scope लें और LLP विकल्प को भी funding तथा recurring cost से तुलना करें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "₹15 लाख से कम पूँजी पर सब मुफ्त है?",
+        "answer": "नहीं। पात्र filing concession के अलावा stamp duty, DSC और सहायता जैसे खर्च हो सकते हैं।"
+      },
+      {
+        "question": "क्या capital consultant को देना है?",
+        "answer": "पूँजी और consultant fee अलग हैं; स्पष्ट budget लें।"
+      },
+      {
+        "question": "बिक्री नहीं तो compliance नहीं?",
+        "answer": "ऐसा नहीं है। लागू company duties की समीक्षा करें।"
+      }
+    ],
+    "imageAlt": "बेंगलुरु में कंपनी बनाने का कितना खर्च आता है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "llp-vs-private-limited-company-startup": {
+    "title": "LLP या प्राइवेट लिमिटेड: मेरे व्यवसाय के लिए क्या ठीक है?",
+    "description": "सिर्फ पंजीकरण कीमत नहीं, मालिकाना व्यवस्था, funding, संचालन और आगे का काम देखकर structure चुनें। दोनों में accounts और filing की जिम्मेदारियाँ रहती हैं।",
+    "intro": [
+      "सिर्फ पंजीकरण कीमत नहीं, मालिकाना व्यवस्था, funding, संचालन और आगे का काम देखकर structure चुनें। दोनों में accounts और filing की जिम्मेदारियाँ रहती हैं।"
+    ],
+    "sections": {
+      "ownership": {
+        "heading": "मालिक निर्णय कैसे लेंगे?",
+        "paragraphs": [
+          "LLP में partner agreement और LLP law महत्वपूर्ण हैं; कंपनी में shares तथा company governance। योगदान, profit arrangement, signing rights और exit पहले लिखें; उचित कानूनी दस्तावेज की समीक्षा लें।"
+        ]
+      },
+      "funding": {
+        "heading": "क्या investor या employee equity चाहिए?",
+        "paragraphs": [
+          "कंपनी की share structure लागू नियमों के अनुसार equity के लिए उपयोगी हो सकती है। LLP को वही share model न मानें। बाद की conversion को मुफ्त या tax-neutral न समझें।"
+        ]
+      },
+      "tax": {
+        "heading": "किसमें tax कम है?",
+        "paragraphs": [
+          "वर्ष, regime, deductions और मालिक को मिलने वाली रकम सहित तुलना करें। Income Tax Department AY 2026-27 के LLP के लिए surcharge और cess से पहले 30% base बताता है; इसे हर भविष्य वर्ष का नियम न मानें।"
+        ]
+      },
+      "compliance": {
+        "heading": "Recurring काम कैसे तुलना करें?",
+        "paragraphs": [
+          "दोनों की annual और event-based duties हैं। Company statutory audit और LLP के लागू audit rules देखें; tax audit अलग प्रश्न है। वास्तविक पहले और आगे के वर्ष का लिखित budget लें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "मालिकों की संख्या, गतिविधि, स्थान और funding plan बताएँ। टीम तैयारी coordinate कर सकती है; liability, investment terms या tax निष्कर्ष के लिए योग्य professional की सलाह लें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या LLP हमेशा सस्ता है?",
+        "answer": "जरूरी नहीं। अपने वास्तविक setup और नियमित काम की तुलना करें।"
+      },
+      {
+        "question": "क्या केवल tax rate से चुनें?",
+        "answer": "नहीं। relevant year, owner payments, funding और governance साथ देखें।"
+      },
+      {
+        "question": "क्या limited liability हर दावे से बचाती है?",
+        "answer": "नहीं। guarantees, fraud और व्यक्तिगत वैधानिक जिम्मेदारियाँ अलग प्रभाव डाल सकती हैं।"
+      }
+    ],
+    "imageAlt": "LLP या प्राइवेट लिमिटेड: मेरे व्यवसाय के लिए क्या ठीक है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05",
+    "modifiedAt": "2026-12-05"
+  },
+  "shop-establishment-karnataka-fees-renewal": {
+    "title": "कर्नाटक दुकान पंजीकरण: फीस और renewal का नया नियम क्या है?",
+    "description": "सितंबर 2026 के संशोधन में जारी पंजीकरण व्यवसाय बंद होने तक मान्य बताया गया है। पुराने पाँच-वर्ष renewal निर्देश के आधार पर भुगतान से पहले वर्तमान कानून और रिकॉर्ड जाँचें।",
+    "intro": [
+      "सितंबर 2026 के संशोधन में जारी पंजीकरण व्यवसाय बंद होने तक मान्य बताया गया है। पुराने पाँच-वर्ष renewal निर्देश के आधार पर भुगतान से पहले वर्तमान कानून और रिकॉर्ड जाँचें।"
+    ],
+    "sections": {
+      "new-law": {
+        "heading": "सितंबर 2026 में क्या बदला?",
+        "paragraphs": [
+          "Act 38 of 2026 ने section 4 सहित प्रावधान बदले। मूल कानून और departmental process साथ पढ़ें। Gazette की दी गई प्रति third-party host पर है; सरकारी archive और India Code भी जुड़े हैं।"
+        ]
+      },
+      "government-fees": {
+        "heading": "सरकारी registration fee कितनी है?",
+        "paragraphs": [
+          "जनवरी 2025 के Schedule I में बिना कर्मचारी ₹405, 1–9 कर्मचारी ₹810 और 10–19 कर्मचारी ₹5,400 हैं। सही band, वर्तमान नियम और payment demand देखें; निजी सहायता शुल्क अलग है।"
+        ]
+      },
+      "coverage": {
+        "heading": "क्या सबको अलग registration चाहिए?",
+        "paragraphs": [
+          "2026 amendment में दस या अधिक workers वाले और OSH Code, 2020 में पहले से registered प्रतिष्ठान की छूट है। दोनों शर्तें जाँचें; GST और दूसरी अनुमति अलग हैं।"
+        ]
+      },
+      "record-check": {
+        "heading": "पुराने व्यवसाय को क्या देखना चाहिए?",
+        "paragraphs": [
+          "नाम, पता, काम, workforce, बदलाव और notices मिलाएँ। पुराना expiry field देखकर सामान्य renewal payment जरूरी न मानें; वास्तविक record का स्पष्टीकरण लें और जरूरी notice न छोड़ें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox क्या सहायता करता है?",
+        "paragraphs": [
+          "टीम record, registration, amendment या follow-up का सही scope तय करने में मदद कर सकती है। Bengaluru locality और पुराना certificate बताएँ; paid काम से पहले शुल्क और सरकारी रकम अलग समझें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या हर पाँच साल में renewal अनिवार्य है?",
+        "answer": "पुराने निर्देश अकेले न अपनाएँ। सितंबर 2026 का validity-until-closure नियम और अपना record जाँचें।"
+      },
+      {
+        "question": "क्या ₹810 हर दुकान का कुल खर्च है?",
+        "answer": "नहीं। यह निर्दिष्ट 1–9 employee band का सरकारी schedule amount है; बाकी खर्च अलग हो सकते हैं।"
+      },
+      {
+        "question": "क्या GST से shop registration पूरा है?",
+        "answer": "नहीं। लागू establishment law और छूट अलग जाँचें।"
+      }
+    ],
+    "imageAlt": "कर्नाटक दुकान पंजीकरण: फीस और renewal का नया नियम क्या है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "udyam-registration-fees-certificate-download": {
+    "title": "क्या Udyam मुफ्त है और प्रमाणपत्र कैसे डाउनलोड करें?",
+    "description": "सरकारी Udyam registration मुफ्त है। निजी सहायता शुल्क वैकल्पिक है। प्रमाणपत्र नहीं मिल रहा तो नया registration बनाने से पहले आधिकारिक print और recovery सुविधा देखें।",
+    "intro": [
+      "सरकारी Udyam registration मुफ्त है। निजी सहायता शुल्क वैकल्पिक है। प्रमाणपत्र नहीं मिल रहा तो नया registration बनाने से पहले आधिकारिक print और recovery सुविधा देखें।"
+    ],
+    "sections": {
+      "free-route": {
+        "heading": "कौन सी वेबसाइट उपयोग करें?",
+        "paragraphs": [
+          "udyamregistration.gov.in का पता जाँचें। सरकारी प्रक्रिया free और paperless है। विज्ञापन या मिलते-जुलते नाम वाले निजी पृष्ठ को सरकारी न मानें।"
+        ]
+      },
+      "prepare": {
+        "heading": "कौन से विवरण तैयार रखें?",
+        "paragraphs": [
+          "लागू Aadhaar, PAN, business identity, address, bank, activities और GST details रखें। पहले से Udyam या पुराना UAM हो तो उचित update या migration route देखें।"
+        ]
+      },
+      "download": {
+        "heading": "प्रमाणपत्र कैसे निकालें?",
+        "paragraphs": [
+          "Official Print Udyam Certificate पृष्ठ पर required number और registered contact भरकर उपलब्ध OTP verification करें। फिर print या browser से save करें; number भूलने पर recovery मार्ग अपनाएँ।"
+        ]
+      },
+      "verify": {
+        "heading": "प्रमाणपत्र की सत्यता कैसे जाँचें?",
+        "paragraphs": [
+          "सरकारी verification सुविधा में enterprise details मिलाएँ। Udyam, GST, company incorporation या हर licence का विकल्प नहीं है। आवश्यकताएँ अलग जाँचें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox की सहायता क्यों लें?",
+        "paragraphs": [
+          "आप चाहें तो विवरण review, form और handover में मदद चुन सकते हैं। RegisterBox की फीस सहायता के लिए है, अनिवार्य सरकारी charge नहीं; official self-service route भी उपलब्ध है।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या सरकार Udyam फीस लेती है?",
+        "answer": "Official registration process मुफ्त है; निजी assistance fee अलग है।"
+      },
+      {
+        "question": "प्रमाणपत्र खो जाए तो फिर registration करें?",
+        "answer": "पहले print और number recovery इस्तेमाल करें; duplicate न बनाएँ।"
+      },
+      {
+        "question": "क्या Udyam GST की जगह है?",
+        "answer": "नहीं। दोनों के उद्देश्य और नियम अलग हैं।"
+      }
+    ],
+    "imageAlt": "क्या Udyam मुफ्त है और प्रमाणपत्र कैसे डाउनलोड करें? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "gstr-9-9c-fy-2025-26-checklist": {
+    "title": "FY 2025–26 के GSTR-9 और GSTR-9C में क्या जाँचें?",
+    "description": "पहले annual-return eligibility जाँचें। सामान्य अंतिम तारीख 31 दिसंबर 2026 है, लागू extension हो तो वह देखें। PAN-wide turnover, taxpayer category और records का मिलान जरूरी है।",
+    "intro": [
+      "पहले annual-return eligibility जाँचें। सामान्य अंतिम तारीख 31 दिसंबर 2026 है, लागू extension हो तो वह देखें। PAN-wide turnover, taxpayer category और records का मिलान जरूरी है।"
+    ],
+    "sections": {
+      "applicability": {
+        "heading": "किसे annual return देना है?",
+        "paragraphs": [
+          "Notification 15/2025 में FY 2024–25 onwards ₹2 करोड़ तक aggregate turnover को annual-return exemption है। Rule 80 में ₹5 करोड़ से अधिक पर self-certified GSTR-9C है। statutory exclusions और बाद के बदलाव भी जाँचें।"
+        ]
+      },
+      "records": {
+        "heading": "कौन से records चाहिए?",
+        "paragraphs": [
+          "Financial statements, books, GSTIN list, filed GSTR-1 और GSTR-3B, amendments, Table 8A और relevant tax, credit, refund तथा demand records लें। हर अंतर का कारण और जिम्मेदार व्यक्ति लिखें।"
+        ]
+      },
+      "reconcile": {
+        "heading": "किन फर्क का मिलान करें?",
+        "paragraphs": [
+          "Turnover, taxable value, tax और credit को मूल records से मिलाएँ। Timing differences, notes, reverse charge और reversals देखें। Annual form हर पुराने return को बदलने या missed credit लेने का सामान्य रास्ता नहीं है।"
+        ]
+      },
+      "review": {
+        "heading": "Filing से पहले क्या मंजूर करें?",
+        "paragraphs": [
+          "GSTIN, वर्ष, eligibility, final figures, differences और अलग payment जाँचें। Filed GSTR-9 revise नहीं हो सकता। नवीनतम extension और status देखें; अंतिम return तथा acknowledgement रखें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "GSTR-9 और GSTR-9C का अलग scope पूछें; monthly package में स्वतः शामिल न मानें। टीम records coordinate कर सकती है; जटिल credit या कानूनी निष्कर्ष योग्य professional को दें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या हर GSTIN को GSTR-9 चाहिए?",
+        "answer": "नहीं। Turnover, exemption और taxpayer category सहित लागू नियम जाँचें।"
+      },
+      {
+        "question": "क्या दोनों एक form हैं?",
+        "answer": "नहीं। GSTR-9 annual return है और GSTR-9C लागू reconciliation statement है।"
+      },
+      {
+        "question": "क्या GSTR-9 revise कर सकते हैं?",
+        "answer": "पोर्टल FAQ के अनुसार filed GSTR-9 revise नहीं हो सकता।"
+      }
+    ],
+    "imageAlt": "FY 2025–26 के GSTR-9 और GSTR-9C में क्या जाँचें? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  },
+  "fssai-perpetual-validity-annual-fees": {
+    "title": "2026 बदलाव के बाद क्या FSSAI renewal करना है?",
+    "description": "FSSAI की perpetual validity का अर्थ annual fees, लागू returns या food-safety duties समाप्त होना नहीं है। पुराने certificate और FoSCoS record का वर्तमान निर्देशों से मिलान करें।",
+    "intro": [
+      "FSSAI की perpetual validity का अर्थ annual fees, लागू returns या food-safety duties समाप्त होना नहीं है। पुराने certificate और FoSCoS record का वर्तमान निर्देशों से मिलान करें।"
+    ],
+    "sections": {
+      "validity": {
+        "heading": "Perpetual validity का मतलब क्या है?",
+        "paragraphs": [
+          "2026 framework में registration या licence suspension, cancellation या surrender तक जारी रहता है। इसे हर भविष्य दायित्व से स्थायी छूट न समझें।"
+        ]
+      },
+      "annual-fee": {
+        "heading": "क्या annual fee अभी भी देनी है?",
+        "paragraphs": [
+          "हाँ। Regulation 2.1.7 specified annual fee या applicable return न देने पर deemed suspension बताता है। Suspension में food activity की अनुमति नहीं है। अपने record का amount, period और process जाँचें।"
+        ]
+      },
+      "existing-record": {
+        "heading": "पुराना licence हो तो क्या देखें?",
+        "paragraphs": [
+          "Applicant, premises, activity, category, payments और pending query मिलाएँ। Turnover बदलाव के बाद migration के निर्देश देखें; हर प्रकार के business पर एक generic renewal checklist लागू न करें।"
+        ]
+      },
+      "ongoing": {
+        "heading": "और कौन सी duties जारी हैं?",
+        "paragraphs": [
+          "Hygiene, safety, applicable returns, inspections और business changes की reporting देखें। Fees, records और applicable filing के लिए जिम्मेदार व्यक्ति तथा calendar रखें।"
+        ]
+      },
+      "registerbox-help": {
+        "heading": "RegisterBox कैसे मदद करता है?",
+        "paragraphs": [
+          "टीम certificate, status और facts लेकर migration, modification या payment issue का scope तय करने में मदद कर सकती है। पुराने record के लिए नया-application package खरीदने से पहले समीक्षा लें।"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "question": "क्या perpetual validity में annual fee नहीं है?",
+        "answer": "नहीं। वार्षिक शुल्क और न चुकाने के परिणाम जारी हैं।"
+      },
+      {
+        "question": "क्या पुराने expiry date को अनदेखा कर दूँ?",
+        "answer": "नहीं। FoSCoS status और transition instructions से record स्पष्ट करें।"
+      },
+      {
+        "question": "क्या सभी annual returns खत्म हुए?",
+        "answer": "नहीं। Business category के applicable returns और food-safety duties देखें।"
+      }
+    ],
+    "imageAlt": "2026 बदलाव के बाद क्या FSSAI renewal करना है? — संपादकीय चित्र",
+    "reviewedAt": "2026-12-05"
+  }
+}

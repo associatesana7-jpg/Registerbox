@@ -1,3 +1,6 @@
+import searchHindi from './search-demand-hi.json';
+import searchKannada from './search-demand-kn.json';
+import searchTamil from './search-demand-ta.json';
 import locales from './locales.json';
 import englishUi from './ui-en.json';
 import hindiUi from './ui-hi.json';
@@ -15,9 +18,9 @@ type Locale = { code: string; name: string; nativeName: string; direction: 'ltr'
 type Bundle = { ui: Record<string, string>; articles: Record<string, BlogTranslation> };
 const automatic = generated.locales as Record<string, Bundle>;
 const authored: Record<string, Bundle> = {
-  hi: { ui: hindiUi, articles: blogHindiBySlug },
-  kn: { ui: kannadaUi, articles: kannada },
-  ta: { ui: tamilUi, articles: tamil },
+  hi: { ui: hindiUi, articles: { ...blogHindiBySlug, ...searchHindi } },
+  kn: { ui: kannadaUi, articles: { ...kannada, ...searchKannada } },
+  ta: { ui: tamilUi, articles: { ...tamil, ...searchTamil } },
 };
 const bundleCache = new Map<BlogLocale, Bundle | undefined>();
 const articlesBySlug = new Map(blogArticles.map(article => [article.slug, article]));
