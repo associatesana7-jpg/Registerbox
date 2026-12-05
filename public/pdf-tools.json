@@ -1,0 +1,204 @@
+{
+  "tools": [
+    {
+      "name": "PDF Studio",
+      "url": "https://www.registerbox.in/tools/pdf-studio",
+      "description": "Reorder, select and rotate pages in one workspace. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Merge PDF",
+      "url": "https://www.registerbox.in/tools/merge-pdf",
+      "description": "Combine documents in the order you choose. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Compress PDF",
+      "url": "https://www.registerbox.in/tools/compress-pdf",
+      "description": "Make an image-based copy with adjustable quality. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Split PDF",
+      "url": "https://www.registerbox.in/tools/split-pdf",
+      "description": "Split by ranges, individual pages or groups of pages. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Extract pages",
+      "url": "https://www.registerbox.in/tools/extract-pdf-pages",
+      "description": "Pick pages and save a new document. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Delete pages",
+      "url": "https://www.registerbox.in/tools/delete-pdf-pages",
+      "description": "Remove pages you no longer need. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Rotate pages",
+      "url": "https://www.registerbox.in/tools/rotate-pdf",
+      "description": "Turn selected pages in 90° steps. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Duplicate pages",
+      "url": "https://www.registerbox.in/tools/duplicate-pdf-pages",
+      "description": "Copy a page within your document. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Reverse pages",
+      "url": "https://www.registerbox.in/tools/reverse-pdf-pages",
+      "description": "Turn the last page into the first. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Add watermark",
+      "url": "https://www.registerbox.in/tools/watermark-pdf",
+      "description": "Stamp your own text across selected pages. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Page numbers",
+      "url": "https://www.registerbox.in/tools/add-pdf-page-numbers",
+      "description": "Add a simple numbered footer. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Crop PDF",
+      "url": "https://www.registerbox.in/tools/crop-pdf",
+      "description": "Trim the visible edges by a set margin. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Remove metadata",
+      "url": "https://www.registerbox.in/tools/remove-pdf-metadata",
+      "description": "Remove document information and XMP metadata. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Flatten forms",
+      "url": "https://www.registerbox.in/tools/flatten-pdf",
+      "description": "Turn existing form values into page content. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "PDF Editor",
+      "url": "https://www.registerbox.in/tools/pdf-editor",
+      "description": "Add text, images and shapes, edit pages and fill forms. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Annotate PDF",
+      "url": "https://www.registerbox.in/tools/annotate-pdf",
+      "description": "Highlight, underline, draw and add comments. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Sign PDF",
+      "url": "https://www.registerbox.in/tools/sign-pdf",
+      "description": "Draw, type or upload a visual signature. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Fill PDF forms",
+      "url": "https://www.registerbox.in/tools/fill-pdf-forms",
+      "description": "Complete text fields, checkboxes and choice fields. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Lossless PDF compression",
+      "url": "https://www.registerbox.in/tools/lossless-pdf-compression",
+      "description": "Optimise file structure while preserving text and images. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Protect PDF",
+      "url": "https://www.registerbox.in/tools/protect-pdf",
+      "description": "Encrypt your document with an AES-256 opening password. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Unlock PDF",
+      "url": "https://www.registerbox.in/tools/unlock-pdf",
+      "description": "Remove encryption using the password you know. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Change PDF password",
+      "url": "https://www.registerbox.in/tools/change-pdf-password",
+      "description": "Replace a known document password and permissions. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "PDF permissions",
+      "url": "https://www.registerbox.in/tools/pdf-permissions",
+      "description": "Set owner-password restrictions for supported readers. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Secure PDF redaction",
+      "url": "https://www.registerbox.in/tools/redact-pdf",
+      "description": "Permanently burn in redactions and rebuild a clean PDF. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Compare PDFs",
+      "url": "https://www.registerbox.in/tools/compare-pdf",
+      "description": "Side-by-side, overlay, blink and pixel-difference views. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "PDF Booklet Maker",
+      "url": "https://www.registerbox.in/tools/pdf-booklet",
+      "description": "Arrange sheets for folding, binding and duplex printing. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Pages per sheet",
+      "url": "https://www.registerbox.in/tools/pdf-n-up",
+      "description": "Place 2, 4, 6, 9 or 16 pages on one sheet. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "PDF document inspector",
+      "url": "https://www.registerbox.in/tools/pdf-inspector",
+      "description": "Inspect pages, fonts, images, attachments and document metadata. Free browser tool with local file processing and no sign-up."
+    },
+    {
+      "name": "Images to PDF",
+      "url": "https://www.registerbox.in/tools/images-to-pdf",
+      "description": "Images to PDF: One image or a whole set. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "Image to Excel",
+      "url": "https://www.registerbox.in/tools/image-to-excel",
+      "description": "Image to Excel: Read printed tables with OCR. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "Excel to PDF",
+      "url": "https://www.registerbox.in/tools/excel-to-pdf",
+      "description": "Excel to PDF: Sheets, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "Word to PDF",
+      "url": "https://www.registerbox.in/tools/word-to-pdf",
+      "description": "Word to PDF: Documents, ready to send. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "PowerPoint to PDF",
+      "url": "https://www.registerbox.in/tools/powerpoint-to-pdf",
+      "description": "PowerPoint to PDF: Slides, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "Text to PDF",
+      "url": "https://www.registerbox.in/tools/text-to-pdf",
+      "description": "Text to PDF: Notes into a document. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "OpenDocument to PDF",
+      "url": "https://www.registerbox.in/tools/opendocument-to-pdf",
+      "description": "OpenDocument to PDF: Open formats, made portable. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "PDF to images",
+      "url": "https://www.registerbox.in/tools/pdf-to-images",
+      "description": "PDF to images: A PNG for every page. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "PDF to Excel",
+      "url": "https://www.registerbox.in/tools/pdf-to-excel",
+      "description": "PDF to Excel: Extract selectable text. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "PDF to Word",
+      "url": "https://www.registerbox.in/tools/pdf-to-word",
+      "description": "PDF to Word: Text you can work with. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "PDF to PowerPoint",
+      "url": "https://www.registerbox.in/tools/pdf-to-powerpoint",
+      "description": "PDF to PowerPoint: One page, one slide. Convert files privately in your browser, up to 5 MB combined, without a login."
+    },
+    {
+      "name": "PDF to text",
+      "url": "https://www.registerbox.in/tools/pdf-to-text",
+      "description": "PDF to text: Just the words you need. Convert files privately in your browser, up to 5 MB combined, without a login."
+    }
+  ]
+}

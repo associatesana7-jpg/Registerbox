@@ -1,0 +1,9 @@
+.rb-pdf-tool-guide { margin: 56px 0 24px; padding: clamp(20px, 3vw, 36px); border: 1px solid #dedbd2; border-radius: 16px; background: #fffefa; color: #302d26; line-height: 1.7; }
+.rb-pdf-tool-guide h2 { font-size: 21px; line-height: 1.3; margin: 28px 0 12px; letter-spacing: -.4px; }
+.rb-pdf-tool-guide h2:first-child { margin-top: 0; }
+.rb-pdf-tool-guide p, .rb-pdf-tool-guide li { font-size: 14px; max-width: 85ch; }
+.rb-pdf-tool-guide ol { padding-left: 22px; }
+.rb-pdf-tool-guide li { padding: 5px 0; }
+.rb-pdf-tool-guide nav > div { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 20px; }
+.rb-pdf-tool-guide a { color: #4d4635; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+.rb-pdf-tool-guide a:focus-visible { outline: 2px solid #897142; outline-offset: 4px; }

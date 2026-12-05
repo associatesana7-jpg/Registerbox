@@ -4,11 +4,372 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/blog/gst-registration-guide", "destination": "/blog/gst-registration-documents-and-address-proof", "permanent": true },
-    { "source": "/blog/gst-return-filing-guide", "destination": "/blog/gstr-1-vs-gstr-3b", "permanent": true },
-    { "source": "/blog/fssai-registration-guide", "destination": "/blog/fssai-home-kitchen-cloud-kitchen", "permanent": true },
-    { "source": "/blog/private-limited-company-registration-guide", "destination": "/blog/private-limited-company-registration-documents", "permanent": true },
-    { "source": "/blog/llp-registration-guide", "destination": "/blog/llp-registration-partner-agreement", "permanent": true },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "organise"
+        }
+      ],
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "merge"
+        }
+      ],
+      "destination": "/tools/merge-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "compress"
+        }
+      ],
+      "destination": "/tools/compress-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "split"
+        }
+      ],
+      "destination": "/tools/split-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "extract"
+        }
+      ],
+      "destination": "/tools/extract-pdf-pages",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "delete"
+        }
+      ],
+      "destination": "/tools/delete-pdf-pages",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "rotate"
+        }
+      ],
+      "destination": "/tools/rotate-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "duplicate"
+        }
+      ],
+      "destination": "/tools/duplicate-pdf-pages",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "reverse"
+        }
+      ],
+      "destination": "/tools/reverse-pdf-pages",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "watermark"
+        }
+      ],
+      "destination": "/tools/watermark-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "number"
+        }
+      ],
+      "destination": "/tools/add-pdf-page-numbers",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "crop"
+        }
+      ],
+      "destination": "/tools/crop-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "metadata"
+        }
+      ],
+      "destination": "/tools/remove-pdf-metadata",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "flatten"
+        }
+      ],
+      "destination": "/tools/flatten-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "editor"
+        }
+      ],
+      "destination": "/tools/pdf-editor",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "annotate"
+        }
+      ],
+      "destination": "/tools/annotate-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "sign"
+        }
+      ],
+      "destination": "/tools/sign-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "fill"
+        }
+      ],
+      "destination": "/tools/fill-pdf-forms",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "lossless"
+        }
+      ],
+      "destination": "/tools/lossless-pdf-compression",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "protect"
+        }
+      ],
+      "destination": "/tools/protect-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "unlock"
+        }
+      ],
+      "destination": "/tools/unlock-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "change-password"
+        }
+      ],
+      "destination": "/tools/change-pdf-password",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "permissions"
+        }
+      ],
+      "destination": "/tools/pdf-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "redact"
+        }
+      ],
+      "destination": "/tools/redact-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "compare"
+        }
+      ],
+      "destination": "/tools/compare-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "booklet"
+        }
+      ],
+      "destination": "/tools/pdf-booklet",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "nup"
+        }
+      ],
+      "destination": "/tools/pdf-n-up",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "has": [
+        {
+          "type": "query",
+          "key": "tool",
+          "value": "inspect"
+        }
+      ],
+      "destination": "/tools/pdf-inspector",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-tools",
+      "destination": "/tools/pdf-studio",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gst-registration-guide",
+      "destination": "/blog/gst-registration-documents-and-address-proof",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gst-return-filing-guide",
+      "destination": "/blog/gstr-1-vs-gstr-3b",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fssai-registration-guide",
+      "destination": "/blog/fssai-home-kitchen-cloud-kitchen",
+      "permanent": true
+    },
+    {
+      "source": "/blog/private-limited-company-registration-guide",
+      "destination": "/blog/private-limited-company-registration-documents",
+      "permanent": true
+    },
+    {
+      "source": "/blog/llp-registration-guide",
+      "destination": "/blog/llp-registration-partner-agreement",
+      "permanent": true
+    },
     {
       "source": "/auth/:path*",
       "has": [
@@ -48,41 +409,94 @@
     {
       "source": "/tools/:path*",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Content-Security-Policy", "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'"
+        }
       ]
     },
     {
       "source": "/:path*",
-      "headers": [{ "key": "Referrer-Policy", "value": "strict-origin" }]
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin"
+        }
+      ]
     },
     {
       "source": "/tools/business-licence-checker/:path*",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Content-Security-Policy", "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'"
+        }
       ]
     },
     {
       "source": "/tools",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Content-Security-Policy", "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'"
+        }
       ]
     },
     {
       "source": "/tools/indian-language-typing",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Content-Security-Policy", "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'"
+        }
       ]
     },
     {

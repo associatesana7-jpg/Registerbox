@@ -88,6 +88,49 @@ RegisterBox service fees are final: no GST is added. Government fees, tax dues a
 
 Company, LLP and other services without published fixed packages require an agreed quote. Checkout and customer workspaces are private flows; public service and guide pages contain crawlable prices and scope.
 
+## PDF tool URLs
+
+- [PDF Studio](https://www.registerbox.in/tools/pdf-studio): Reorder, select and rotate pages in one workspace. Free browser tool with local file processing and no sign-up.
+- [Merge PDF](https://www.registerbox.in/tools/merge-pdf): Combine documents in the order you choose. Free browser tool with local file processing and no sign-up.
+- [Compress PDF](https://www.registerbox.in/tools/compress-pdf): Make an image-based copy with adjustable quality. Free browser tool with local file processing and no sign-up.
+- [Split PDF](https://www.registerbox.in/tools/split-pdf): Split by ranges, individual pages or groups of pages. Free browser tool with local file processing and no sign-up.
+- [Extract pages](https://www.registerbox.in/tools/extract-pdf-pages): Pick pages and save a new document. Free browser tool with local file processing and no sign-up.
+- [Delete pages](https://www.registerbox.in/tools/delete-pdf-pages): Remove pages you no longer need. Free browser tool with local file processing and no sign-up.
+- [Rotate pages](https://www.registerbox.in/tools/rotate-pdf): Turn selected pages in 90° steps. Free browser tool with local file processing and no sign-up.
+- [Duplicate pages](https://www.registerbox.in/tools/duplicate-pdf-pages): Copy a page within your document. Free browser tool with local file processing and no sign-up.
+- [Reverse pages](https://www.registerbox.in/tools/reverse-pdf-pages): Turn the last page into the first. Free browser tool with local file processing and no sign-up.
+- [Add watermark](https://www.registerbox.in/tools/watermark-pdf): Stamp your own text across selected pages. Free browser tool with local file processing and no sign-up.
+- [Page numbers](https://www.registerbox.in/tools/add-pdf-page-numbers): Add a simple numbered footer. Free browser tool with local file processing and no sign-up.
+- [Crop PDF](https://www.registerbox.in/tools/crop-pdf): Trim the visible edges by a set margin. Free browser tool with local file processing and no sign-up.
+- [Remove metadata](https://www.registerbox.in/tools/remove-pdf-metadata): Remove document information and XMP metadata. Free browser tool with local file processing and no sign-up.
+- [Flatten forms](https://www.registerbox.in/tools/flatten-pdf): Turn existing form values into page content. Free browser tool with local file processing and no sign-up.
+- [PDF Editor](https://www.registerbox.in/tools/pdf-editor): Add text, images and shapes, edit pages and fill forms. Free browser tool with local file processing and no sign-up.
+- [Annotate PDF](https://www.registerbox.in/tools/annotate-pdf): Highlight, underline, draw and add comments. Free browser tool with local file processing and no sign-up.
+- [Sign PDF](https://www.registerbox.in/tools/sign-pdf): Draw, type or upload a visual signature. Free browser tool with local file processing and no sign-up.
+- [Fill PDF forms](https://www.registerbox.in/tools/fill-pdf-forms): Complete text fields, checkboxes and choice fields. Free browser tool with local file processing and no sign-up.
+- [Lossless PDF compression](https://www.registerbox.in/tools/lossless-pdf-compression): Optimise file structure while preserving text and images. Free browser tool with local file processing and no sign-up.
+- [Protect PDF](https://www.registerbox.in/tools/protect-pdf): Encrypt your document with an AES-256 opening password. Free browser tool with local file processing and no sign-up.
+- [Unlock PDF](https://www.registerbox.in/tools/unlock-pdf): Remove encryption using the password you know. Free browser tool with local file processing and no sign-up.
+- [Change PDF password](https://www.registerbox.in/tools/change-pdf-password): Replace a known document password and permissions. Free browser tool with local file processing and no sign-up.
+- [PDF permissions](https://www.registerbox.in/tools/pdf-permissions): Set owner-password restrictions for supported readers. Free browser tool with local file processing and no sign-up.
+- [Secure PDF redaction](https://www.registerbox.in/tools/redact-pdf): Permanently burn in redactions and rebuild a clean PDF. Free browser tool with local file processing and no sign-up.
+- [Compare PDFs](https://www.registerbox.in/tools/compare-pdf): Side-by-side, overlay, blink and pixel-difference views. Free browser tool with local file processing and no sign-up.
+- [PDF Booklet Maker](https://www.registerbox.in/tools/pdf-booklet): Arrange sheets for folding, binding and duplex printing. Free browser tool with local file processing and no sign-up.
+- [Pages per sheet](https://www.registerbox.in/tools/pdf-n-up): Place 2, 4, 6, 9 or 16 pages on one sheet. Free browser tool with local file processing and no sign-up.
+- [PDF document inspector](https://www.registerbox.in/tools/pdf-inspector): Inspect pages, fonts, images, attachments and document metadata. Free browser tool with local file processing and no sign-up.
+- [Images to PDF](https://www.registerbox.in/tools/images-to-pdf): Images to PDF: One image or a whole set. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [Image to Excel](https://www.registerbox.in/tools/image-to-excel): Image to Excel: Read printed tables with OCR. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [Excel to PDF](https://www.registerbox.in/tools/excel-to-pdf): Excel to PDF: Sheets, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [Word to PDF](https://www.registerbox.in/tools/word-to-pdf): Word to PDF: Documents, ready to send. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [PowerPoint to PDF](https://www.registerbox.in/tools/powerpoint-to-pdf): PowerPoint to PDF: Slides, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [Text to PDF](https://www.registerbox.in/tools/text-to-pdf): Text to PDF: Notes into a document. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [OpenDocument to PDF](https://www.registerbox.in/tools/opendocument-to-pdf): OpenDocument to PDF: Open formats, made portable. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [PDF to images](https://www.registerbox.in/tools/pdf-to-images): PDF to images: A PNG for every page. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [PDF to Excel](https://www.registerbox.in/tools/pdf-to-excel): PDF to Excel: Extract selectable text. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [PDF to Word](https://www.registerbox.in/tools/pdf-to-word): PDF to Word: Text you can work with. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [PDF to PowerPoint](https://www.registerbox.in/tools/pdf-to-powerpoint): PDF to PowerPoint: One page, one slide. Convert files privately in your browser, up to 5 MB combined, without a login.
+- [PDF to text](https://www.registerbox.in/tools/pdf-to-text): PDF to text: Just the words you need. Convert files privately in your browser, up to 5 MB combined, without a login.
+
 ## Business questions and guides
 
 These public guides contain preparation checklists, practical explanations and linked official sources. Complete language versions have separate crawlable URLs. Language availability is generated from published translations.

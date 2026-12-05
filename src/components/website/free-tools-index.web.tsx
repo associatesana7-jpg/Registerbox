@@ -1,42 +1,432 @@
-import { TAX_TOOLS } from '@/lib/tax-tool-content';
-import { CA_TOOLS } from '@/lib/ca-tool-catalog';
-import { Link, type Href } from 'expo-router';
-import { WebBrand } from './brand.web';
-import { SiteFooter } from './footer.web';
-import { FreeToolCards } from './free-tools-callout.web';
-import { Seo, siteUrl } from './seo.web';
-import './free-tools-index.css';
-import './ca-tools.css';
-
-const path = '/tools';
-const description = 'Free CA, GST and income-tax tools for India. Calculate tax, reconcile GSTR-2B, extract bank and invoice data, check licences and convert PDFs. No login.';
-const toolLinks = [
-  { name: 'Business licence checker', path: '/tools/business-licence-checker' },
-  { name: 'Free PDF converter', path: '/tools/pdf-converter' },
-  { name: 'Indian language typing', path: '/tools/indian-language-typing' },
-  { name: 'Free CA tools for India', path: '/tools/ca-tools' },
-  ...TAX_TOOLS.map(tool => ({ name: tool.name, path: `/tools/${tool.id}` })),
-  ...CA_TOOLS.map(tool => ({ name: tool.name, path: `/tools/${tool.id}` })),
+import { pdfToolPath, PDF_TOOL_ROUTES } from "@/lib/pdf-tool-routes";
+import { Link, type Href } from "expo-router";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { TAX_TOOLS } from "@/lib/tax-tool-content";
+import { CA_TOOL_GROUPS } from "@/lib/ca-tool-catalog";
+import { ALL_PDF_TOOLS } from "@/lib/pdf-tool-content";
+import { PdfDrop } from "./pdf-drop.web";
+import { gstIntroVideo } from "@/data/gst-intro-video";
+import { Seo, siteUrl } from "./seo.web";
+import { ToolsShell, toolCategories } from "./tools-shell.web";
+type Tool = {
+  id: string;
+  name: string;
+  detail: string;
+  href: string;
+  icon: string;
+};
+const pdf: Tool[] = ALL_PDF_TOOLS.map((t) => ({
+  ...t,
+  href: pdfToolPath(t.id),
+}));
+pdf.push({
+  id: "converter",
+  name: "PDF & Office converter",
+  detail: "Convert images, Word, Excel, slides and PDF.",
+  href: "/tools/pdf-converter",
+  icon: "⇄",
+});
+pdf.push(...PDF_TOOL_ROUTES.filter(t => t.kind === "converter").map(t => ({ id: t.id, name: t.name, detail: t.description, href: pdfToolPath(t.id), icon: "⇄" })));
+const taxTools = TAX_TOOLS.map((t) => ({
+  id: t.id,
+  name: t.name,
+  detail: t.intro,
+  href: `/tools/${t.id}`,
+  icon: "₹",
+}));
+const ca = CA_TOOL_GROUPS.flatMap((g) =>
+  g.tools.map((t) => ({
+    id: t.id,
+    name: t.name,
+    detail: t.intro,
+    href: `/tools/${t.id}`,
+    icon: "▦",
+    group: g.id,
+  })),
+);
+const groups = [
+  {
+    ...toolCategories[0],
+    description:
+      "Work with PDFs privately. Merge, split, organise and convert.",
+    tools: pdf,
+  },
+  {
+    ...toolCategories[1],
+    description: "Calculate, check and prepare your GST records.",
+    tools: [
+      ...taxTools.filter((t) => /gst|hsn/.test(t.id)),
+      ...ca.filter((t) => t.group === "gst-checks"),
+    ],
+  },
+  {
+    ...toolCategories[2],
+    description: "Useful numbers for accountants and businesses in India.",
+    tools: [
+      ...taxTools.filter((t) => !/gst|hsn/.test(t.id)),
+      ...ca.filter((t) => t.group === "tax-and-accounts"),
+    ],
+  },
+  {
+    ...toolCategories[3],
+    description: "Less time moving numbers between documents.",
+    tools: ca.filter((t) => t.group === "documents-and-reconciliation"),
+  },
+  {
+    ...toolCategories[4],
+    description: "Find the next step. Write in your own language.",
+    tools: [
+      {
+        id: "business-licence-checker",
+        name: "Business licence checker",
+        detail: "Build a starting checklist with official sources.",
+        href: "/tools/business-licence-checker",
+        icon: "▣",
+      },
+      {
+        id: "indian-language-typing",
+        name: "Indian language typing",
+        detail: "Type familiar sounds and write in Indian scripts.",
+        href: "/tools/indian-language-typing",
+        icon: "T",
+      },
+    ],
+  },
 ];
-const schema = [
-  { '@type': 'CollectionPage', '@id': `${siteUrl}${path}#webpage`, url: `${siteUrl}${path}`, name: 'Free online tools by RegisterBox', description, inLanguage: 'en-IN', mainEntity: { '@id': `${siteUrl}${path}#tools` } },
-  { '@type': 'ItemList', '@id': `${siteUrl}${path}#tools`, name: 'Free RegisterBox tools', numberOfItems: toolLinks.length, itemListElement: toolLinks.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, name: tool.name, url: `${siteUrl}${tool.path}` })) },
-  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` }, { '@type': 'ListItem', position: 2, name: 'Free tools', item: `${siteUrl}${path}` }] },
-];
-
+const all = groups.flatMap((g) => g.tools);
+function useStoredList<T>(key: string): [T[], (items: T[]) => void] {
+  const raw = useSyncExternalStore(
+    (callback) => {
+      window.addEventListener("storage", callback);
+      window.addEventListener("rb-tools-storage", callback);
+      return () => {
+        window.removeEventListener("storage", callback);
+        window.removeEventListener("rb-tools-storage", callback);
+      };
+    },
+    () => {
+      try {
+        return localStorage.getItem(key) || "[]";
+      } catch {
+        return "[]";
+      }
+    },
+    () => "[]",
+  );
+  let items: T[] = [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) items = parsed;
+  } catch {}
+  return [
+    items,
+    (next) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(next));
+        window.dispatchEvent(new Event("rb-tools-storage"));
+      } catch {}
+    },
+  ];
+}
 export default function FreeToolsIndex() {
-  return <div className="rb-public-page rb-tool-index">
-    <Seo title="Free CA, GST & Accounting Tools India | RegisterBox" description={description} path={path} schema={schema}/>
-    <a className="rb-skip" href="#free-tools-main">Skip to tools</a>
-    <header className="rb-public-header rb-container"><WebBrand/><Link href="/">Back to RegisterBox <span aria-hidden="true">↗</span></Link></header>
-    <main className="rb-container rb-tool-index-main" id="free-tools-main">
-      <nav className="rb-tool-index-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Free tools</span></nav>
-      <section className="rb-tool-index-intro" aria-labelledby="free-tools-page-title"><span className="rb-eyebrow">A LITTLE LESS EVERYDAY WORK</span><h1 id="free-tools-page-title">Useful tools.<br/><span>Free for everyone.</span></h1><p>Calculate GST, TDS and advance tax, compare income tax regimes, reconcile purchases or turn a bank statement into Excel. Find business licences, convert documents and type Indian languages. Tools for chartered accountants, accountants and businesses in India, with explanations and official sources.</p><div className="rb-tool-index-promises"><span>✓ No login</span><span>✓ No payment</span><span>✓ Works in your browser</span></div></section>
-      <section className="ca-hub-banner" aria-labelledby="ca-tools-banner-title"><div><h2 id="ca-tools-banner-title">Tools for CA firms and accountants</h2><p>{CA_TOOLS.length} free tools for tax, GST, reconciliation and accounting. Find them together in the CA tools collection.</p></div><Link href={'/tools/ca-tools' as Href}>Explore CA tools <span aria-hidden="true">↗</span></Link></section>
-      <nav className="rb-free-tax-links" aria-label="Free chartered accountant tools">{CA_TOOLS.map(tool=><Link key={tool.id} href={`/tools/${tool.id}` as Href}>{tool.name} <span aria-hidden="true">↗</span></Link>)}</nav>
-      <section className="rb-tool-index-catalog" aria-labelledby="choose-free-tool"><h2 id="choose-free-tool">Pick the tool you need.</h2><FreeToolCards/></section>
-      <section className="rb-tool-index-guide" aria-labelledby="free-tools-guide"><div><h2 id="free-tools-guide">A clear place to start.</h2><p>Each tool explains how it works and its limits before you begin. Review your output before sharing it.</p></div><div><h3>Find the registrations to check</h3><p>The <Link href={'/tools/business-licence-checker' as Href}>business licence checker</Link> uses your location, activity and business details to build a starting checklist, with official sources and local checks. Answer in <Link href={'/tools/business-licence-checker' as Href}>English</Link>, <Link href={'/tools/business-licence-checker/hi' as Href}><span lang="hi">हिन्दी</span></Link> or <Link href={'/tools/business-licence-checker/kn' as Href}><span lang="kn">ಕನ್ನಡ</span></Link>. It is guidance rather than a government approval.</p><h3>Turn files into PDF and back</h3><p>The <Link href={'/tools/pdf-converter' as Href}>PDF converter</Link> accepts source files up to 5 MB combined. Convert images and supported Office files to PDF, or export PDF pages and selectable text to other formats. The format guide explains what is preserved.</p><h3>Write using English letters</h3><p><Link href={'/tools/indian-language-typing' as Href}>Indian language typing</Link> converts the sounds you type into the selected script. It is transliteration: spell a word as it sounds. It does not translate an English sentence into another language.</p></div></section>
-    </main>
-    <SiteFooter/>
-  </div>;
+  const [query, setQuery] = useState("");
+  const [favorites, setFavorites] = useStoredList<string>("rb-tool-favorites");
+  const [recent, setRecent] = useStoredList<{ name: string; date: string }>(
+    "rb-pdf-recent",
+  );
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        search.current?.focus();
+        search.current?.scrollIntoView({ block: "center" });
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  function star(id: string) {
+    const next = favorites.includes(id)
+      ? favorites.filter((t) => t !== id)
+      : [...favorites, id];
+    setFavorites(next);
+  }
+  function card(t: Tool, color: string, featured = false) {
+    return (
+      <article
+        className={`tk-card ${featured ? "tk-featured" : ""}`}
+        key={t.id}
+      >
+        {featured && (
+          <>
+            <div className="tk-card-label">
+              PDF <span>Featured</span>
+            </div>
+            <Link
+              href={t.href as Href}
+              className={`tk-art ${color}`}
+              aria-label={`Open ${t.name}`}
+            >
+              <div className={`tk-paper art-${t.id}`}>
+                {t.id === "compress" ? (
+                  <>
+                    <s>12.4 MB</s>
+                    <b>↓</b>
+                    <strong>Smaller PDF</strong>
+                  </>
+                ) : t.id === "merge" ? (
+                  <>
+                    <b>1 + 2 + 3</b>
+                    <strong>One document</strong>
+                  </>
+                ) : (
+                  <>
+                    <b>1 &nbsp; 2 &nbsp; 3</b>
+                    <strong>Arrange your pages ↻</strong>
+                  </>
+                )}
+              </div>
+            </Link>
+          </>
+        )}
+        <div className="tk-card-content">
+          <Link href={t.href as Href}>
+            <span className={`tk-icon ${color}`}>{t.icon}</span>
+            <h3>{t.name}</h3>
+            <p>{t.detail}</p>
+            {featured && <span className="tk-open">Open →</span>}
+          </Link>
+          <button
+            className={`tk-star ${favorites.includes(t.id) ? "selected" : ""}`}
+            aria-label={`${favorites.includes(t.id) ? "Unpin" : "Pin"} ${t.name}`}
+            aria-pressed={favorites.includes(t.id)}
+            onClick={() => star(t.id)}
+          >
+            {favorites.includes(t.id) ? "★" : "☆"}
+          </button>
+        </div>
+      </article>
+    );
+  }
+  return (
+    <ToolsShell>
+      <Seo
+        title="Free PDF, GST & Accounting Tools | RegisterBox"
+        description="Free browser tools for PDF pages, GST, tax and accounting. Merge, split, organise and convert PDFs. No login."
+        path="/tools"
+        schema={[
+          {
+            "@type": "ItemList",
+            numberOfItems: all.length,
+            itemListElement: all.map((t, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: t.name,
+              url: siteUrl + t.href,
+            })),
+          },
+        ]}
+      />
+      <section className="tk-hero">
+        <div>
+          <div className="tk-kicker">
+            <i /> RegisterBox · Your everyday toolbox
+          </div>
+          <h1>
+            Less busywork.
+            <br />
+            More <mark>done.</mark>
+          </h1>
+          <h2>Useful tools. Right in your browser.</h2>
+          <p>
+            PDFs. Documents. GST. Tax. Simple tools that help you get on with
+            your day. Free to use, with no sign-up.
+          </p>
+          <PdfDrop />
+        </div>
+        <aside className="tk-video">
+          <div className="tk-card-label">
+            MADE FOR YOUR BUSINESS <span>RegisterBox</span>
+          </div>
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={gstIntroVideo.poster}
+            width="1440"
+            height="1080"
+            aria-label={gstIntroVideo.title}
+          >
+            <source src={gstIntroVideo.src} type="video/mp4" />
+          </video>
+          <div>
+            <h2>
+              Your business.
+              <br />
+              Sorted.
+            </h2>
+            <p>See how RegisterBox helps you review and manage GST returns.</p>
+            <p className="tk-fine">
+              72-second app walkthrough. Sample business and illustrative
+              results; no government submission.
+            </p>
+            <Link href={gstIntroVideo.watchPath as Href}>
+              Watch the full walkthrough & transcript →
+            </Link>
+            <Link href={"/services/gst-returns" as Href}>
+              Get help with GST returns ↗
+            </Link>
+          </div>
+        </aside>
+      </section>
+      <section className="tk-section">
+        <div className="tk-section-title">
+          <h2>Quick actions</h2>
+          <hr />
+        </div>
+        <div className="tk-quick">
+          {[
+            pdf[1],
+            pdf[3],
+            pdf[2],
+            pdf[0],
+            taxTools[0],
+            all[all.length - 1],
+          ].map((t) => (
+            <Link key={t.id} href={t.href as Href}>
+              <span
+                className={`tk-icon ${pdf.includes(t) ? "coral" : "green"}`}
+              >
+                {t.icon}
+              </span>
+              {t.name}
+              <span>↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <div className="tk-personal">
+        <section id="recent">
+          <div className="tk-section-title">
+            <h2>Recent files</h2>
+            <hr />
+            {recent.length > 0 && (
+              <button
+                onClick={() => {
+                  setRecent([]);
+                }}
+              >
+                Clear
+              </button>
+            )}
+          </div>
+          <div className="tk-empty">
+            <h3>
+              {recent.length ? "Pick up your next task" : "A fresh start."}
+            </h3>
+            {recent.length ? (
+              recent.map((r, i) => (
+                <p key={i}>
+                  {r.name} <small>{r.date}</small>
+                </p>
+              ))
+            ) : (
+              <p>
+                PDF names appear here after you open them. Only names and dates
+                are kept in this browser.
+              </p>
+            )}
+            <small>
+              Files are never saved here. Choose the original file again to
+              continue.
+            </small>
+          </div>
+        </section>
+        <section id="favorites">
+          <div className="tk-section-title">
+            <h2>Your tools</h2>
+            <hr />
+          </div>
+          <div className="tk-favorites">
+            {favorites.length ? (
+              all
+                .filter((t) => favorites.includes(t.id))
+                .map((t) => (
+                  <Link key={t.id} href={t.href as Href}>
+                    ★ {t.name} →
+                  </Link>
+                ))
+            ) : (
+              <>
+                <span>☆</span>
+                <h3>Keep your favourites close.</h3>
+                <p>
+                  Tap the star on any tool. Your choices stay in this browser.
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+      </div>
+      <section className="tk-section" id="search">
+        <label className="tk-catalog-search">
+          ⌕{" "}
+          <input
+            ref={search}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${all.length} tools…`}
+            aria-label="Search tools"
+          />
+          <kbd>⌘ K</kbd>
+        </label>
+        {query && (
+          <p role="status">
+            {
+              all.filter((t) =>
+                (t.name + " " + t.detail)
+                  .toLowerCase()
+                  .includes(query.toLowerCase()),
+              ).length
+            }{" "}
+            matching tools
+          </p>
+        )}
+      </section>
+      {groups.map((g, i) => {
+        const visible = g.tools.filter((t) =>
+          (t.name + " " + t.detail).toLowerCase().includes(query.toLowerCase()),
+        );
+        if (!visible.length) return null;
+        return (
+          <section
+            className={`tk-category ${g.id === "pdf" ? "tk-pdf-category" : ""}`}
+            id={g.id}
+            key={g.id}
+          >
+            <div className="tk-category-heading">
+              <div>
+                <span className="tk-kicker">
+                  <span className={`tk-number ${g.color}`}>0{i + 1}</span>
+                  {g.name}
+                </span>
+                <h2>{g.name} tools</h2>
+                <p>{g.description}</p>
+              </div>
+              <div className="tk-count">
+                <b>{visible.length}</b>
+                <span>tools</span>
+              </div>
+            </div>
+            <div className="tk-tool-grid">
+              {visible.map((t, j) =>
+                card(t, g.color, g.id === "pdf" && j < 3 && !query),
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </ToolsShell>
+  );
 }

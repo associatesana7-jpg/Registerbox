@@ -17,3 +17,12 @@ await cp(join(source, 'legacy/build/pdf.worker.min.mjs'), join(target, 'pdf.work
 await cp(join(source, 'LICENSE'), join(target, 'LICENSE'));
 await writeFile(join(target, 'version.json'), `${JSON.stringify({ version })}\n`);
 console.log(`Prepared same-origin PDF.js ${version} worker, fonts and decoders.`);
+
+// Password/security and lossless rewriting run in an isolated browser worker.
+const qpdfSource = dirname(require.resolve('@arshad-shah/qpdf-wasm'));
+const qpdfTarget = fileURLToPath(new URL('../public/vendor/qpdf/', import.meta.url));
+await mkdir(qpdfTarget, { recursive: true });
+for (const name of ['index.js', 'qpdf.js', 'qpdf.wasm']) await cp(join(qpdfSource, name), join(qpdfTarget, name));
+for (const name of ['LICENSE', 'THIRD_PARTY_LICENSES']) await cp(join(qpdfSource, '..', name), join(qpdfTarget, name));
+await writeFile(join(qpdfTarget, 'version.json'), JSON.stringify({ version: '0.1.0', engine: 'qpdf 12.2.0' }) + '\n');
+console.log('Prepared same-origin QPDF password and optimisation engine.');

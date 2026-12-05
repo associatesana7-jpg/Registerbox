@@ -1,0 +1,402 @@
+[
+  {
+    "id": "organise",
+    "slug": "pdf-studio",
+    "name": "PDF Studio",
+    "kind": "pdf",
+    "description": "Reorder, select and rotate pages in one workspace. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Drag page thumbnails into order, select the pages to keep and rotate any page that needs turning.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "merge",
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "kind": "pdf",
+    "description": "Combine documents in the order you choose. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Add PDFs in the order you want, then arrange their pages before creating one document.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "compress",
+    "slug": "compress-pdf",
+    "name": "Compress PDF",
+    "kind": "pdf",
+    "description": "Make an image-based copy with adjustable quality. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Choose image quality and review the reported size. This mode makes an image-only copy when it saves space; use Lossless PDF compression to keep selectable text.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Image compression can remove selectable text and form interactivity. The tool keeps the prepared original if an image-only copy would be larger."
+  },
+  {
+    "id": "split",
+    "slug": "split-pdf",
+    "name": "Split PDF",
+    "kind": "pdf",
+    "description": "Split by ranges, individual pages or groups of pages. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Choose individual pages, selected pages, semicolon-separated range groups or a fixed number of pages per file. For example, 1-2;3,5-6 produces two PDFs.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "extract",
+    "slug": "extract-pdf-pages",
+    "name": "Extract pages",
+    "kind": "pdf",
+    "description": "Pick pages and save a new document. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Select the pages you need. The download includes those pages in the displayed order.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "delete",
+    "slug": "delete-pdf-pages",
+    "name": "Delete pages",
+    "kind": "pdf",
+    "description": "Remove pages you no longer need. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Remove unwanted pages and check that at least one page remains in the output.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "rotate",
+    "slug": "rotate-pdf",
+    "name": "Rotate pages",
+    "kind": "pdf",
+    "description": "Turn selected pages in 90° steps. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Turn page thumbnails in 90-degree steps. Check the orientation before downloading.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "duplicate",
+    "slug": "duplicate-pdf-pages",
+    "name": "Duplicate pages",
+    "kind": "pdf",
+    "description": "Copy a page within your document. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Use the plus control on a page to make a copy, then arrange it where it belongs.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "reverse",
+    "slug": "reverse-pdf-pages",
+    "name": "Reverse pages",
+    "kind": "pdf",
+    "description": "Turn the last page into the first. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Check the reversed thumbnail order before creating the PDF. The last source page becomes the first output page.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "watermark",
+    "slug": "watermark-pdf",
+    "name": "Add watermark",
+    "kind": "pdf",
+    "description": "Stamp your own text across selected pages. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Enter your watermark text, select the pages and create a new copy.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "number",
+    "slug": "add-pdf-page-numbers",
+    "name": "Page numbers",
+    "kind": "pdf",
+    "description": "Add a simple numbered footer. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Select pages and add numbered footers. The footer follows the visible page size, including rotated and cropped pages.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "crop",
+    "slug": "crop-pdf",
+    "name": "Crop PDF",
+    "kind": "pdf",
+    "description": "Trim the visible edges by a set margin. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Choose a margin to trim from the visible page edges. Cropping hides content outside the visible box; it does not securely remove that content.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Content outside the crop box can remain in the PDF. Use permanent redaction when content must be removed."
+  },
+  {
+    "id": "metadata",
+    "slug": "remove-pdf-metadata",
+    "name": "Remove metadata",
+    "kind": "pdf",
+    "description": "Remove document information and XMP metadata. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Create a copy without document information and XMP metadata. Visible page text stays in the document; use permanent redaction to remove sensitive page content.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "flatten",
+    "slug": "flatten-pdf",
+    "name": "Flatten forms",
+    "kind": "pdf",
+    "description": "Turn existing form values into page content. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Check the existing form values, then flatten them into page content. The output fields can no longer be filled interactively.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "editor",
+    "slug": "pdf-editor",
+    "name": "PDF Editor",
+    "kind": "pdf",
+    "description": "Add text, images and shapes, edit pages and fill forms. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Choose a tool, click or drag on the page, and adjust the selected object. You can add text, PNG/JPEG images, shapes and comments, or complete existing form fields.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Replacing text visually covers the original; it does not securely remove it. Use Secure PDF redaction for permanent removal. Visual signatures are not certificate-based."
+  },
+  {
+    "id": "annotate",
+    "slug": "annotate-pdf",
+    "name": "Annotate PDF",
+    "kind": "pdf",
+    "description": "Highlight, underline, draw and add comments. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Highlight or underline an area, draw a shape or freehand stroke, or add a comment. Select an object to adjust its placement.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "sign",
+    "slug": "sign-pdf",
+    "name": "Sign PDF",
+    "kind": "pdf",
+    "description": "Draw, type or upload a visual signature. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Type a name, draw a signature or upload a PNG/JPEG signature image. Position it on the document before exporting.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "These are visual signatures, not certificate-based digital signatures."
+  },
+  {
+    "id": "fill",
+    "slug": "fill-pdf-forms",
+    "name": "Fill PDF forms",
+    "kind": "pdf",
+    "description": "Complete text fields, checkboxes and choice fields. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Complete the existing standard AcroForm fields on the page or in the field list. Text, checkboxes, dropdowns, lists and radio choices are supported; read-only fields stay unchanged.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Standard AcroForms are supported. Specialized XFA forms and certificate-based signing are not supported."
+  },
+  {
+    "id": "lossless",
+    "slug": "lossless-pdf-compression",
+    "name": "Lossless PDF compression",
+    "kind": "pdf",
+    "description": "Optimise file structure while preserving text and images. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Optimise PDF structure and compressed streams without turning pages into images. If an unencrypted result would be larger, the original is retained.",
+    "limits": "One PDF up to 25 MB. Passwords are used locally and are not saved.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "protect",
+    "slug": "protect-pdf",
+    "name": "Protect PDF",
+    "kind": "pdf",
+    "description": "Encrypt your document with an AES-256 opening password. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Set an opening password and a different owner password. Choose the print, copy and editing permissions before creating an AES-256 encrypted copy.",
+    "limits": "One PDF up to 25 MB. Passwords are used locally and are not saved.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "unlock",
+    "slug": "unlock-pdf",
+    "name": "Unlock PDF",
+    "kind": "pdf",
+    "description": "Remove encryption using the password you know. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Enter the current opening or owner password, then create an unlocked copy. This tool requires a password you know.",
+    "limits": "One PDF up to 25 MB. Passwords are used locally and are not saved.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "change-password",
+    "slug": "change-pdf-password",
+    "name": "Change PDF password",
+    "kind": "pdf",
+    "description": "Replace a known document password and permissions. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Enter the current document password, choose a new opening password and separate owner password, and create a new protected copy.",
+    "limits": "One PDF up to 25 MB. Passwords are used locally and are not saved.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "permissions",
+    "slug": "pdf-permissions",
+    "name": "PDF permissions",
+    "kind": "pdf",
+    "description": "Set owner-password restrictions for supported readers. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Set a separate owner password and choose printing, copying and editing permissions. Restrictions depend on enforcement by the PDF reader.",
+    "limits": "One PDF up to 25 MB. Passwords are used locally and are not saved.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "redact",
+    "slug": "redact-pdf",
+    "name": "Secure PDF redaction",
+    "kind": "pdf",
+    "description": "Permanently burn in redactions and rebuild a clean PDF. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Draw boxes over information to remove, or search selectable text to mark whole text runs. Review every box before exporting. The output rebuilds all pages as images with redactions burned in.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Permanent redaction removes selectable text, interactive forms, original annotations, attachments and source metadata from every page. Review the resulting image-only document."
+  },
+  {
+    "id": "compare",
+    "slug": "compare-pdf",
+    "name": "Compare PDFs",
+    "kind": "pdf",
+    "description": "Side-by-side, overlay, blink and pixel-difference views. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Add exactly two PDFs. Compare matching pages side by side, by overlay or as a difference image. The full report includes per-page pixel changes, text-change flags and missing-page flags.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Scores compare rendered pixels with a 24/255 colour threshold. They are review aids, not a legal or semantic equivalence certificate."
+  },
+  {
+    "id": "booklet",
+    "slug": "pdf-booklet",
+    "name": "PDF Booklet Maker",
+    "kind": "pdf",
+    "description": "Arrange sheets for folding, binding and duplex printing. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Choose paper size, binding and signature size. Review the imposed front/back order and blank padding. Use duplex printing with short-edge flipping, then check a test sheet before a full print run.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "nup",
+    "slug": "pdf-n-up",
+    "name": "Pages per sheet",
+    "kind": "pdf",
+    "description": "Place 2, 4, 6, 9 or 16 pages on one sheet. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Choose 2, 4, 6, 9 or 16 source pages per sheet, a paper size and margins. The download preserves the embedded page content as selectable text where the original has it.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "inspect",
+    "slug": "pdf-inspector",
+    "name": "PDF document inspector",
+    "kind": "pdf",
+    "description": "Inspect pages, fonts, images, attachments and document metadata. Free browser tool with local file processing and no sign-up.",
+    "instruction": "Inspect page dimensions, rotation, fonts, images, annotations, form fields, metadata and embedded files. You can export a report, download attachments or edit document metadata.",
+    "limits": "Up to 25 MB combined and 100 source pages. The comparison tool requires exactly two PDFs.",
+    "caution": "Review the downloaded copy before sharing it. Editing may invalidate existing certificate-based signatures; your source file stays unchanged."
+  },
+  {
+    "id": "images-pdf",
+    "slug": "images-to-pdf",
+    "name": "Images to PDF",
+    "kind": "converter",
+    "description": "Images to PDF: One image or a whole set. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "JPG, PNG or WebP. Add several images in the order you want.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "image-excel",
+    "slug": "image-to-excel",
+    "name": "Image to Excel",
+    "kind": "converter",
+    "description": "Image to Excel: Read printed tables with OCR. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One clear JPG, PNG or WebP up to 5 MB. Printed English and numbers. Crop around a straight, readable table; check every OCR result.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Local OCR reads printed English and numbers. Check every extracted cell against the source image."
+  },
+  {
+    "id": "excel-pdf",
+    "slug": "excel-to-pdf",
+    "name": "Excel to PDF",
+    "kind": "converter",
+    "description": "Excel to PDF: Sheets, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One XLSX or CSV file. Non-empty worksheets become simple tables.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "word-pdf",
+    "slug": "word-to-pdf",
+    "name": "Word to PDF",
+    "kind": "converter",
+    "description": "Word to PDF: Documents, ready to send. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One DOCX file. Browser rendering may differ from Word’s print layout.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "powerpoint-pdf",
+    "slug": "powerpoint-to-pdf",
+    "name": "PowerPoint to PDF",
+    "kind": "converter",
+    "description": "PowerPoint to PDF: Slides, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One PPTX presentation. Static slide content is converted; advanced effects may differ.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "text-pdf",
+    "slug": "text-to-pdf",
+    "name": "Text to PDF",
+    "kind": "converter",
+    "description": "Text to PDF: Notes into a document. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One TXT, Markdown or RTF file, or paste your text. Markdown is rendered as plain text.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "opendocument-pdf",
+    "slug": "opendocument-to-pdf",
+    "name": "OpenDocument to PDF",
+    "kind": "converter",
+    "description": "OpenDocument to PDF: Open formats, made portable. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One ODT, ODP or ODS file. Uses a simplified text and image layout.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "pdf-images",
+    "slug": "pdf-to-images",
+    "name": "PDF to images",
+    "kind": "converter",
+    "description": "PDF to images: A PNG for every page. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One PDF, up to 50 pages. Multiple pages download together as a ZIP.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "pdf-excel",
+    "slug": "pdf-to-excel",
+    "name": "PDF to Excel",
+    "kind": "converter",
+    "description": "PDF to Excel: Extract selectable text. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One text-based PDF, up to 50 pages. Review the extracted rows and columns.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "pdf-word",
+    "slug": "pdf-to-word",
+    "name": "PDF to Word",
+    "kind": "converter",
+    "description": "PDF to Word: Text you can work with. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One text-based PDF, up to 50 pages. Extracts editable text into a simple Word document.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "pdf-powerpoint",
+    "slug": "pdf-to-powerpoint",
+    "name": "PDF to PowerPoint",
+    "kind": "converter",
+    "description": "PDF to PowerPoint: One page, one slide. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One PDF, up to 50 pages. Each page becomes a slide image, not editable slide elements.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  },
+  {
+    "id": "pdf-text",
+    "slug": "pdf-to-text",
+    "name": "PDF to text",
+    "kind": "converter",
+    "description": "PDF to text: Just the words you need. Convert files privately in your browser, up to 5 MB combined, without a login.",
+    "instruction": "One text-based PDF, up to 50 pages. Downloads selectable text as a UTF-8 TXT file.",
+    "limits": "Up to 5 MB combined input. PDF inputs support up to 50 pages. Check the format-specific instructions before adding files.",
+    "caution": "Conversions use the browser and may simplify layout. Review the downloaded file; the format support table below explains what is retained."
+  }
+]

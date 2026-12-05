@@ -1,3 +1,4 @@
+import { PdfToolSeo, PdfToolGuide } from './pdf-tool-discovery.web';
 import { Link } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { convertFiles, MAX_CONVERSION_BYTES, validateConversionFiles, type ConversionMode, type ConversionResult } from '@/lib/file-converter.web';
@@ -80,8 +81,8 @@ function ImageThumbnail({ file }: { file: File }) {
   return error ? <span className="rb-converter-preview-error" role="status" title={error}>Preview unavailable</span> : <img ref={previewImage} className="rb-converter-thumbnail" alt={`Preview of ${file.name}`}/>;
 }
 
-export default function PdfConverterPage() {
-  const [mode, setMode] = useState<ConversionMode>('images-pdf');
+export default function PdfConverterPage({ initialMode }: { initialMode?: ConversionMode } = {}) {
+  const [mode, setMode] = useState<ConversionMode>(initialMode || 'images-pdf');
   const [files, setFiles] = useState<File[]>([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -207,14 +208,14 @@ export default function PdfConverterPage() {
   }
 
   return <div className="rb-public-page rb-converter">
-    <Seo title="Free PDF Converter | Word, Excel, PowerPoint & Images | RegisterBox" description={description} path={path} schema={converterSchema}/>
+    <>{initialMode ? <PdfToolSeo id={initialMode}/> : <Seo title="Free PDF Converter | Word, Excel, PowerPoint & Images | RegisterBox" description={description} path={path} schema={converterSchema}/>}</>
     <header className="rb-public-header rb-container"><WebBrand/><Link href="/">Back to RegisterBox <span aria-hidden="true">↗</span></Link></header>
     <main className="rb-container rb-converter-main">
       <nav className="rb-converter-breadcrumb" id="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Free PDF converter</span></nav>
       <section className="rb-converter-intro" aria-labelledby="converter-title">
         <div className="rb-converter-eyebrow"><span/> A LITTLE LESS PAPERWORK</div>
-        <div className="rb-converter-heading"><h1 id="converter-title">Free PDF<br/><span>converter.</span></h1><div><span className="rb-converter-free">100% free</span><p>A new format. Less paperwork.<br/>Word, Excel, PowerPoint, images and more.</p><div className="rb-converter-promises"><span><Icon name="check" size={15}/> No sign-up</span><span><Icon name="check" size={15}/> No watermark</span><span><Icon name="lock" size={15}/> On your device</span></div></div></div>
-        <p className="rb-converter-answer">Convert Word, Excel, PowerPoint, images and text to PDF for free, or turn PDF pages into Word, Excel, PowerPoint, PNG images and plain text. Add source files up to <strong>5 MB total</strong>; conversion happens in your browser, without login or a file upload to a conversion server.</p>
+        <div className="rb-converter-heading"><h1 id="converter-title">{initialMode ? modes.find(item => item.id === initialMode)!.title : <>Free PDF<br/><span>converter.</span></>}</h1><div><span className="rb-converter-free">100% free</span><p>A new format. Less paperwork.<br/>Word, Excel, PowerPoint, images and more.</p><div className="rb-converter-promises"><span><Icon name="check" size={15}/> No sign-up</span><span><Icon name="check" size={15}/> No watermark</span><span><Icon name="lock" size={15}/> On your device</span></div></div></div>
+        <p className="rb-converter-answer">{initialMode ? modes.find(item => item.id === initialMode)!.hint : "Convert Word, Excel, PowerPoint, images and text to PDF for free, or turn PDF pages into Word, Excel, PowerPoint, PNG images and plain text."} Add source files up to <strong>5 MB total</strong>; conversion happens in your browser, without login or a file upload to a conversion server.</p>
         <div className="rb-converter-intro-links"><a href="#converter-formats">See all 12 conversions <span aria-hidden="true">↓</span></a><a href="#converter-how-to">How to convert a file <span aria-hidden="true">↓</span></a></div>
       </section>
 
@@ -261,6 +262,7 @@ export default function PdfConverterPage() {
       <section className="rb-converter-faq" id="converter-faq" aria-labelledby="converter-faq-title"><div><div className="rb-converter-eyebrow">A FEW USEFUL DETAILS</div><h2 id="converter-faq-title">PDF conversion.<br/>Clear answers.</h2><p>Formats, privacy and limits.<br/>No account needed.</p></div><div>{converterFaqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
       <p className="rb-converter-reviewed">Written and maintained by <Link href="/contact">RegisterBox</Link> · Reviewed <time dateTime={converterReviewedDate}>28 October 2026</time>. Format support and limits describe this browser tool; review each converted file before use.</p>
       <div className="rb-converter-more"><div><span className="rb-converter-eyebrow">A LITTLE MORE OFF YOUR PLATE</span><h2>Paperwork beyond a PDF?</h2><p>Explore registration and compliance support for your business.</p></div><Link href="/services">Explore services <Icon name="arrow" size={20}/></Link></div>
+      {initialMode && <PdfToolGuide id={initialMode}/>}
     </main>
     <SiteFooter/>
   </div>;
