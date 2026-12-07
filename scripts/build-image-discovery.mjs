@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const tools=JSON.parse(fs.readFileSync('src/data/image-tools.json','utf8'));
+const site='https://www.registerbox.in',paths=new Set(['/tools/images',...tools.filter(t=>t.op!=='pdf').map(t=>t.path)]);
+const source=fs.readFileSync('public/sitemap.xml','utf8').replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(entry,url)=>paths.has(new URL(url).pathname)?'':entry);
+const entries=[...paths].map(path=>`  <url><loc>${site}${path}</loc><lastmod>2026-12-07</lastmod></url>`).join('\n');
+fs.writeFileSync('public/sitemap.xml',source.replace('</urlset>',entries+'\n</urlset>'));
+fs.writeFileSync('public/image-tool-urls.txt',tools.map(t=>site+t.path).join('\n')+'\n');
+fs.writeFileSync('public/image-tools.json',JSON.stringify({tools:tools.map(t=>({name:t.name,url:site+t.path,description:t.description}))},null,2)+'\n');
+const llms=fs.readFileSync('public/llms.txt','utf8').replace(/\n## Image tool URLs\n[\s\S]*?(?=\n## |$)/,'');
+fs.writeFileSync('public/llms.txt',llms+'\n## Image tool URLs\n\n'+tools.map(t=>`- [${t.name}](${site}${t.path}): ${t.description}`).join('\n')+'\n');
+console.log(`Prepared ${tools.length} image URLs and ${paths.size} sitemap entries.`);

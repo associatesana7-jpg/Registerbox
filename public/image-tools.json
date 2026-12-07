@@ -1,0 +1,499 @@
+{
+  "tools": [
+    {
+      "name": "Photo Editor",
+      "url": "https://www.registerbox.in/tools/photo-editor",
+      "description": "Crop, adjust colour and add text, shapes or freehand marks to a new image."
+    },
+    {
+      "name": "Screenshot Studio",
+      "url": "https://www.registerbox.in/tools/screenshot-studio",
+      "description": "Place a screenshot on a coloured background with padding, shadow and a window frame."
+    },
+    {
+      "name": "Image Compressor",
+      "url": "https://www.registerbox.in/tools/image-compressor",
+      "description": "Choose image quality, compare the result and download a smaller copy when possible."
+    },
+    {
+      "name": "Image Converter",
+      "url": "https://www.registerbox.in/tools/image-converter",
+      "description": "Convert a supported image to PNG, JPEG, WebP or AVIF."
+    },
+    {
+      "name": "Image Resizer",
+      "url": "https://www.registerbox.in/tools/image-resizer",
+      "description": "Set pixel dimensions or a percentage, with optional aspect-ratio locking."
+    },
+    {
+      "name": "Image Cropper",
+      "url": "https://www.registerbox.in/tools/image-cropper",
+      "description": "Choose a crop rectangle or aspect ratio and export the selected area."
+    },
+    {
+      "name": "Image Rotator",
+      "url": "https://www.registerbox.in/tools/image-rotator",
+      "description": "Turn an image by any angle, with controls for mirroring and straightening."
+    },
+    {
+      "name": "Image Metadata",
+      "url": "https://www.registerbox.in/tools/image-metadata",
+      "description": "Read dimensions, format and available EXIF, camera and GPS properties."
+    },
+    {
+      "name": "Remove Image Metadata",
+      "url": "https://www.registerbox.in/tools/remove-image-metadata",
+      "description": "Remove EXIF, GPS, comments and text metadata from JPEG, PNG or WebP without recompressing pixels."
+    },
+    {
+      "name": "Image Optimizer",
+      "url": "https://www.registerbox.in/tools/image-optimizer",
+      "description": "Create a WebP copy for the web and compare its bytes with the original."
+    },
+    {
+      "name": "Batch Resize",
+      "url": "https://www.registerbox.in/tools/batch-image-resize",
+      "description": "Resize a set of images using the same width, height or percentage."
+    },
+    {
+      "name": "Batch Converter",
+      "url": "https://www.registerbox.in/tools/batch-image-converter",
+      "description": "Convert a set of images to a common output format and download a ZIP."
+    },
+    {
+      "name": "Batch Compressor",
+      "url": "https://www.registerbox.in/tools/batch-image-compressor",
+      "description": "Apply a quality setting to several images and review the output sizes."
+    },
+    {
+      "name": "Blur and Redact",
+      "url": "https://www.registerbox.in/tools/image-blur-redact",
+      "description": "Draw a region to blur or cover permanently in the exported raster image."
+    },
+    {
+      "name": "Pixelate Selected Area",
+      "url": "https://www.registerbox.in/tools/image-region-pixelate",
+      "description": "Choose a region and replace its pixels with visible blocks."
+    },
+    {
+      "name": "Image Splitter",
+      "url": "https://www.registerbox.in/tools/image-splitter",
+      "description": "Cut one image into a selected number of rows and columns."
+    },
+    {
+      "name": "Image Combiner",
+      "url": "https://www.registerbox.in/tools/image-combiner",
+      "description": "Join images in a row or column with adjustable spacing and background."
+    },
+    {
+      "name": "Contact Sheet",
+      "url": "https://www.registerbox.in/tools/image-contact-sheet",
+      "description": "Arrange images into a grid with optional file-name captions."
+    },
+    {
+      "name": "Color Extractor",
+      "url": "https://www.registerbox.in/tools/image-color-extractor",
+      "description": "Find frequently occurring image colours and copy their hex values."
+    },
+    {
+      "name": "Palette from Image",
+      "url": "https://www.registerbox.in/tools/image-palette",
+      "description": "Create a colour palette and download CSS variables or a colour-strip image."
+    },
+    {
+      "name": "Image Dimensions",
+      "url": "https://www.registerbox.in/tools/image-dimensions",
+      "description": "Check width, height, aspect ratio, megapixels and encoded file size."
+    },
+    {
+      "name": "Image Compare",
+      "url": "https://www.registerbox.in/tools/image-compare",
+      "description": "Compare two images using a reveal slider, overlay or difference view."
+    },
+    {
+      "name": "Image Watermark",
+      "url": "https://www.registerbox.in/tools/image-watermark",
+      "description": "Place or repeat a text watermark on one image or a batch."
+    },
+    {
+      "name": "Image Filters",
+      "url": "https://www.registerbox.in/tools/image-filters",
+      "description": "Try Noir, Warm, Matte, Cool and Vintage colour treatments."
+    },
+    {
+      "name": "Image Effects",
+      "url": "https://www.registerbox.in/tools/image-effects",
+      "description": "Choose from 21 pixel effects and adjust their strength."
+    },
+    {
+      "name": "Grayscale Image",
+      "url": "https://www.registerbox.in/tools/grayscale-image",
+      "description": "Remove colour while preserving a luminance-based tonal image."
+    },
+    {
+      "name": "Sepia Filter",
+      "url": "https://www.registerbox.in/tools/sepia-image",
+      "description": "Apply a warm brown treatment to the image."
+    },
+    {
+      "name": "Invert Colors",
+      "url": "https://www.registerbox.in/tools/invert-image-colors",
+      "description": "Turn red, green and blue values into their colour negatives."
+    },
+    {
+      "name": "Duotone Effect",
+      "url": "https://www.registerbox.in/tools/duotone-image",
+      "description": "Map shadows and highlights between two chosen colours."
+    },
+    {
+      "name": "Posterize Image",
+      "url": "https://www.registerbox.in/tools/posterize-image",
+      "description": "Reduce each colour channel to a chosen number of levels."
+    },
+    {
+      "name": "Black and White Threshold",
+      "url": "https://www.registerbox.in/tools/threshold-image",
+      "description": "Create pure black and white pixels using an adjustable cutoff."
+    },
+    {
+      "name": "Emboss Effect",
+      "url": "https://www.registerbox.in/tools/emboss-image",
+      "description": "Create a raised-relief effect from neighbouring pixel differences."
+    },
+    {
+      "name": "Edge Detection",
+      "url": "https://www.registerbox.in/tools/image-edge-detection",
+      "description": "Show strong image edges using a Sobel filter."
+    },
+    {
+      "name": "Photo to Pencil Sketch",
+      "url": "https://www.registerbox.in/tools/photo-pencil-sketch",
+      "description": "Create a monochrome pencil-style effect from image edges and tones."
+    },
+    {
+      "name": "Halftone Generator",
+      "url": "https://www.registerbox.in/tools/image-halftone",
+      "description": "Replace tonal regions with a regular dot screen."
+    },
+    {
+      "name": "Pixelate Image",
+      "url": "https://www.registerbox.in/tools/pixelate-image",
+      "description": "Reduce detail into blocks across the whole image."
+    },
+    {
+      "name": "Colorize Image",
+      "url": "https://www.registerbox.in/tools/colorize-image",
+      "description": "Tint the image with a chosen colour while retaining tonal variation."
+    },
+    {
+      "name": "Vignette",
+      "url": "https://www.registerbox.in/tools/image-vignette",
+      "description": "Darken the edges around a chosen-strength centre focus."
+    },
+    {
+      "name": "Film Grain",
+      "url": "https://www.registerbox.in/tools/image-film-grain",
+      "description": "Add adjustable, repeatable monochrome grain."
+    },
+    {
+      "name": "Blur Image",
+      "url": "https://www.registerbox.in/tools/blur-image",
+      "description": "Soften the whole image with an adjustable blur radius."
+    },
+    {
+      "name": "Sharpen Image",
+      "url": "https://www.registerbox.in/tools/sharpen-image",
+      "description": "Increase local edge contrast with an adjustable sharpening amount."
+    },
+    {
+      "name": "Gamma Correction",
+      "url": "https://www.registerbox.in/tools/image-gamma",
+      "description": "Change midtone brightness using a gamma curve."
+    },
+    {
+      "name": "Hue Shift",
+      "url": "https://www.registerbox.in/tools/image-hue-shift",
+      "description": "Rotate hues while keeping colour saturation and lightness relationships."
+    },
+    {
+      "name": "Solarize",
+      "url": "https://www.registerbox.in/tools/solarize-image",
+      "description": "Invert channel values above a chosen cutoff for a partial-negative effect."
+    },
+    {
+      "name": "Color Blindness Check",
+      "url": "https://www.registerbox.in/tools/image-color-blindness-check",
+      "description": "Preview approximate protanopia, deuteranopia, tritanopia and monochrome views."
+    },
+    {
+      "name": "Image Viewer",
+      "url": "https://www.registerbox.in/tools/image-viewer",
+      "description": "Zoom, pan and move through a selected set of image files."
+    },
+    {
+      "name": "Rotate, Flip and Crop Batch",
+      "url": "https://www.registerbox.in/tools/batch-image-transform",
+      "description": "Apply a common rotation, mirror, ratio crop and frame to multiple images."
+    },
+    {
+      "name": "Image Flipper",
+      "url": "https://www.registerbox.in/tools/image-flipper",
+      "description": "Mirror an image horizontally, vertically or both."
+    },
+    {
+      "name": "Batch Rotate",
+      "url": "https://www.registerbox.in/tools/batch-image-rotate",
+      "description": "Rotate or mirror several images in one operation."
+    },
+    {
+      "name": "Batch Crop to Ratio",
+      "url": "https://www.registerbox.in/tools/batch-image-crop",
+      "description": "Centre-crop multiple images to a selected aspect ratio."
+    },
+    {
+      "name": "Add Border and Frame",
+      "url": "https://www.registerbox.in/tools/image-border-frame",
+      "description": "Add padding, a solid border and an optional shadow around an image."
+    },
+    {
+      "name": "Rounded Corners",
+      "url": "https://www.registerbox.in/tools/image-rounded-corners",
+      "description": "Create transparent corners with an adjustable radius."
+    },
+    {
+      "name": "Circle Crop",
+      "url": "https://www.registerbox.in/tools/image-circle-crop",
+      "description": "Create a circular crop on a transparent square canvas."
+    },
+    {
+      "name": "Stitch Screenshots Vertically",
+      "url": "https://www.registerbox.in/tools/stitch-screenshots",
+      "description": "Stack images from top to bottom in your chosen order."
+    },
+    {
+      "name": "Stitch Images Side by Side",
+      "url": "https://www.registerbox.in/tools/stitch-images-side-by-side",
+      "description": "Join images from left to right on one canvas."
+    },
+    {
+      "name": "Browser Mockup",
+      "url": "https://www.registerbox.in/tools/image-browser-mockup",
+      "description": "Put a screenshot in a simplified browser-window frame."
+    },
+    {
+      "name": "macOS Window Frame",
+      "url": "https://www.registerbox.in/tools/image-macos-frame",
+      "description": "Add a window title bar with three coloured window controls."
+    },
+    {
+      "name": "Windows Window Frame",
+      "url": "https://www.registerbox.in/tools/image-windows-frame",
+      "description": "Add a simplified Windows-style title bar to a screenshot."
+    },
+    {
+      "name": "Phone Mockup",
+      "url": "https://www.registerbox.in/tools/image-phone-mockup",
+      "description": "Fit an image inside a generic phone frame without a device-brand claim."
+    },
+    {
+      "name": "Laptop Mockup",
+      "url": "https://www.registerbox.in/tools/image-laptop-mockup",
+      "description": "Show a screenshot inside a generic laptop-screen frame."
+    },
+    {
+      "name": "JPG to PNG",
+      "url": "https://www.registerbox.in/tools/jpg-to-png",
+      "description": "Decode JPEG images and save PNG copies."
+    },
+    {
+      "name": "PNG to JPG",
+      "url": "https://www.registerbox.in/tools/png-to-jpg",
+      "description": "Save PNG images as JPEG, using your selected matte behind transparency."
+    },
+    {
+      "name": "JPG to WebP",
+      "url": "https://www.registerbox.in/tools/jpg-to-webp",
+      "description": "Save JPEG images in the WebP format at a chosen quality."
+    },
+    {
+      "name": "PNG to WebP",
+      "url": "https://www.registerbox.in/tools/png-to-webp",
+      "description": "Save PNG images as WebP with adjustable quality."
+    },
+    {
+      "name": "WebP to JPG",
+      "url": "https://www.registerbox.in/tools/webp-to-jpg",
+      "description": "Convert WebP images to JPEG with an opaque background."
+    },
+    {
+      "name": "WebP to PNG",
+      "url": "https://www.registerbox.in/tools/webp-to-png",
+      "description": "Convert WebP images to PNG and retain supported transparency."
+    },
+    {
+      "name": "AVIF to JPG",
+      "url": "https://www.registerbox.in/tools/avif-to-jpg",
+      "description": "Decode AVIF images locally and export JPEG copies."
+    },
+    {
+      "name": "AVIF to PNG",
+      "url": "https://www.registerbox.in/tools/avif-to-png",
+      "description": "Decode AVIF images locally and export PNG copies."
+    },
+    {
+      "name": "BMP to PNG",
+      "url": "https://www.registerbox.in/tools/bmp-to-png",
+      "description": "Decode BMP images and export PNG copies."
+    },
+    {
+      "name": "GIF to PNG",
+      "url": "https://www.registerbox.in/tools/gif-to-png",
+      "description": "Export the first composited GIF frame as PNG; use the frame extractor for every frame."
+    },
+    {
+      "name": "GIF Maker",
+      "url": "https://www.registerbox.in/tools/image-gif-maker",
+      "description": "Make an animated GIF from an ordered sequence of images."
+    },
+    {
+      "name": "Favicon Generator",
+      "url": "https://www.registerbox.in/tools/image-favicon-generator",
+      "description": "Create ICO, PNG, Apple-touch and PWA icon files from an image or text."
+    },
+    {
+      "name": "Letter and Emoji Favicon",
+      "url": "https://www.registerbox.in/tools/letter-emoji-favicon",
+      "description": "Draw a letter, initials or an available system emoji into favicon sizes."
+    },
+    {
+      "name": "Image to ICO",
+      "url": "https://www.registerbox.in/tools/image-to-ico",
+      "description": "Create a multi-size ICO file with PNG-backed entries."
+    },
+    {
+      "name": "App Icon Generator",
+      "url": "https://www.registerbox.in/tools/app-icon-generator",
+      "description": "Export named icon sizes and platform catalog files for iOS and Android."
+    },
+    {
+      "name": "Remove Solid Background",
+      "url": "https://www.registerbox.in/tools/remove-solid-image-background",
+      "description": "Make a selected background colour transparent with adjustable tolerance."
+    },
+    {
+      "name": "Remove White Background",
+      "url": "https://www.registerbox.in/tools/remove-white-image-background",
+      "description": "Remove near-white pixels, including enclosed white areas inside lettering."
+    },
+    {
+      "name": "Signature Extractor",
+      "url": "https://www.registerbox.in/tools/image-signature-extractor",
+      "description": "Extract dark handwriting from a light background into a transparent PNG."
+    },
+    {
+      "name": "Green Screen Remover",
+      "url": "https://www.registerbox.in/tools/image-green-screen",
+      "description": "Make green or blue screen pixels transparent with spill reduction."
+    },
+    {
+      "name": "Meme Generator",
+      "url": "https://www.registerbox.in/tools/image-meme-generator",
+      "description": "Add outlined top and bottom text to a chosen image."
+    },
+    {
+      "name": "Add Caption to Image",
+      "url": "https://www.registerbox.in/tools/image-caption",
+      "description": "Add a separate caption bar above or below the image."
+    },
+    {
+      "name": "Add Text to Image",
+      "url": "https://www.registerbox.in/tools/image-add-text",
+      "description": "Position text with adjustable size, colour and outline."
+    },
+    {
+      "name": "Image to ASCII Art",
+      "url": "https://www.registerbox.in/tools/image-ascii-art",
+      "description": "Turn image tones into plain text, Unicode blocks or escaped colour HTML."
+    },
+    {
+      "name": "Sprite Sheet Generator",
+      "url": "https://www.registerbox.in/tools/image-sprite-sheet",
+      "description": "Pack images into a PNG sheet and export matching CSS and JSON coordinates."
+    },
+    {
+      "name": "Placeholder Image Generator",
+      "url": "https://www.registerbox.in/tools/placeholder-image-generator",
+      "description": "Generate a labelled placeholder in PNG, JPEG, WebP or SVG."
+    },
+    {
+      "name": "Image to Base64",
+      "url": "https://www.registerbox.in/tools/image-to-base64",
+      "description": "Encode a validated image as a Base64 data URI."
+    },
+    {
+      "name": "Batch Image Processor",
+      "url": "https://www.registerbox.in/tools/batch-image-processor",
+      "description": "Resize, convert, crop and rotate selected images into a ZIP."
+    },
+    {
+      "name": "Images to PDF",
+      "url": "https://www.registerbox.in/tools/images-to-pdf",
+      "description": "Combine supported image files into a PDF using the existing image-to-PDF converter."
+    },
+    {
+      "name": "PDF to Images",
+      "url": "https://www.registerbox.in/tools/pdf-to-images",
+      "description": "Render PDF pages to image files using the existing PDF converter."
+    },
+    {
+      "name": "Extract PDF Images",
+      "url": "https://www.registerbox.in/tools/extract-pdf-images",
+      "description": "Extract supported raster image objects from PDF pages into PNG files."
+    },
+    {
+      "name": "SVG to PNG",
+      "url": "https://www.registerbox.in/tools/svg-to-png",
+      "description": "Validate a self-contained SVG and rasterise it at your chosen size."
+    },
+    {
+      "name": "Color Blindness Simulator",
+      "url": "https://www.registerbox.in/tools/image-color-blindness-simulator",
+      "description": "Save an approximate colour-vision simulation of a photo or chart."
+    },
+    {
+      "name": "Background Generator",
+      "url": "https://www.registerbox.in/tools/image-background-generator",
+      "description": "Generate gradient, mesh, pattern or noise backgrounds at a chosen size."
+    },
+    {
+      "name": "Mesh Gradient Generator",
+      "url": "https://www.registerbox.in/tools/mesh-gradient-generator",
+      "description": "Blend chosen colours into a soft, multicolour background."
+    },
+    {
+      "name": "Pattern Generator",
+      "url": "https://www.registerbox.in/tools/image-pattern-generator",
+      "description": "Draw dots, grids, stripes, waves, checks or geometric patterns."
+    },
+    {
+      "name": "Noise Texture Generator",
+      "url": "https://www.registerbox.in/tools/noise-texture-generator",
+      "description": "Generate a seeded grain texture with adjustable strength and opacity."
+    },
+    {
+      "name": "CSS Pattern Generator",
+      "url": "https://www.registerbox.in/tools/css-pattern-generator",
+      "description": "Create a repeating pattern preview and download its CSS."
+    },
+    {
+      "name": "GIF Frame Extractor",
+      "url": "https://www.registerbox.in/tools/gif-frame-extractor",
+      "description": "Decode an animated GIF into composited PNG frames with timing metadata."
+    },
+    {
+      "name": "Webcam Photo",
+      "url": "https://www.registerbox.in/tools/webcam-photo",
+      "description": "Take a local camera photo with an optional countdown after allowing camera access."
+    }
+  ]
+}

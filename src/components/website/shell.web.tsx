@@ -1,3 +1,4 @@
+import { IMAGE_TOOLS } from "@/lib/image-tool-catalog";
 import { PDF_TOOL_ROUTES } from "@/lib/pdf-tool-routes";
 import { CA_TOOLS } from '@/lib/ca-tool-catalog';
 import { TAX_TOOLS } from '@/lib/tax-tool-content';
@@ -172,7 +173,7 @@ export function WebShell({ children }: PropsWithChildren) {
   if (pathname === '/privacy-operations' || pathname === '/control-center' || pathname.startsWith('/control-center/')) return <><Head><meta name="robots" content="noindex,nofollow"/></Head>{children}</>;
   const landing = pathname === '/' && !segments.includes('(tabs)' as never);
   const regionalBlog = blogLocales.some(locale => pathname === `/${locale.code}/blog` || pathname.startsWith(`/${locale.code}/blog/`));
-  const publicTool = PDF_TOOL_ROUTES.some(tool => pathname === `/tools/${tool.slug}`) || CA_TOOLS.some(tool => pathname === `/tools/${tool.id}`) || pathname === '/tools/ca-tools' || TAX_TOOLS.some(tool => pathname === `/tools/${tool.id}`) || pathname === '/tools' || pathname === '/tools/pdf-tools' || pathname === '/tools/pdf-converter' || pathname === '/tools/indian-language-typing' || ['/tools/business-licence-checker', '/tools/business-licence-checker/hi', '/tools/business-licence-checker/kn'].includes(pathname);
+  const publicTool = pathname === "/tools/images" || IMAGE_TOOLS.some(tool => pathname === tool.path) || PDF_TOOL_ROUTES.some(tool => pathname === `/tools/${tool.slug}`) || CA_TOOLS.some(tool => pathname === `/tools/${tool.id}`) || pathname === '/tools/ca-tools' || TAX_TOOLS.some(tool => pathname === `/tools/${tool.id}`) || pathname === '/tools' || pathname === '/tools/pdf-tools' || pathname === '/tools/pdf-converter' || pathname === '/tools/indian-language-typing' || ['/tools/business-licence-checker', '/tools/business-licence-checker/hi', '/tools/business-licence-checker/kn'].includes(pathname);
   const publicPage = landing || publicTool || regionalBlog || pathname.startsWith('/watch/') || pathname === '/checkout' || pathname === '/blog' || pathname.startsWith('/blog/') || pathname.startsWith('/auth') || pathname === '/contact' || pathname === '/privacy' || pathname === '/policies' || pathname === '/delete-account' || pathname === '/services' || pathname.startsWith('/services/');
   const leadPromptPage = landing || regionalBlog || pathname === '/blog' || pathname.startsWith('/blog/') || pathname === '/contact' || pathname === '/services' || pathname.startsWith('/services/');
   if (publicPage) return <>{pathname.startsWith('/auth') && <Head><meta name="robots" content="noindex,nofollow"/></Head>}{leadPromptPage && <PublicLeadPrompt/>}{children}</>;

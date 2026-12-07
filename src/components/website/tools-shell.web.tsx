@@ -8,6 +8,7 @@ export const toolCategories = [
   { id: "accounts", name: "Tax & accounts", icon: "▦", color: "purple" },
   { id: "documents", name: "Documents", icon: "▱", color: "blue" },
   { id: "business", name: "Business & writing", icon: "T", color: "yellow" },
+  { id: "images", name: "Images", icon: "▧", color: "blue" },
 ];
 export function ToolsShell({
   children,
@@ -89,15 +90,15 @@ export function ToolsShell({
             ☆ <span>Favorites</span>
           </Link>
           <small className="tk-nav-label">YOUR TOOLBOX</small>
-          {toolCategories.map((c) => (
+          {[toolCategories[5], ...toolCategories.slice(0, 5)].map((c) => (
             <Link
-              onPress={(event) => navigateSection(event, c.id)}
+              onPress={(event) => { if(c.id !== "images") navigateSection(event, c.id); else setOpen(false); }}
               className="tk-nav"
               key={c.id}
-              href={`/tools#${c.id}` as Href}
+              href={(c.id === "images" ? "/tools/images" : `/tools#${c.id}`) as Href}
             >
               <span className={`tk-icon ${c.color}`}>{c.icon}</span>
-              <span>{c.name}</span>
+              <span>{c.name}</span>{c.id === "images" && <small>99</small>}
               <span className="tk-chevron">›</span>
             </Link>
           ))}

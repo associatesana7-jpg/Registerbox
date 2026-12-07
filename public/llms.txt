@@ -211,3 +211,105 @@ These public guides contain preparation checklists, practical explanations and l
 - [हिन्दी guides](https://www.registerbox.in/hi/blog)
 - [ಕನ್ನಡ guides](https://www.registerbox.in/kn/blog)
 - [தமிழ் guides](https://www.registerbox.in/ta/blog)
+
+## Image tool URLs
+
+- [Photo Editor](https://www.registerbox.in/tools/photo-editor): Crop, adjust colour and add text, shapes or freehand marks to a new image.
+- [Screenshot Studio](https://www.registerbox.in/tools/screenshot-studio): Place a screenshot on a coloured background with padding, shadow and a window frame.
+- [Image Compressor](https://www.registerbox.in/tools/image-compressor): Choose image quality, compare the result and download a smaller copy when possible.
+- [Image Converter](https://www.registerbox.in/tools/image-converter): Convert a supported image to PNG, JPEG, WebP or AVIF.
+- [Image Resizer](https://www.registerbox.in/tools/image-resizer): Set pixel dimensions or a percentage, with optional aspect-ratio locking.
+- [Image Cropper](https://www.registerbox.in/tools/image-cropper): Choose a crop rectangle or aspect ratio and export the selected area.
+- [Image Rotator](https://www.registerbox.in/tools/image-rotator): Turn an image by any angle, with controls for mirroring and straightening.
+- [Image Metadata](https://www.registerbox.in/tools/image-metadata): Read dimensions, format and available EXIF, camera and GPS properties.
+- [Remove Image Metadata](https://www.registerbox.in/tools/remove-image-metadata): Remove EXIF, GPS, comments and text metadata from JPEG, PNG or WebP without recompressing pixels.
+- [Image Optimizer](https://www.registerbox.in/tools/image-optimizer): Create a WebP copy for the web and compare its bytes with the original.
+- [Batch Resize](https://www.registerbox.in/tools/batch-image-resize): Resize a set of images using the same width, height or percentage.
+- [Batch Converter](https://www.registerbox.in/tools/batch-image-converter): Convert a set of images to a common output format and download a ZIP.
+- [Batch Compressor](https://www.registerbox.in/tools/batch-image-compressor): Apply a quality setting to several images and review the output sizes.
+- [Blur and Redact](https://www.registerbox.in/tools/image-blur-redact): Draw a region to blur or cover permanently in the exported raster image.
+- [Pixelate Selected Area](https://www.registerbox.in/tools/image-region-pixelate): Choose a region and replace its pixels with visible blocks.
+- [Image Splitter](https://www.registerbox.in/tools/image-splitter): Cut one image into a selected number of rows and columns.
+- [Image Combiner](https://www.registerbox.in/tools/image-combiner): Join images in a row or column with adjustable spacing and background.
+- [Contact Sheet](https://www.registerbox.in/tools/image-contact-sheet): Arrange images into a grid with optional file-name captions.
+- [Color Extractor](https://www.registerbox.in/tools/image-color-extractor): Find frequently occurring image colours and copy their hex values.
+- [Palette from Image](https://www.registerbox.in/tools/image-palette): Create a colour palette and download CSS variables or a colour-strip image.
+- [Image Dimensions](https://www.registerbox.in/tools/image-dimensions): Check width, height, aspect ratio, megapixels and encoded file size.
+- [Image Compare](https://www.registerbox.in/tools/image-compare): Compare two images using a reveal slider, overlay or difference view.
+- [Image Watermark](https://www.registerbox.in/tools/image-watermark): Place or repeat a text watermark on one image or a batch.
+- [Image Filters](https://www.registerbox.in/tools/image-filters): Try Noir, Warm, Matte, Cool and Vintage colour treatments.
+- [Image Effects](https://www.registerbox.in/tools/image-effects): Choose from 21 pixel effects and adjust their strength.
+- [Grayscale Image](https://www.registerbox.in/tools/grayscale-image): Remove colour while preserving a luminance-based tonal image.
+- [Sepia Filter](https://www.registerbox.in/tools/sepia-image): Apply a warm brown treatment to the image.
+- [Invert Colors](https://www.registerbox.in/tools/invert-image-colors): Turn red, green and blue values into their colour negatives.
+- [Duotone Effect](https://www.registerbox.in/tools/duotone-image): Map shadows and highlights between two chosen colours.
+- [Posterize Image](https://www.registerbox.in/tools/posterize-image): Reduce each colour channel to a chosen number of levels.
+- [Black and White Threshold](https://www.registerbox.in/tools/threshold-image): Create pure black and white pixels using an adjustable cutoff.
+- [Emboss Effect](https://www.registerbox.in/tools/emboss-image): Create a raised-relief effect from neighbouring pixel differences.
+- [Edge Detection](https://www.registerbox.in/tools/image-edge-detection): Show strong image edges using a Sobel filter.
+- [Photo to Pencil Sketch](https://www.registerbox.in/tools/photo-pencil-sketch): Create a monochrome pencil-style effect from image edges and tones.
+- [Halftone Generator](https://www.registerbox.in/tools/image-halftone): Replace tonal regions with a regular dot screen.
+- [Pixelate Image](https://www.registerbox.in/tools/pixelate-image): Reduce detail into blocks across the whole image.
+- [Colorize Image](https://www.registerbox.in/tools/colorize-image): Tint the image with a chosen colour while retaining tonal variation.
+- [Vignette](https://www.registerbox.in/tools/image-vignette): Darken the edges around a chosen-strength centre focus.
+- [Film Grain](https://www.registerbox.in/tools/image-film-grain): Add adjustable, repeatable monochrome grain.
+- [Blur Image](https://www.registerbox.in/tools/blur-image): Soften the whole image with an adjustable blur radius.
+- [Sharpen Image](https://www.registerbox.in/tools/sharpen-image): Increase local edge contrast with an adjustable sharpening amount.
+- [Gamma Correction](https://www.registerbox.in/tools/image-gamma): Change midtone brightness using a gamma curve.
+- [Hue Shift](https://www.registerbox.in/tools/image-hue-shift): Rotate hues while keeping colour saturation and lightness relationships.
+- [Solarize](https://www.registerbox.in/tools/solarize-image): Invert channel values above a chosen cutoff for a partial-negative effect.
+- [Color Blindness Check](https://www.registerbox.in/tools/image-color-blindness-check): Preview approximate protanopia, deuteranopia, tritanopia and monochrome views.
+- [Image Viewer](https://www.registerbox.in/tools/image-viewer): Zoom, pan and move through a selected set of image files.
+- [Rotate, Flip and Crop Batch](https://www.registerbox.in/tools/batch-image-transform): Apply a common rotation, mirror, ratio crop and frame to multiple images.
+- [Image Flipper](https://www.registerbox.in/tools/image-flipper): Mirror an image horizontally, vertically or both.
+- [Batch Rotate](https://www.registerbox.in/tools/batch-image-rotate): Rotate or mirror several images in one operation.
+- [Batch Crop to Ratio](https://www.registerbox.in/tools/batch-image-crop): Centre-crop multiple images to a selected aspect ratio.
+- [Add Border and Frame](https://www.registerbox.in/tools/image-border-frame): Add padding, a solid border and an optional shadow around an image.
+- [Rounded Corners](https://www.registerbox.in/tools/image-rounded-corners): Create transparent corners with an adjustable radius.
+- [Circle Crop](https://www.registerbox.in/tools/image-circle-crop): Create a circular crop on a transparent square canvas.
+- [Stitch Screenshots Vertically](https://www.registerbox.in/tools/stitch-screenshots): Stack images from top to bottom in your chosen order.
+- [Stitch Images Side by Side](https://www.registerbox.in/tools/stitch-images-side-by-side): Join images from left to right on one canvas.
+- [Browser Mockup](https://www.registerbox.in/tools/image-browser-mockup): Put a screenshot in a simplified browser-window frame.
+- [macOS Window Frame](https://www.registerbox.in/tools/image-macos-frame): Add a window title bar with three coloured window controls.
+- [Windows Window Frame](https://www.registerbox.in/tools/image-windows-frame): Add a simplified Windows-style title bar to a screenshot.
+- [Phone Mockup](https://www.registerbox.in/tools/image-phone-mockup): Fit an image inside a generic phone frame without a device-brand claim.
+- [Laptop Mockup](https://www.registerbox.in/tools/image-laptop-mockup): Show a screenshot inside a generic laptop-screen frame.
+- [JPG to PNG](https://www.registerbox.in/tools/jpg-to-png): Decode JPEG images and save PNG copies.
+- [PNG to JPG](https://www.registerbox.in/tools/png-to-jpg): Save PNG images as JPEG, using your selected matte behind transparency.
+- [JPG to WebP](https://www.registerbox.in/tools/jpg-to-webp): Save JPEG images in the WebP format at a chosen quality.
+- [PNG to WebP](https://www.registerbox.in/tools/png-to-webp): Save PNG images as WebP with adjustable quality.
+- [WebP to JPG](https://www.registerbox.in/tools/webp-to-jpg): Convert WebP images to JPEG with an opaque background.
+- [WebP to PNG](https://www.registerbox.in/tools/webp-to-png): Convert WebP images to PNG and retain supported transparency.
+- [AVIF to JPG](https://www.registerbox.in/tools/avif-to-jpg): Decode AVIF images locally and export JPEG copies.
+- [AVIF to PNG](https://www.registerbox.in/tools/avif-to-png): Decode AVIF images locally and export PNG copies.
+- [BMP to PNG](https://www.registerbox.in/tools/bmp-to-png): Decode BMP images and export PNG copies.
+- [GIF to PNG](https://www.registerbox.in/tools/gif-to-png): Export the first composited GIF frame as PNG; use the frame extractor for every frame.
+- [GIF Maker](https://www.registerbox.in/tools/image-gif-maker): Make an animated GIF from an ordered sequence of images.
+- [Favicon Generator](https://www.registerbox.in/tools/image-favicon-generator): Create ICO, PNG, Apple-touch and PWA icon files from an image or text.
+- [Letter and Emoji Favicon](https://www.registerbox.in/tools/letter-emoji-favicon): Draw a letter, initials or an available system emoji into favicon sizes.
+- [Image to ICO](https://www.registerbox.in/tools/image-to-ico): Create a multi-size ICO file with PNG-backed entries.
+- [App Icon Generator](https://www.registerbox.in/tools/app-icon-generator): Export named icon sizes and platform catalog files for iOS and Android.
+- [Remove Solid Background](https://www.registerbox.in/tools/remove-solid-image-background): Make a selected background colour transparent with adjustable tolerance.
+- [Remove White Background](https://www.registerbox.in/tools/remove-white-image-background): Remove near-white pixels, including enclosed white areas inside lettering.
+- [Signature Extractor](https://www.registerbox.in/tools/image-signature-extractor): Extract dark handwriting from a light background into a transparent PNG.
+- [Green Screen Remover](https://www.registerbox.in/tools/image-green-screen): Make green or blue screen pixels transparent with spill reduction.
+- [Meme Generator](https://www.registerbox.in/tools/image-meme-generator): Add outlined top and bottom text to a chosen image.
+- [Add Caption to Image](https://www.registerbox.in/tools/image-caption): Add a separate caption bar above or below the image.
+- [Add Text to Image](https://www.registerbox.in/tools/image-add-text): Position text with adjustable size, colour and outline.
+- [Image to ASCII Art](https://www.registerbox.in/tools/image-ascii-art): Turn image tones into plain text, Unicode blocks or escaped colour HTML.
+- [Sprite Sheet Generator](https://www.registerbox.in/tools/image-sprite-sheet): Pack images into a PNG sheet and export matching CSS and JSON coordinates.
+- [Placeholder Image Generator](https://www.registerbox.in/tools/placeholder-image-generator): Generate a labelled placeholder in PNG, JPEG, WebP or SVG.
+- [Image to Base64](https://www.registerbox.in/tools/image-to-base64): Encode a validated image as a Base64 data URI.
+- [Batch Image Processor](https://www.registerbox.in/tools/batch-image-processor): Resize, convert, crop and rotate selected images into a ZIP.
+- [Images to PDF](https://www.registerbox.in/tools/images-to-pdf): Combine supported image files into a PDF using the existing image-to-PDF converter.
+- [PDF to Images](https://www.registerbox.in/tools/pdf-to-images): Render PDF pages to image files using the existing PDF converter.
+- [Extract PDF Images](https://www.registerbox.in/tools/extract-pdf-images): Extract supported raster image objects from PDF pages into PNG files.
+- [SVG to PNG](https://www.registerbox.in/tools/svg-to-png): Validate a self-contained SVG and rasterise it at your chosen size.
+- [Color Blindness Simulator](https://www.registerbox.in/tools/image-color-blindness-simulator): Save an approximate colour-vision simulation of a photo or chart.
+- [Background Generator](https://www.registerbox.in/tools/image-background-generator): Generate gradient, mesh, pattern or noise backgrounds at a chosen size.
+- [Mesh Gradient Generator](https://www.registerbox.in/tools/mesh-gradient-generator): Blend chosen colours into a soft, multicolour background.
+- [Pattern Generator](https://www.registerbox.in/tools/image-pattern-generator): Draw dots, grids, stripes, waves, checks or geometric patterns.
+- [Noise Texture Generator](https://www.registerbox.in/tools/noise-texture-generator): Generate a seeded grain texture with adjustable strength and opacity.
+- [CSS Pattern Generator](https://www.registerbox.in/tools/css-pattern-generator): Create a repeating pattern preview and download its CSS.
+- [GIF Frame Extractor](https://www.registerbox.in/tools/gif-frame-extractor): Decode an animated GIF into composited PNG frames with timing metadata.
+- [Webcam Photo](https://www.registerbox.in/tools/webcam-photo): Take a local camera photo with an optional countdown after allowing camera access.

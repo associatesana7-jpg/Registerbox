@@ -1,0 +1,893 @@
+[
+  {
+    "id": "photo-editor",
+    "name": "Photo Editor",
+    "op": "editor",
+    "group": "Edit and annotate",
+    "description": "Crop, adjust colour and add text, shapes or freehand marks to a new image.",
+    "path": "/tools/photo-editor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "screenshot-studio",
+    "name": "Screenshot Studio",
+    "op": "frame",
+    "group": "Frames and mockups",
+    "description": "Place a screenshot on a coloured background with padding, shadow and a window frame.",
+    "path": "/tools/screenshot-studio",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-compressor",
+    "name": "Image Compressor",
+    "op": "compress",
+    "group": "Resize and optimise",
+    "description": "Choose image quality, compare the result and download a smaller copy when possible.",
+    "path": "/tools/image-compressor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-converter",
+    "name": "Image Converter",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Convert a supported image to PNG, JPEG, WebP or AVIF.",
+    "path": "/tools/image-converter",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-resizer",
+    "name": "Image Resizer",
+    "op": "resize",
+    "group": "Resize and optimise",
+    "description": "Set pixel dimensions or a percentage, with optional aspect-ratio locking.",
+    "path": "/tools/image-resizer",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-cropper",
+    "name": "Image Cropper",
+    "op": "crop",
+    "group": "Edit and annotate",
+    "description": "Choose a crop rectangle or aspect ratio and export the selected area.",
+    "path": "/tools/image-cropper",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-rotator",
+    "name": "Image Rotator",
+    "op": "rotate",
+    "group": "Edit and annotate",
+    "description": "Turn an image by any angle, with controls for mirroring and straightening.",
+    "path": "/tools/image-rotator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-metadata",
+    "name": "Image Metadata",
+    "op": "metadata",
+    "group": "Inspect and compare",
+    "description": "Read dimensions, format and available EXIF, camera and GPS properties.",
+    "path": "/tools/image-metadata",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "remove-image-metadata",
+    "name": "Remove Image Metadata",
+    "op": "strip",
+    "group": "Inspect and compare",
+    "description": "Remove EXIF, GPS, comments and text metadata from JPEG, PNG or WebP without recompressing pixels.",
+    "path": "/tools/remove-image-metadata",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-optimizer",
+    "name": "Image Optimizer",
+    "op": "optimise",
+    "group": "Resize and optimise",
+    "description": "Create a WebP copy for the web and compare its bytes with the original.",
+    "path": "/tools/image-optimizer",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-resize",
+    "name": "Batch Resize",
+    "op": "resize",
+    "group": "Batch tools",
+    "description": "Resize a set of images using the same width, height or percentage.",
+    "path": "/tools/batch-image-resize",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-converter",
+    "name": "Batch Converter",
+    "op": "convert",
+    "group": "Batch tools",
+    "description": "Convert a set of images to a common output format and download a ZIP.",
+    "path": "/tools/batch-image-converter",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-compressor",
+    "name": "Batch Compressor",
+    "op": "compress",
+    "group": "Batch tools",
+    "description": "Apply a quality setting to several images and review the output sizes.",
+    "path": "/tools/batch-image-compressor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-blur-redact",
+    "name": "Blur and Redact",
+    "op": "region",
+    "group": "Edit and annotate",
+    "description": "Draw a region to blur or cover permanently in the exported raster image.",
+    "path": "/tools/image-blur-redact",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-region-pixelate",
+    "name": "Pixelate Selected Area",
+    "op": "region",
+    "group": "Edit and annotate",
+    "description": "Choose a region and replace its pixels with visible blocks.",
+    "path": "/tools/image-region-pixelate",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-splitter",
+    "name": "Image Splitter",
+    "op": "split",
+    "group": "Layouts",
+    "description": "Cut one image into a selected number of rows and columns.",
+    "path": "/tools/image-splitter",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-combiner",
+    "name": "Image Combiner",
+    "op": "combine",
+    "group": "Layouts",
+    "description": "Join images in a row or column with adjustable spacing and background.",
+    "path": "/tools/image-combiner",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-contact-sheet",
+    "name": "Contact Sheet",
+    "op": "contact",
+    "group": "Layouts",
+    "description": "Arrange images into a grid with optional file-name captions.",
+    "path": "/tools/image-contact-sheet",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-color-extractor",
+    "name": "Color Extractor",
+    "op": "palette",
+    "group": "Inspect and compare",
+    "description": "Find frequently occurring image colours and copy their hex values.",
+    "path": "/tools/image-color-extractor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-palette",
+    "name": "Palette from Image",
+    "op": "palette",
+    "group": "Inspect and compare",
+    "description": "Create a colour palette and download CSS variables or a colour-strip image.",
+    "path": "/tools/image-palette",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-dimensions",
+    "name": "Image Dimensions",
+    "op": "dimensions",
+    "group": "Inspect and compare",
+    "description": "Check width, height, aspect ratio, megapixels and encoded file size.",
+    "path": "/tools/image-dimensions",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-compare",
+    "name": "Image Compare",
+    "op": "compare",
+    "group": "Inspect and compare",
+    "description": "Compare two images using a reveal slider, overlay or difference view.",
+    "path": "/tools/image-compare",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-watermark",
+    "name": "Image Watermark",
+    "op": "text",
+    "group": "Edit and annotate",
+    "description": "Place or repeat a text watermark on one image or a batch.",
+    "path": "/tools/image-watermark",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-filters",
+    "name": "Image Filters",
+    "op": "filter",
+    "group": "Filters and effects",
+    "description": "Try Noir, Warm, Matte, Cool and Vintage colour treatments.",
+    "path": "/tools/image-filters",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-effects",
+    "name": "Image Effects",
+    "op": "effect",
+    "group": "Filters and effects",
+    "description": "Choose from 21 pixel effects and adjust their strength.",
+    "path": "/tools/image-effects",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "grayscale-image",
+    "name": "Grayscale Image",
+    "op": "grayscale",
+    "group": "Filters and effects",
+    "description": "Remove colour while preserving a luminance-based tonal image.",
+    "path": "/tools/grayscale-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "sepia-image",
+    "name": "Sepia Filter",
+    "op": "sepia",
+    "group": "Filters and effects",
+    "description": "Apply a warm brown treatment to the image.",
+    "path": "/tools/sepia-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "invert-image-colors",
+    "name": "Invert Colors",
+    "op": "invert",
+    "group": "Filters and effects",
+    "description": "Turn red, green and blue values into their colour negatives.",
+    "path": "/tools/invert-image-colors",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "duotone-image",
+    "name": "Duotone Effect",
+    "op": "duotone",
+    "group": "Filters and effects",
+    "description": "Map shadows and highlights between two chosen colours.",
+    "path": "/tools/duotone-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "posterize-image",
+    "name": "Posterize Image",
+    "op": "posterize",
+    "group": "Filters and effects",
+    "description": "Reduce each colour channel to a chosen number of levels.",
+    "path": "/tools/posterize-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "threshold-image",
+    "name": "Black and White Threshold",
+    "op": "threshold",
+    "group": "Filters and effects",
+    "description": "Create pure black and white pixels using an adjustable cutoff.",
+    "path": "/tools/threshold-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "emboss-image",
+    "name": "Emboss Effect",
+    "op": "emboss",
+    "group": "Filters and effects",
+    "description": "Create a raised-relief effect from neighbouring pixel differences.",
+    "path": "/tools/emboss-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-edge-detection",
+    "name": "Edge Detection",
+    "op": "edges",
+    "group": "Filters and effects",
+    "description": "Show strong image edges using a Sobel filter.",
+    "path": "/tools/image-edge-detection",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "photo-pencil-sketch",
+    "name": "Photo to Pencil Sketch",
+    "op": "sketch",
+    "group": "Filters and effects",
+    "description": "Create a monochrome pencil-style effect from image edges and tones.",
+    "path": "/tools/photo-pencil-sketch",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-halftone",
+    "name": "Halftone Generator",
+    "op": "halftone",
+    "group": "Filters and effects",
+    "description": "Replace tonal regions with a regular dot screen.",
+    "path": "/tools/image-halftone",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "pixelate-image",
+    "name": "Pixelate Image",
+    "op": "pixelate",
+    "group": "Filters and effects",
+    "description": "Reduce detail into blocks across the whole image.",
+    "path": "/tools/pixelate-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "colorize-image",
+    "name": "Colorize Image",
+    "op": "colorize",
+    "group": "Filters and effects",
+    "description": "Tint the image with a chosen colour while retaining tonal variation.",
+    "path": "/tools/colorize-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-vignette",
+    "name": "Vignette",
+    "op": "vignette",
+    "group": "Filters and effects",
+    "description": "Darken the edges around a chosen-strength centre focus.",
+    "path": "/tools/image-vignette",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-film-grain",
+    "name": "Film Grain",
+    "op": "grain",
+    "group": "Filters and effects",
+    "description": "Add adjustable, repeatable monochrome grain.",
+    "path": "/tools/image-film-grain",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "blur-image",
+    "name": "Blur Image",
+    "op": "blur",
+    "group": "Filters and effects",
+    "description": "Soften the whole image with an adjustable blur radius.",
+    "path": "/tools/blur-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "sharpen-image",
+    "name": "Sharpen Image",
+    "op": "sharpen",
+    "group": "Filters and effects",
+    "description": "Increase local edge contrast with an adjustable sharpening amount.",
+    "path": "/tools/sharpen-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-gamma",
+    "name": "Gamma Correction",
+    "op": "gamma",
+    "group": "Filters and effects",
+    "description": "Change midtone brightness using a gamma curve.",
+    "path": "/tools/image-gamma",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-hue-shift",
+    "name": "Hue Shift",
+    "op": "hue",
+    "group": "Filters and effects",
+    "description": "Rotate hues while keeping colour saturation and lightness relationships.",
+    "path": "/tools/image-hue-shift",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "solarize-image",
+    "name": "Solarize",
+    "op": "solarize",
+    "group": "Filters and effects",
+    "description": "Invert channel values above a chosen cutoff for a partial-negative effect.",
+    "path": "/tools/solarize-image",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-color-blindness-check",
+    "name": "Color Blindness Check",
+    "op": "vision",
+    "group": "Inspect and compare",
+    "description": "Preview approximate protanopia, deuteranopia, tritanopia and monochrome views.",
+    "path": "/tools/image-color-blindness-check",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-viewer",
+    "name": "Image Viewer",
+    "op": "viewer",
+    "group": "Inspect and compare",
+    "description": "Zoom, pan and move through a selected set of image files.",
+    "path": "/tools/image-viewer",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-transform",
+    "name": "Rotate, Flip and Crop Batch",
+    "op": "transform",
+    "group": "Batch tools",
+    "description": "Apply a common rotation, mirror, ratio crop and frame to multiple images.",
+    "path": "/tools/batch-image-transform",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-flipper",
+    "name": "Image Flipper",
+    "op": "flip",
+    "group": "Edit and annotate",
+    "description": "Mirror an image horizontally, vertically or both.",
+    "path": "/tools/image-flipper",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-rotate",
+    "name": "Batch Rotate",
+    "op": "rotate",
+    "group": "Batch tools",
+    "description": "Rotate or mirror several images in one operation.",
+    "path": "/tools/batch-image-rotate",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-crop",
+    "name": "Batch Crop to Ratio",
+    "op": "crop",
+    "group": "Batch tools",
+    "description": "Centre-crop multiple images to a selected aspect ratio.",
+    "path": "/tools/batch-image-crop",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-border-frame",
+    "name": "Add Border and Frame",
+    "op": "border",
+    "group": "Frames and mockups",
+    "description": "Add padding, a solid border and an optional shadow around an image.",
+    "path": "/tools/image-border-frame",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-rounded-corners",
+    "name": "Rounded Corners",
+    "op": "rounded",
+    "group": "Frames and mockups",
+    "description": "Create transparent corners with an adjustable radius.",
+    "path": "/tools/image-rounded-corners",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-circle-crop",
+    "name": "Circle Crop",
+    "op": "circle",
+    "group": "Frames and mockups",
+    "description": "Create a circular crop on a transparent square canvas.",
+    "path": "/tools/image-circle-crop",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "stitch-screenshots",
+    "name": "Stitch Screenshots Vertically",
+    "op": "combine",
+    "group": "Layouts",
+    "description": "Stack images from top to bottom in your chosen order.",
+    "path": "/tools/stitch-screenshots",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "stitch-images-side-by-side",
+    "name": "Stitch Images Side by Side",
+    "op": "combine",
+    "group": "Layouts",
+    "description": "Join images from left to right on one canvas.",
+    "path": "/tools/stitch-images-side-by-side",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-browser-mockup",
+    "name": "Browser Mockup",
+    "op": "frame",
+    "group": "Frames and mockups",
+    "description": "Put a screenshot in a simplified browser-window frame.",
+    "path": "/tools/image-browser-mockup",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-macos-frame",
+    "name": "macOS Window Frame",
+    "op": "frame",
+    "group": "Frames and mockups",
+    "description": "Add a window title bar with three coloured window controls.",
+    "path": "/tools/image-macos-frame",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-windows-frame",
+    "name": "Windows Window Frame",
+    "op": "frame",
+    "group": "Frames and mockups",
+    "description": "Add a simplified Windows-style title bar to a screenshot.",
+    "path": "/tools/image-windows-frame",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-phone-mockup",
+    "name": "Phone Mockup",
+    "op": "frame",
+    "group": "Frames and mockups",
+    "description": "Fit an image inside a generic phone frame without a device-brand claim.",
+    "path": "/tools/image-phone-mockup",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-laptop-mockup",
+    "name": "Laptop Mockup",
+    "op": "frame",
+    "group": "Frames and mockups",
+    "description": "Show a screenshot inside a generic laptop-screen frame.",
+    "path": "/tools/image-laptop-mockup",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "jpg-to-png",
+    "name": "JPG to PNG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Decode JPEG images and save PNG copies.",
+    "path": "/tools/jpg-to-png",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "png-to-jpg",
+    "name": "PNG to JPG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Save PNG images as JPEG, using your selected matte behind transparency.",
+    "path": "/tools/png-to-jpg",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "jpg-to-webp",
+    "name": "JPG to WebP",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Save JPEG images in the WebP format at a chosen quality.",
+    "path": "/tools/jpg-to-webp",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "png-to-webp",
+    "name": "PNG to WebP",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Save PNG images as WebP with adjustable quality.",
+    "path": "/tools/png-to-webp",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "webp-to-jpg",
+    "name": "WebP to JPG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Convert WebP images to JPEG with an opaque background.",
+    "path": "/tools/webp-to-jpg",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "webp-to-png",
+    "name": "WebP to PNG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Convert WebP images to PNG and retain supported transparency.",
+    "path": "/tools/webp-to-png",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "avif-to-jpg",
+    "name": "AVIF to JPG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Decode AVIF images locally and export JPEG copies.",
+    "path": "/tools/avif-to-jpg",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "avif-to-png",
+    "name": "AVIF to PNG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Decode AVIF images locally and export PNG copies.",
+    "path": "/tools/avif-to-png",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "bmp-to-png",
+    "name": "BMP to PNG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Decode BMP images and export PNG copies.",
+    "path": "/tools/bmp-to-png",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "gif-to-png",
+    "name": "GIF to PNG",
+    "op": "convert",
+    "group": "Convert formats",
+    "description": "Export the first composited GIF frame as PNG; use the frame extractor for every frame.",
+    "path": "/tools/gif-to-png",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-gif-maker",
+    "name": "GIF Maker",
+    "op": "gif",
+    "group": "Animation",
+    "description": "Make an animated GIF from an ordered sequence of images.",
+    "path": "/tools/image-gif-maker",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-favicon-generator",
+    "name": "Favicon Generator",
+    "op": "icons",
+    "group": "Icons and assets",
+    "description": "Create ICO, PNG, Apple-touch and PWA icon files from an image or text.",
+    "path": "/tools/image-favicon-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "letter-emoji-favicon",
+    "name": "Letter and Emoji Favicon",
+    "op": "icons",
+    "group": "Icons and assets",
+    "description": "Draw a letter, initials or an available system emoji into favicon sizes.",
+    "path": "/tools/letter-emoji-favicon",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-to-ico",
+    "name": "Image to ICO",
+    "op": "icons",
+    "group": "Icons and assets",
+    "description": "Create a multi-size ICO file with PNG-backed entries.",
+    "path": "/tools/image-to-ico",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "app-icon-generator",
+    "name": "App Icon Generator",
+    "op": "icons",
+    "group": "Icons and assets",
+    "description": "Export named icon sizes and platform catalog files for iOS and Android.",
+    "path": "/tools/app-icon-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "remove-solid-image-background",
+    "name": "Remove Solid Background",
+    "op": "remove-bg",
+    "group": "Background removal",
+    "description": "Make a selected background colour transparent with adjustable tolerance.",
+    "path": "/tools/remove-solid-image-background",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "remove-white-image-background",
+    "name": "Remove White Background",
+    "op": "remove-bg",
+    "group": "Background removal",
+    "description": "Remove near-white pixels, including enclosed white areas inside lettering.",
+    "path": "/tools/remove-white-image-background",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-signature-extractor",
+    "name": "Signature Extractor",
+    "op": "signature",
+    "group": "Background removal",
+    "description": "Extract dark handwriting from a light background into a transparent PNG.",
+    "path": "/tools/image-signature-extractor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-green-screen",
+    "name": "Green Screen Remover",
+    "op": "chroma",
+    "group": "Background removal",
+    "description": "Make green or blue screen pixels transparent with spill reduction.",
+    "path": "/tools/image-green-screen",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-meme-generator",
+    "name": "Meme Generator",
+    "op": "text",
+    "group": "Edit and annotate",
+    "description": "Add outlined top and bottom text to a chosen image.",
+    "path": "/tools/image-meme-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-caption",
+    "name": "Add Caption to Image",
+    "op": "caption",
+    "group": "Edit and annotate",
+    "description": "Add a separate caption bar above or below the image.",
+    "path": "/tools/image-caption",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-add-text",
+    "name": "Add Text to Image",
+    "op": "text",
+    "group": "Edit and annotate",
+    "description": "Position text with adjustable size, colour and outline.",
+    "path": "/tools/image-add-text",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-ascii-art",
+    "name": "Image to ASCII Art",
+    "op": "ascii",
+    "group": "Icons and assets",
+    "description": "Turn image tones into plain text, Unicode blocks or escaped colour HTML.",
+    "path": "/tools/image-ascii-art",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-sprite-sheet",
+    "name": "Sprite Sheet Generator",
+    "op": "sprite",
+    "group": "Icons and assets",
+    "description": "Pack images into a PNG sheet and export matching CSS and JSON coordinates.",
+    "path": "/tools/image-sprite-sheet",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "placeholder-image-generator",
+    "name": "Placeholder Image Generator",
+    "op": "placeholder",
+    "group": "Generators",
+    "description": "Generate a labelled placeholder in PNG, JPEG, WebP or SVG.",
+    "path": "/tools/placeholder-image-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-to-base64",
+    "name": "Image to Base64",
+    "op": "base64",
+    "group": "Icons and assets",
+    "description": "Encode a validated image as a Base64 data URI.",
+    "path": "/tools/image-to-base64",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "batch-image-processor",
+    "name": "Batch Image Processor",
+    "op": "transform",
+    "group": "Batch tools",
+    "description": "Resize, convert, crop and rotate selected images into a ZIP.",
+    "path": "/tools/batch-image-processor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "images-to-pdf",
+    "name": "Images to PDF",
+    "op": "pdf",
+    "group": "PDF and SVG",
+    "description": "Combine supported image files into a PDF using the existing image-to-PDF converter.",
+    "path": "/tools/images-to-pdf",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "pdf-to-images",
+    "name": "PDF to Images",
+    "op": "pdf",
+    "group": "PDF and SVG",
+    "description": "Render PDF pages to image files using the existing PDF converter.",
+    "path": "/tools/pdf-to-images",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "extract-pdf-images",
+    "name": "Extract PDF Images",
+    "op": "pdf-extract",
+    "group": "PDF and SVG",
+    "description": "Extract supported raster image objects from PDF pages into PNG files.",
+    "path": "/tools/extract-pdf-images",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "svg-to-png",
+    "name": "SVG to PNG",
+    "op": "svg",
+    "group": "PDF and SVG",
+    "description": "Validate a self-contained SVG and rasterise it at your chosen size.",
+    "path": "/tools/svg-to-png",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-color-blindness-simulator",
+    "name": "Color Blindness Simulator",
+    "op": "vision",
+    "group": "Inspect and compare",
+    "description": "Save an approximate colour-vision simulation of a photo or chart.",
+    "path": "/tools/image-color-blindness-simulator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-background-generator",
+    "name": "Background Generator",
+    "op": "background",
+    "group": "Generators",
+    "description": "Generate gradient, mesh, pattern or noise backgrounds at a chosen size.",
+    "path": "/tools/image-background-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "mesh-gradient-generator",
+    "name": "Mesh Gradient Generator",
+    "op": "mesh",
+    "group": "Generators",
+    "description": "Blend chosen colours into a soft, multicolour background.",
+    "path": "/tools/mesh-gradient-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "image-pattern-generator",
+    "name": "Pattern Generator",
+    "op": "pattern",
+    "group": "Generators",
+    "description": "Draw dots, grids, stripes, waves, checks or geometric patterns.",
+    "path": "/tools/image-pattern-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "noise-texture-generator",
+    "name": "Noise Texture Generator",
+    "op": "noise",
+    "group": "Generators",
+    "description": "Generate a seeded grain texture with adjustable strength and opacity.",
+    "path": "/tools/noise-texture-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "css-pattern-generator",
+    "name": "CSS Pattern Generator",
+    "op": "css",
+    "group": "Generators",
+    "description": "Create a repeating pattern preview and download its CSS.",
+    "path": "/tools/css-pattern-generator",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "gif-frame-extractor",
+    "name": "GIF Frame Extractor",
+    "op": "gif-extract",
+    "group": "Animation",
+    "description": "Decode an animated GIF into composited PNG frames with timing metadata.",
+    "path": "/tools/gif-frame-extractor",
+    "referenceCategory": "https://jellykit.site/images/"
+  },
+  {
+    "id": "webcam-photo",
+    "name": "Webcam Photo",
+    "op": "camera",
+    "group": "Capture",
+    "description": "Take a local camera photo with an optional countdown after allowing camera access.",
+    "path": "/tools/webcam-photo",
+    "referenceCategory": "https://jellykit.site/images/"
+  }
+]

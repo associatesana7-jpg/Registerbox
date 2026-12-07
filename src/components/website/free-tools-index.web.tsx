@@ -1,3 +1,5 @@
+import { IMAGE_TOOLS } from "@/lib/image-tool-catalog";
+import { ImageDrop } from "./image-tool-page.web";
 import { pdfToolPath, PDF_TOOL_ROUTES } from "@/lib/pdf-tool-routes";
 import { Link, type Href } from "expo-router";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -45,6 +47,7 @@ const ca = CA_TOOL_GROUPS.flatMap((g) =>
   })),
 );
 const groups = [
+  { ...toolCategories[5], description: "Edit, resize, convert and create images privately. 99 workflows for photos and screenshots.", tools: IMAGE_TOOLS.map(t => ({ id:t.id, name:t.name, detail:t.description, href:t.path, icon:"▧" })) },
   {
     ...toolCategories[0],
     description:
@@ -130,6 +133,7 @@ function useStoredList<T>(key: string): [T[], (items: T[]) => void] {
 }
 export default function FreeToolsIndex() {
   const [query, setQuery] = useState("");
+  const [uploadKind, setUploadKind] = useState("pdf");
   const [favorites, setFavorites] = useStoredList<string>("rb-tool-favorites");
   const [recent, setRecent] = useStoredList<{ name: string; date: string }>(
     "rb-pdf-recent",
@@ -212,7 +216,7 @@ export default function FreeToolsIndex() {
   return (
     <ToolsShell>
       <Seo
-        title="Free PDF, GST & Accounting Tools | RegisterBox"
+        title="Free Image, PDF, GST & Accounting Tools | RegisterBox"
         description="Free browser tools for PDF pages, GST, tax and accounting. Merge, split, organise and convert PDFs. No login."
         path="/tools"
         schema={[
@@ -240,10 +244,10 @@ export default function FreeToolsIndex() {
           </h1>
           <h2>Useful tools. Right in your browser.</h2>
           <p>
-            PDFs. Documents. GST. Tax. Simple tools that help you get on with
+            Images. PDFs. Documents. GST. Tax. Simple tools that help you get on with
             your day. Free to use, with no sign-up.
           </p>
-          <PdfDrop />
+          <div className="tk-mode-list" aria-label="Upload file type"><button aria-pressed={uploadKind === "pdf"} onClick={() => setUploadKind("pdf")}>PDF files</button><button aria-pressed={uploadKind === "images"} onClick={() => setUploadKind("images")}>Images · 99 tools</button></div>{uploadKind === "pdf" ? <PdfDrop /> : <ImageDrop />}
         </div>
         <aside className="tk-video">
           <div className="tk-card-label">
