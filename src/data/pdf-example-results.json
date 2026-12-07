@@ -1,0 +1,581 @@
+{
+  "generatedAt": "2026-12-07",
+  "method": "Actual tool engines; source and exported pages rendered with PDF.js. The centre panel explains the settings used, not an animation or screenshot of processing time.",
+  "tools": {
+    "organise": {
+      "slug": "pdf-studio",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8000,
+      "outputBytes": 4780,
+      "resultPages": 4,
+      "settings": [
+        "Drag page C to the front",
+        "New order: C, A, D, B"
+      ],
+      "resultSummary": "The four source pages are now ordered C, A, D, B. Their page contents remain in the new PDF."
+    },
+    "merge": {
+      "slug": "merge-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 5426,
+      "outputBytes": 4767,
+      "resultPages": 4,
+      "settings": [
+        "Two PDF files",
+        "Pages A, B + C, D",
+        "One combined PDF"
+      ],
+      "resultSummary": "The two sample PDFs, each with two pages, became one four-page PDF ordered A, B, C, D.",
+      "appendix": "sample-appendix.pdf"
+    },
+    "compress": {
+      "slug": "compress-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 619235,
+      "outputBytes": 122576,
+      "resultPages": 4,
+      "settings": [
+        "Image quality: 60%",
+        "Compare output against prepared input"
+      ],
+      "resultSummary": "This sample changed from 6,19,235 to 1,22,576 bytes (80.2% smaller). The smaller output is image-only; compare small text with the original.",
+      "imageOnly": true
+    },
+    "split": {
+      "slug": "split-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.zip",
+      "inputBytes": 8000,
+      "outputBytes": 5347,
+      "resultPages": null,
+      "settings": [
+        "Mode: Range groups",
+        "Groups: 1-2;3-4",
+        "Create two separate PDFs"
+      ],
+      "resultSummary": "Two PDFs: pages A-B in the first file and C-D in the second."
+    },
+    "extract": {
+      "slug": "extract-pdf-pages",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8032,
+      "outputBytes": 2744,
+      "resultPages": 2,
+      "settings": [
+        "Keep source pages 1 and 3",
+        "Output: A, C"
+      ],
+      "resultSummary": "The result contains only source pages A and C, in that order."
+    },
+    "delete": {
+      "slug": "delete-pdf-pages",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8021,
+      "outputBytes": 3764,
+      "resultPages": 3,
+      "settings": [
+        "Remove source page 2",
+        "Output: A, C, D"
+      ],
+      "resultSummary": "Page B is excluded. The result contains A, C and D."
+    },
+    "rotate": {
+      "slug": "rotate-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8028,
+      "outputBytes": 4786,
+      "resultPages": 4,
+      "settings": [
+        "Page A starts sideways",
+        "Turn page A by 270 degrees",
+        "Other pages stay in place"
+      ],
+      "resultSummary": "Page A is upright after a 270-degree turn. The other three pages keep their source orientation."
+    },
+    "duplicate": {
+      "slug": "duplicate-pdf-pages",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8047,
+      "outputBytes": 5758,
+      "resultPages": 5,
+      "settings": [
+        "Duplicate page B",
+        "Output: A, B, B, C, D"
+      ],
+      "resultSummary": "Page B appears twice. The five-page result is ordered A, B, B, C, D."
+    },
+    "reverse": {
+      "slug": "reverse-pdf-pages",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8032,
+      "outputBytes": 4793,
+      "resultPages": 4,
+      "settings": [
+        "Start: A, B, C, D",
+        "Finish: D, C, B, A"
+      ],
+      "resultSummary": "The resulting page order is D, C, B, A. The words on the pages are not mirrored."
+    },
+    "watermark": {
+      "slug": "watermark-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8031,
+      "outputBytes": 5833,
+      "resultPages": 4,
+      "settings": [
+        "Text: DRAFT SAMPLE",
+        "Apply to all four pages"
+      ],
+      "resultSummary": "DRAFT SAMPLE is drawn across all four output pages. Original page text remains underneath the visible watermark."
+    },
+    "number": {
+      "slug": "add-pdf-page-numbers",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8020,
+      "outputBytes": 5655,
+      "resultPages": 4,
+      "settings": [
+        "Add a numbered footer",
+        "Pages 1 / 4 through 4 / 4"
+      ],
+      "resultSummary": "The four-page output has numbered footers from 1 / 4 to 4 / 4."
+    },
+    "crop": {
+      "slug": "crop-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 7986,
+      "outputBytes": 4793,
+      "resultPages": 4,
+      "settings": [
+        "Trim 24 points from each edge",
+        "Change visible page boxes"
+      ],
+      "resultSummary": "Each sample page now has a 547 × 794 point visible box instead of 595 × 842 points. Cropping changes visibility, not secure removal."
+    },
+    "metadata": {
+      "slug": "remove-pdf-metadata",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8042,
+      "outputBytes": 4713,
+      "resultPages": 4,
+      "settings": [
+        "Remove author and title fields",
+        "Remove source XMP metadata"
+      ],
+      "resultSummary": "The output author and title fields are empty. It still contains four visible pages; metadata cleaning does not remove visible names.",
+      "inputSummary": "Author, title and page count read from the actual sample source PDF."
+    },
+    "flatten": {
+      "slug": "flatten-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 3930,
+      "outputBytes": 4048,
+      "resultPages": 1,
+      "settings": [
+        "Save existing form values",
+        "Remove interactive fields"
+      ],
+      "resultSummary": "The saved sample still shows Meera Sample and the checked approval box, but contains zero interactive form fields."
+    },
+    "editor": {
+      "slug": "pdf-editor",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 3080,
+      "outputBytes": 2312,
+      "resultPages": 1,
+      "settings": [
+        "Tool: Add text",
+        "Text: REVIEWED SAMPLE",
+        "Place below the order table"
+      ],
+      "resultSummary": "REVIEWED SAMPLE was added below the order table in the exported PDF."
+    },
+    "annotate": {
+      "slug": "annotate-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 3090,
+      "outputBytes": 2425,
+      "resultPages": 1,
+      "settings": [
+        "Highlight the total line",
+        "Add a native comment"
+      ],
+      "resultSummary": "The total line is highlighted and the exported PDF contains a comment asking the reviewer to check the stationery total."
+    },
+    "sign": {
+      "slug": "sign-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 3070,
+      "outputBytes": 2309,
+      "resultPages": 1,
+      "settings": [
+        "Tool: Type signature",
+        "Name: Asha Sample",
+        "Visual signature, no certificate"
+      ],
+      "resultSummary": "Asha Sample appears as a visual signature near the acknowledgement line. No signing certificate or identity verification is created."
+    },
+    "fill": {
+      "slug": "fill-pdf-forms",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 5598,
+      "outputBytes": 3965,
+      "resultPages": 1,
+      "settings": [
+        "Customer: Meera Sample",
+        "Approved: checked",
+        "Keep form fields interactive"
+      ],
+      "resultSummary": "The customer field now contains Meera Sample and the approval checkbox is checked. The two form fields remain interactive."
+    },
+    "lossless": {
+      "slug": "lossless-pdf-compression",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8109,
+      "outputBytes": 4948,
+      "resultPages": 4,
+      "settings": [
+        "Generate object streams",
+        "Recompress Flate streams",
+        "No page rasterisation"
+      ],
+      "resultSummary": "This sample changed from 8,109 to 4,948 bytes (39% smaller). The pages keep selectable text and are not rasterised."
+    },
+    "protect": {
+      "slug": "protect-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8002,
+      "outputBytes": 9279,
+      "resultPages": null,
+      "settings": [
+        "Opening password: Example-reader-2026",
+        "Separate owner password",
+        "AES-256; reader-enforced permissions"
+      ],
+      "resultSummary": "The exported PDF requires Example-reader-2026 to open and rejects an incorrect password.",
+      "resultPassword": "Example-reader-2026",
+      "samplePassword": "Example-reader-2026"
+    },
+    "unlock": {
+      "slug": "unlock-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 9308,
+      "outputBytes": 8167,
+      "resultPages": 4,
+      "settings": [
+        "Use known opening password",
+        "Create an unencrypted copy"
+      ],
+      "resultSummary": "The decrypted result has four readable pages and no opening-password prompt. The encrypted original stays unchanged.",
+      "samplePassword": "Example-reader-2026",
+      "inputSummary": "A real password check on the protected fictional source PDF."
+    },
+    "change-password": {
+      "slug": "change-pdf-password",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 9340,
+      "outputBytes": 9343,
+      "resultPages": null,
+      "settings": [
+        "Opening password: Example-new-2026",
+        "Separate owner password",
+        "AES-256; reader-enforced permissions"
+      ],
+      "resultSummary": "The newly encrypted copy requires Example-new-2026 to open. The earlier copy still uses its earlier password.",
+      "samplePassword": "Example-reader-2026",
+      "resultPassword": "Example-new-2026",
+      "inputSummary": "A real password check on the protected fictional source PDF."
+    },
+    "permissions": {
+      "slug": "pdf-permissions",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8047,
+      "outputBytes": 9343,
+      "resultPages": null,
+      "settings": [
+        "Opening password: none",
+        "Separate owner password",
+        "AES-256; reader-enforced permissions"
+      ],
+      "resultSummary": "The generated PDF opens without an opening password, with print and copy restrictions for conforming readers.",
+      "resultPassword": "",
+      "samplePassword": "Example-reader-2026"
+    },
+    "redact": {
+      "slug": "redact-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 3124,
+      "outputBytes": 57841,
+      "resultPages": 1,
+      "settings": [
+        "Mark: 90000 12345",
+        "Review the marked text run",
+        "Rebuild all pages as images"
+      ],
+      "resultSummary": "The contact text is burned over with a black box in the rebuilt PDF. The output has no selectable source text layer."
+    },
+    "compare": {
+      "slug": "compare-pdf",
+      "input": "sample-input.pdf",
+      "output": "sample-result.json",
+      "inputBytes": 3088,
+      "outputBytes": 851,
+      "resultPages": null,
+      "settings": [
+        "Compare both page 1s",
+        "Difference mode",
+        "Pixel threshold: 24 / 255"
+      ],
+      "resultSummary": "0.23% of rendered pixels changed in this sample. The report also identifies a selectable-text change.",
+      "appendix": "sample-revised.pdf",
+      "changedPercent": 0.23
+    },
+    "booklet": {
+      "slug": "pdf-booklet",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 11342,
+      "outputBytes": 16450,
+      "resultPages": 4,
+      "settings": [
+        "A4 landscape",
+        "Left binding; one booklet",
+        "Six pages padded to eight positions"
+      ],
+      "resultSummary": "Six source pages are placed on four sheet faces with two blank positions. The outer face pairs a blank position with page A.",
+      "plan": [
+        [
+          null,
+          1
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    "nup": {
+      "slug": "pdf-n-up",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pdf",
+      "inputBytes": 8035,
+      "outputBytes": 10927,
+      "resultPages": 1,
+      "settings": [
+        "A4 landscape",
+        "Four source pages per sheet",
+        "12-point margins"
+      ],
+      "resultSummary": "All four source pages fit on one A4 landscape sheet face in ordinary reading order.",
+      "plan": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    "inspect": {
+      "slug": "pdf-inspector",
+      "input": "sample-input.pdf",
+      "output": "sample-result.json",
+      "inputBytes": 3138,
+      "outputBytes": 1903,
+      "resultPages": null,
+      "settings": [
+        "Inspect the sample document",
+        "Read page, font and metadata facts",
+        "Export a JSON report"
+      ],
+      "resultSummary": "The sample report identifies 1 page, 2 font resources and 0 embedded files."
+    },
+    "images-pdf": {
+      "slug": "images-to-pdf",
+      "input": "sample-input.png",
+      "output": "sample-result.pdf",
+      "inputBytes": 58186,
+      "outputBytes": 39851,
+      "settings": [
+        "Read PNG source",
+        "Render supported content locally",
+        "Create an image-based PDF"
+      ],
+      "resultSummary": "The source produced 1 PDF page. The download is image-based; its words are not a selectable PDF text layer."
+    },
+    "image-excel": {
+      "slug": "image-to-excel",
+      "input": "sample-input.png",
+      "output": "sample-result.xlsx",
+      "inputBytes": 29846,
+      "outputBytes": 3650,
+      "settings": [
+        "Read printed English with local OCR",
+        "Group words into table cells",
+        "Write the XLSX and review its values"
+      ],
+      "resultSummary": "The actual workbook contains 4 rows and 3 columns on its first sheet. The sample values include Notebook | 2 | 240.00 and Pen set | 1 | 120.00. Values need review and are not recovered formulas."
+    },
+    "excel-pdf": {
+      "slug": "excel-to-pdf",
+      "input": "sample-input.xlsx",
+      "output": "sample-result.pdf",
+      "inputBytes": 2781,
+      "outputBytes": 22352,
+      "settings": [
+        "Read XLSX source",
+        "Render supported content locally",
+        "Create an image-based PDF"
+      ],
+      "resultSummary": "The source produced 1 PDF page. The download is image-based; its words are not a selectable PDF text layer."
+    },
+    "word-pdf": {
+      "slug": "word-to-pdf",
+      "input": "sample-input.docx",
+      "output": "sample-result.pdf",
+      "inputBytes": 9967,
+      "outputBytes": 63817,
+      "settings": [
+        "Read DOCX source",
+        "Render supported content locally",
+        "Create an image-based PDF"
+      ],
+      "resultSummary": "The source produced 1 PDF page. The download is image-based; its words are not a selectable PDF text layer."
+    },
+    "powerpoint-pdf": {
+      "slug": "powerpoint-to-pdf",
+      "input": "sample-input.pptx",
+      "output": "sample-result.pdf",
+      "inputBytes": 61441,
+      "outputBytes": 88327,
+      "settings": [
+        "Read PPTX source",
+        "Render supported content locally",
+        "Create an image-based PDF"
+      ],
+      "resultSummary": "The source produced 1 PDF page. The download is image-based; its words are not a selectable PDF text layer."
+    },
+    "text-pdf": {
+      "slug": "text-to-pdf",
+      "input": "sample-input.txt",
+      "output": "sample-result.pdf",
+      "inputBytes": 166,
+      "outputBytes": 50425,
+      "settings": [
+        "Read TXT source",
+        "Render supported content locally",
+        "Create an image-based PDF"
+      ],
+      "resultSummary": "The source produced 1 PDF page. The download is image-based; its words are not a selectable PDF text layer."
+    },
+    "opendocument-pdf": {
+      "slug": "opendocument-to-pdf",
+      "input": "sample-input.odt",
+      "output": "sample-result.pdf",
+      "inputBytes": 789,
+      "outputBytes": 46690,
+      "settings": [
+        "Read ODT source",
+        "Render supported content locally",
+        "Create an image-based PDF"
+      ],
+      "resultSummary": "The source produced 1 PDF page. The download is image-based; its words are not a selectable PDF text layer."
+    },
+    "pdf-images": {
+      "slug": "pdf-to-images",
+      "input": "sample-input.pdf",
+      "output": "sample-result.png",
+      "inputBytes": 1455,
+      "outputBytes": 60047,
+      "settings": [
+        "Read one PDF page",
+        "Render its visible appearance",
+        "Encode the page as PNG"
+      ],
+      "resultSummary": "One PDF page exported as a 893 × 1263 PNG. Appearance is rendered into pixels, rather than editable PDF objects."
+    },
+    "pdf-excel": {
+      "slug": "pdf-to-excel",
+      "input": "sample-input.pdf",
+      "output": "sample-result.xlsx",
+      "inputBytes": 1454,
+      "outputBytes": 3738,
+      "settings": [
+        "Read selectable PDF text and table borders",
+        "Group words into table cells",
+        "Write the XLSX and review its values"
+      ],
+      "resultSummary": "The actual workbook contains 4 rows and 3 columns on its first sheet. The sample values include Notebook | 2 | 240.00 and Pen set | 1 | 120.00. Values need review and are not recovered formulas."
+    },
+    "pdf-word": {
+      "slug": "pdf-to-word",
+      "input": "sample-input.pdf",
+      "output": "sample-result.docx",
+      "inputBytes": 1450,
+      "outputBytes": 10051,
+      "settings": [
+        "Read selectable PDF text",
+        "Write a simple Word document",
+        "Review words and reading order"
+      ],
+      "resultSummary": "The DOCX contains the sample’s selectable words as editable text. Its original page design and table objects are not reconstructed."
+    },
+    "pdf-powerpoint": {
+      "slug": "pdf-to-powerpoint",
+      "input": "sample-input.pdf",
+      "output": "sample-result.pptx",
+      "inputBytes": 1457,
+      "outputBytes": 105420,
+      "settings": [
+        "Render the PDF page",
+        "Fit its image to a slide",
+        "Write a one-slide PPTX"
+      ],
+      "resultSummary": "The PPTX contains one slide with the PDF page as an image. The words and table are not separate editable PowerPoint objects."
+    },
+    "pdf-text": {
+      "slug": "pdf-to-text",
+      "input": "sample-input.pdf",
+      "output": "sample-result.txt",
+      "inputBytes": 1451,
+      "outputBytes": 179,
+      "settings": [
+        "Read existing PDF text",
+        "Write plain UTF-8 characters",
+        "Save a TXT file"
+      ],
+      "resultSummary": "The UTF-8 TXT contains the sample’s selectable words and values, without the PDF graphics or table borders."
+    }
+  }
+}

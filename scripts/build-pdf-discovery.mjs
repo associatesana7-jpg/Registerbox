@@ -1,18 +1,20 @@
 import fs from 'node:fs';
 import routes from '../src/data/pdf-routes.json' with { type: 'json' };
 const site = 'https://www.registerbox.in';
+const guides = JSON.parse(fs.readFileSync('src/data/pdf-tool-guides.json', 'utf8'));
+const examples = JSON.parse(fs.readFileSync('src/data/pdf-example-results.json', 'utf8')).tools;
 const knownPaths = new Set(routes.map(tool => `/tools/${tool.slug}`));
 const original = fs.readFileSync('public/sitemap.xml', 'utf8');
 const cleaned = original.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, url) => {
   const path = new URL(url).pathname;
   return knownPaths.has(path) || path === '/tools/pdf-tools' ? '' : entry;
 });
-const entries = routes.map(tool => `  <url><loc>${site}/tools/${tool.slug}</loc><lastmod>2026-12-05</lastmod></url>`).join('\n');
-fs.writeFileSync('public/sitemap.xml', cleaned.replace('</urlset>', `${entries}\n</urlset>`));
+const entries = routes.map(tool => `  <url><loc>${site}/tools/${tool.slug}</loc><lastmod>${guides[tool.id].reviewedAt}</lastmod>${examples[tool.id] ? ['before', 'processing', 'after'].map(phase => `<image:image><image:loc>${site}/examples/pdf-tools/${tool.slug}/${phase}-v1.webp</image:loc></image:image>`).join('') : ''}</url>`).join('\n');
+fs.writeFileSync('public/sitemap.xml', cleaned.replace(/<urlset\b[^>]*>/, tag => tag.includes('xmlns:image=') ? tag : tag.slice(0, -1) + ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">').replace('</urlset>', `${entries}\n</urlset>`));
 fs.writeFileSync('public/pdf-tool-urls.txt', routes.map(tool => `${site}/tools/${tool.slug}`).join('\n') + '\n');
-fs.writeFileSync('public/pdf-tools.json', JSON.stringify({ tools: routes.map(tool => ({ name: tool.name, url: `${site}/tools/${tool.slug}`, description: tool.description })) }, null, 2) + '\n');
+fs.writeFileSync('public/pdf-tools.json', JSON.stringify({ tools: routes.map(tool => ({ name: tool.name, url: `${site}/tools/${tool.slug}`, description: guides[tool.id].answer })) }, null, 2) + '\n');
 const llms = fs.readFileSync('public/llms.txt', 'utf8').replace(/\n## PDF tool URLs\n[\s\S]*?(?=\n## |$)/, '');
-const links = routes.map(tool => `- [${tool.name}](${site}/tools/${tool.slug}): ${tool.description}`).join('\n');
+const links = routes.map(tool => `- [${tool.name}](${site}/tools/${tool.slug}): ${guides[tool.id].answer}`).join('\n');
 const marker = '\n## Business questions and guides';
 const section = `\n## PDF tool URLs\n\n${links}\n`;
 fs.writeFileSync('public/llms.txt', llms.includes(marker) ? llms.replace(marker, `${section}${marker}`) : llms + section);

@@ -1,0 +1,8 @@
+--- Page 1 ---
+PDF to text sample		
+Fictional stationery order		
+Item	Quantity	Amount
+Notebook	2	240.00
+Pen set	1	120.00
+TOTAL		360.00
+Generated sample. No customer information.		

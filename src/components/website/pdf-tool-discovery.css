@@ -1,9 +1,41 @@
-.rb-pdf-tool-guide { margin: 56px 0 24px; padding: clamp(20px, 3vw, 36px); border: 1px solid #dedbd2; border-radius: 16px; background: #fffefa; color: #302d26; line-height: 1.7; }
-.rb-pdf-tool-guide h2 { font-size: 21px; line-height: 1.3; margin: 28px 0 12px; letter-spacing: -.4px; }
-.rb-pdf-tool-guide h2:first-child { margin-top: 0; }
-.rb-pdf-tool-guide p, .rb-pdf-tool-guide li { font-size: 14px; max-width: 85ch; }
-.rb-pdf-tool-guide ol { padding-left: 22px; }
+.rb-pdf-tool-guide { margin: 60px 0 28px; padding: clamp(22px, 3.2vw, 46px); border: 1px solid #dedbd2; border-radius: 18px; background: #fffefa; color: #302d26; line-height: 1.75; }
+.rb-pdf-tool-guide h2 { font-size: clamp(23px, 2vw, 30px); line-height: 1.25; margin: 0 0 16px; letter-spacing: -.65px; max-width: 35ch; }
+.rb-pdf-tool-guide section, .rb-pdf-related, .rb-pdf-guide-help { margin-top: 44px; scroll-margin-top: 110px; }
+.rb-pdf-tool-guide p, .rb-pdf-tool-guide li { font-size: 15px; max-width: 85ch; }
+.rb-pdf-tool-guide p { margin: 10px 0 17px; }
+.rb-pdf-tool-guide ul { padding-left: 22px; }
 .rb-pdf-tool-guide li { padding: 5px 0; }
-.rb-pdf-tool-guide nav > div { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 20px; }
-.rb-pdf-tool-guide a { color: #4d4635; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
-.rb-pdf-tool-guide a:focus-visible { outline: 2px solid #897142; outline-offset: 4px; }
+.rb-pdf-tool-guide a { color: #55482d; text-decoration: underline; text-underline-offset: 3px; }
+.rb-pdf-tool-guide a:focus-visible, .rb-pdf-tool-guide summary:focus-visible { outline: 2px solid #897142; outline-offset: 4px; }
+.rb-pdf-tool-guide .rb-pdf-eyebrow { margin: 0 0 10px; font: 650 11px/1.4 sans-serif; letter-spacing: 1.8px; color: #81745c; }
+.rb-pdf-direct-answer { font-size: 18px !important; line-height: 1.65; }
+.rb-pdf-tool-guide .rb-pdf-reviewed { color: #787163; font-size: 12px; margin: 20px 0; }
+.rb-pdf-guide-toc { display: flex; flex-wrap: wrap; gap: 8px 22px; border-block: 1px solid #e5dfd2; padding: 18px 0; }
+.rb-pdf-guide-toc a { font-size: 13px; padding: 6px 0; }
+.rb-pdf-example-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin: 26px 0 18px; }
+.rb-pdf-example-stage { position: relative; min-width: 0; }
+.rb-pdf-example-stage figure { margin: 0; border: 1px solid #e1dacc; border-radius: 12px; overflow: hidden; background: #faf7ef; height: 100%; }
+.rb-pdf-phase-label { padding: 14px 16px; font-size: 13px; font-weight: 700; border-bottom: 1px solid #e1dacc; }
+.rb-pdf-example-stage img { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; border-bottom: 1px solid #e1dacc; }
+.rb-pdf-example-stage figcaption { padding: 14px 16px 18px; font-size: 12px; color: #625b4d; line-height: 1.7; overflow-wrap: anywhere; }
+.rb-pdf-flow-arrow { position: absolute; right: -25px; top: 35%; font-size: 23px; font-weight: 600; color: #8e7b55; }
+.rb-pdf-tool-guide .rb-pdf-example-note { font-size: 12px; color: #736a59; }
+.rb-pdf-example-note code { overflow-wrap: anywhere; }
+.rb-pdf-example-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.rb-pdf-example-downloads a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 15px; border: 1px solid #d2c4a3; border-radius: 7px; font-size: 12px; font-weight: 600; background: #fbf1d3; text-decoration: none; }
+.rb-pdf-steps { padding: 0; margin: 0; list-style: none; }
+.rb-pdf-steps li { display: flex; gap: 20px; align-items: start; padding: 12px 0; border-bottom: 1px solid #e8e1d5; scroll-margin-top: 120px; }
+.rb-pdf-steps li > span { font: 650 24px/1.5 monospace; color: #a08d65; }
+.rb-pdf-steps p { margin: 3px 0 8px; }
+.rb-pdf-guide-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.rb-pdf-faqs details { border-top: 1px solid #e3dccd; padding: 16px 0; }
+.rb-pdf-faqs summary { cursor: pointer; font-size: 16px; font-weight: 650; padding: 5px 0; }
+.rb-pdf-faqs p { padding-left: 18px; color: #665d4d; }
+.rb-pdf-sources { padding: 24px; border: 1px solid #e6dfd1; border-radius: 10px; background: #f7f4eb; }
+.rb-pdf-sources h2 { font-size: 21px; }
+.rb-pdf-sources p, .rb-pdf-sources li { font-size: 13px; }
+.rb-pdf-related > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.rb-pdf-related > div a { display: flex; justify-content: space-between; gap: 15px; align-items: center; min-height: 48px; padding: 13px 16px; border: 1px solid #e1d8c5; border-radius: 7px; font-size: 14px; text-decoration: none; }
+.rb-pdf-guide-help { border-top: 1px solid #e4ddce; padding-top: 30px; }
+.rb-pdf-guide-help h2 { font-size: 21px; }
+@media (max-width: 800px) { .rb-pdf-example-flow { grid-template-columns: 1fr; gap: 40px; } .rb-pdf-flow-arrow { right: calc(50% - 12px); top: auto; bottom: -37px; transform: rotate(90deg); } .rb-pdf-guide-columns { grid-template-columns: 1fr; gap: 0; } .rb-pdf-tool-guide { margin-top: 35px; padding: 20px 16px; } .rb-pdf-tool-guide section { margin-top: 32px; } .rb-pdf-related > div { grid-template-columns: 1fr; } .rb-pdf-sources { padding: 20px 16px; } }

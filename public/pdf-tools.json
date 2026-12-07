@@ -3,202 +3,202 @@
     {
       "name": "PDF Studio",
       "url": "https://www.registerbox.in/tools/pdf-studio",
-      "description": "Reorder, select and rotate pages in one workspace. Free browser tool with local file processing and no sign-up."
+      "description": "PDF Studio lets you arrange a document by its pages. Move pages into a new order, leave out unwanted pages, rotate a sideways page or make a duplicate, then save a separate PDF."
     },
     {
       "name": "Merge PDF",
       "url": "https://www.registerbox.in/tools/merge-pdf",
-      "description": "Combine documents in the order you choose. Free browser tool with local file processing and no sign-up."
+      "description": "Merge PDF combines pages from two or more PDFs into one file. Add the documents, arrange their pages and download a single PDF in the order you chose."
     },
     {
       "name": "Compress PDF",
       "url": "https://www.registerbox.in/tools/compress-pdf",
-      "description": "Make an image-based copy with adjustable quality. Free browser tool with local file processing and no sign-up."
+      "description": "Compress PDF tries to make a smaller, image-based copy of your PDF. Choose a quality setting, create the result and compare the reported size before downloading."
     },
     {
       "name": "Split PDF",
       "url": "https://www.registerbox.in/tools/split-pdf",
-      "description": "Split by ranges, individual pages or groups of pages. Free browser tool with local file processing and no sign-up."
+      "description": "Split PDF turns one PDF into smaller files. Save every page separately, keep a selected sequence in one PDF, define range groups or split after a fixed number of pages."
     },
     {
       "name": "Extract pages",
       "url": "https://www.registerbox.in/tools/extract-pdf-pages",
-      "description": "Pick pages and save a new document. Free browser tool with local file processing and no sign-up."
+      "description": "Extract pages saves just the PDF pages you choose in a new document. It is useful when you want one relevant section without sending the rest of a report."
     },
     {
       "name": "Delete pages",
       "url": "https://www.registerbox.in/tools/delete-pdf-pages",
-      "description": "Remove pages you no longer need. Free browser tool with local file processing and no sign-up."
+      "description": "Delete pages removes unwanted PDF pages from a new copy. Keep the pages you need, check the sequence and download the shorter document."
     },
     {
       "name": "Rotate pages",
       "url": "https://www.registerbox.in/tools/rotate-pdf",
-      "description": "Turn selected pages in 90° steps. Free browser tool with local file processing and no sign-up."
+      "description": "Rotate PDF turns selected pages in 90-degree steps. Correct a sideways scan while leaving the other pages in their existing order."
     },
     {
       "name": "Duplicate pages",
       "url": "https://www.registerbox.in/tools/duplicate-pdf-pages",
-      "description": "Copy a page within your document. Free browser tool with local file processing and no sign-up."
+      "description": "Duplicate pages adds another copy of a PDF page to your output. Place the duplicate where you need it and save a new document."
     },
     {
       "name": "Reverse pages",
       "url": "https://www.registerbox.in/tools/reverse-pdf-pages",
-      "description": "Turn the last page into the first. Free browser tool with local file processing and no sign-up."
+      "description": "Reverse pages changes the PDF reading order from last-to-first. A four-page document ordered A, B, C, D becomes D, C, B, A."
     },
     {
       "name": "Add watermark",
       "url": "https://www.registerbox.in/tools/watermark-pdf",
-      "description": "Stamp your own text across selected pages. Free browser tool with local file processing and no sign-up."
+      "description": "Add watermark places your chosen text across selected PDF pages. Mark a review copy as DRAFT or SAMPLE while keeping the original file unchanged."
     },
     {
       "name": "Page numbers",
       "url": "https://www.registerbox.in/tools/add-pdf-page-numbers",
-      "description": "Add a simple numbered footer. Free browser tool with local file processing and no sign-up."
+      "description": "Page numbers adds a simple numbered footer to your PDF output. The sequence starts at 1 and uses the number of selected output pages as the total."
     },
     {
       "name": "Crop PDF",
       "url": "https://www.registerbox.in/tools/crop-pdf",
-      "description": "Trim the visible edges by a set margin. Free browser tool with local file processing and no sign-up."
+      "description": "Crop PDF trims the visible edges of a PDF page by a chosen margin. It changes the page’s visible box, helping remove excess blank borders from a copy."
     },
     {
       "name": "Remove metadata",
       "url": "https://www.registerbox.in/tools/remove-pdf-metadata",
-      "description": "Remove document information and XMP metadata. Free browser tool with local file processing and no sign-up."
+      "description": "Remove metadata creates a PDF copy without the source document information and XMP metadata. It is for document properties, not for removing words from the pages."
     },
     {
       "name": "Flatten forms",
       "url": "https://www.registerbox.in/tools/flatten-pdf",
-      "description": "Turn existing form values into page content. Free browser tool with local file processing and no sign-up."
+      "description": "Flatten forms turns existing PDF form values into fixed page content. People can still read the saved values, but the output fields are no longer interactive."
     },
     {
       "name": "PDF Editor",
       "url": "https://www.registerbox.in/tools/pdf-editor",
-      "description": "Add text, images and shapes, edit pages and fill forms. Free browser tool with local file processing and no sign-up."
+      "description": "PDF Editor adds text, images, shapes, comments and visual signatures to a PDF. It also lets you fill existing standard form fields and export a new copy."
     },
     {
       "name": "Annotate PDF",
       "url": "https://www.registerbox.in/tools/annotate-pdf",
-      "description": "Highlight, underline, draw and add comments. Free browser tool with local file processing and no sign-up."
+      "description": "Annotate PDF adds highlights, underlines, shapes, freehand marks and comments to a PDF. Use it to show a reviewer what needs attention without rewriting the source document."
     },
     {
       "name": "Sign PDF",
       "url": "https://www.registerbox.in/tools/sign-pdf",
-      "description": "Draw, type or upload a visual signature. Free browser tool with local file processing and no sign-up."
+      "description": "Sign PDF places a typed, drawn or uploaded visual signature on a document. Position the mark, check the surrounding details and save a new PDF copy."
     },
     {
       "name": "Fill PDF forms",
       "url": "https://www.registerbox.in/tools/fill-pdf-forms",
-      "description": "Complete text fields, checkboxes and choice fields. Free browser tool with local file processing and no sign-up."
+      "description": "Fill PDF forms completes existing text fields, checkboxes and choice fields in a PDF. It is for a form that already has interactive AcroForm fields."
     },
     {
       "name": "Lossless PDF compression",
       "url": "https://www.registerbox.in/tools/lossless-pdf-compression",
-      "description": "Optimise file structure while preserving text and images. Free browser tool with local file processing and no sign-up."
+      "description": "Lossless PDF compression rewrites PDF structure and compressed streams without turning pages into images. It aims to save space while preserving page content and selectable text."
     },
     {
       "name": "Protect PDF",
       "url": "https://www.registerbox.in/tools/protect-pdf",
-      "description": "Encrypt your document with an AES-256 opening password. Free browser tool with local file processing and no sign-up."
+      "description": "Protect PDF encrypts a document with an opening password. Choose a separate owner password and reader permissions, then download an AES-256 protected copy."
     },
     {
       "name": "Unlock PDF",
       "url": "https://www.registerbox.in/tools/unlock-pdf",
-      "description": "Remove encryption using the password you know. Free browser tool with local file processing and no sign-up."
+      "description": "Unlock PDF removes encryption from a new copy when you provide a password you know. The resulting file can be opened without that PDF password."
     },
     {
       "name": "Change PDF password",
       "url": "https://www.registerbox.in/tools/change-pdf-password",
-      "description": "Replace a known document password and permissions. Free browser tool with local file processing and no sign-up."
+      "description": "Change PDF password replaces a known document password with a new opening password and separate owner password. It creates a new protected copy for you to review."
     },
     {
       "name": "PDF permissions",
       "url": "https://www.registerbox.in/tools/pdf-permissions",
-      "description": "Set owner-password restrictions for supported readers. Free browser tool with local file processing and no sign-up."
+      "description": "PDF permissions adds owner-password restrictions for printing, copying and editing in supported readers. An opening password is optional in this workflow."
     },
     {
       "name": "Secure PDF redaction",
       "url": "https://www.registerbox.in/tools/redact-pdf",
-      "description": "Permanently burn in redactions and rebuild a clean PDF. Free browser tool with local file processing and no sign-up."
+      "description": "Secure PDF redaction permanently covers marked areas and rebuilds a clean, image-only PDF. The exported copy does not retain the original text objects underneath the black boxes."
     },
     {
       "name": "Compare PDFs",
       "url": "https://www.registerbox.in/tools/compare-pdf",
-      "description": "Side-by-side, overlay, blink and pixel-difference views. Free browser tool with local file processing and no sign-up."
+      "description": "Compare PDFs shows differences between two documents using page images and selectable text. Review them side by side, as an overlay, in difference mode or with optional blinking."
     },
     {
       "name": "PDF Booklet Maker",
       "url": "https://www.registerbox.in/tools/pdf-booklet",
-      "description": "Arrange sheets for folding, binding and duplex printing. Free browser tool with local file processing and no sign-up."
+      "description": "PDF Booklet Maker rearranges pages for folded, double-sided printing. It puts the correct outside and inside pages together and adds blank positions when needed."
     },
     {
       "name": "Pages per sheet",
       "url": "https://www.registerbox.in/tools/pdf-n-up",
-      "description": "Place 2, 4, 6, 9 or 16 pages on one sheet. Free browser tool with local file processing and no sign-up."
+      "description": "Pages per sheet places several PDF pages on one landscape output sheet. Choose 2, 4, 6, 9 or 16 source pages per sheet for a compact handout or review copy."
     },
     {
       "name": "PDF document inspector",
       "url": "https://www.registerbox.in/tools/pdf-inspector",
-      "description": "Inspect pages, fonts, images, attachments and document metadata. Free browser tool with local file processing and no sign-up."
+      "description": "PDF document inspector reads a PDF’s page facts, fonts, images, form fields, attachments and metadata. Use the report to understand a file before changing or sharing it."
     },
     {
       "name": "Images to PDF",
       "url": "https://www.registerbox.in/tools/images-to-pdf",
-      "description": "Images to PDF: One image or a whole set. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "Images to PDF puts JPG, PNG or WebP pictures into one PDF. Add the images in the reading order you want, then create and download the combined document."
     },
     {
       "name": "Image to Excel",
       "url": "https://www.registerbox.in/tools/image-to-excel",
-      "description": "Image to Excel: Read printed tables with OCR. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "Image to Excel reads a clear image of a printed English table and creates an XLSX workbook. Review the recognised cells against the image before using the numbers."
     },
     {
       "name": "Excel to PDF",
       "url": "https://www.registerbox.in/tools/excel-to-pdf",
-      "description": "Excel to PDF: Sheets, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "Excel to PDF converts an XLSX workbook or CSV into a PDF of simple tables. It is for sharing readable worksheet values, rather than reproducing every Excel design feature."
     },
     {
       "name": "Word to PDF",
       "url": "https://www.registerbox.in/tools/word-to-pdf",
-      "description": "Word to PDF: Documents, ready to send. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "Word to PDF makes a PDF from a DOCX document in your browser. It is useful for everyday text documents, provided you review the converted layout before sharing."
     },
     {
       "name": "PowerPoint to PDF",
       "url": "https://www.registerbox.in/tools/powerpoint-to-pdf",
-      "description": "PowerPoint to PDF: Slides, ready to share. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "PowerPoint to PDF converts supported static PPTX slide content into PDF pages. Use it to make a simple presentation handout, then check each slide."
     },
     {
       "name": "Text to PDF",
       "url": "https://www.registerbox.in/tools/text-to-pdf",
-      "description": "Text to PDF: Notes into a document. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "Text to PDF turns a TXT, Markdown or supported RTF file into a simple PDF. You can also paste plain text into the converter."
     },
     {
       "name": "OpenDocument to PDF",
       "url": "https://www.registerbox.in/tools/opendocument-to-pdf",
-      "description": "OpenDocument to PDF: Open formats, made portable. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "OpenDocument to PDF converts supported ODT, ODP or ODS content into a simplified PDF. It is a practical copy for review, rather than an exact office-suite print export."
     },
     {
       "name": "PDF to images",
       "url": "https://www.registerbox.in/tools/pdf-to-images",
-      "description": "PDF to images: A PNG for every page. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "PDF to images exports a PNG image for each PDF page. Use the resulting pictures in a slide, a review note or a separate image workflow."
     },
     {
       "name": "PDF to Excel",
       "url": "https://www.registerbox.in/tools/pdf-to-excel",
-      "description": "PDF to Excel: Extract selectable text. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "PDF to Excel extracts existing selectable text and table structure into an XLSX workbook. It is intended as a worksheet you can review, not a guaranteed reconstruction of the original spreadsheet."
     },
     {
       "name": "PDF to Word",
       "url": "https://www.registerbox.in/tools/pdf-to-word",
-      "description": "PDF to Word: Text you can work with. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "PDF to Word extracts selectable PDF text into a simple DOCX document. Use it when you need editable wording and can rebuild the final layout yourself."
     },
     {
       "name": "PDF to PowerPoint",
       "url": "https://www.registerbox.in/tools/pdf-to-powerpoint",
-      "description": "PDF to PowerPoint: One page, one slide. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "PDF to PowerPoint puts each PDF page onto a PPTX slide as an image. It is useful for presenting an existing document’s pages without rebuilding their appearance as slide elements."
     },
     {
       "name": "PDF to text",
       "url": "https://www.registerbox.in/tools/pdf-to-text",
-      "description": "PDF to text: Just the words you need. Convert files privately in your browser, up to 5 MB combined, without a login."
+      "description": "PDF to text extracts existing selectable words into a UTF-8 TXT file. Use it when you need the content without the PDF’s page design."
     }
   ]
 }

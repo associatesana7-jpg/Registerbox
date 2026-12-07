@@ -1,0 +1,79 @@
+{
+  "name": "sample-input.pdf",
+  "bytes": 3138,
+  "version": "1.7",
+  "pageCount": 1,
+  "title": "PDF document inspector - fictional sample",
+  "author": "Sample author",
+  "subject": "Illustrative document, no customer data",
+  "keywords": "sample RegisterBox",
+  "creator": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+  "producer": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+  "created": "2026-12-07T07:53:57.000Z",
+  "modified": "2026-12-07T07:53:57.000Z",
+  "objectCount": 7,
+  "metadata": {
+    "PDFFormatVersion": "1.7",
+    "Language": null,
+    "EncryptFilterName": null,
+    "IsLinearized": false,
+    "IsAcroFormPresent": false,
+    "IsXFAPresent": false,
+    "IsCollectionPresent": false,
+    "IsSignaturesPresent": false,
+    "Producer": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+    "ModDate": "D:20261207075357Z",
+    "Creator": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+    "CreationDate": "D:20261207075357Z",
+    "Title": "PDF document inspector - fictional sample",
+    "Author": "Sample author",
+    "Subject": "Illustrative document, no customer data",
+    "Keywords": "sample RegisterBox"
+  },
+  "xmp": null,
+  "pages": [
+    {
+      "page": 1,
+      "mediaBox": {
+        "x": 0,
+        "y": 0,
+        "width": 595,
+        "height": 842
+      },
+      "cropBox": {
+        "x": 0,
+        "y": 0,
+        "width": 595,
+        "height": 842
+      },
+      "rotation": 0,
+      "userUnit": 1,
+      "wordCount": 40,
+      "characters": 291,
+      "annotations": []
+    }
+  ],
+  "fonts": [
+    {
+      "name": "/Helvetica-Bold",
+      "subtype": "/Type1",
+      "embedded": false,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "name": "/Helvetica",
+      "subtype": "/Type1",
+      "embedded": false,
+      "pages": [
+        1
+      ]
+    }
+  ],
+  "images": [],
+  "formFields": [],
+  "attachmentCount": 0,
+  "attachments": [],
+  "bookmarkCount": 0
+}

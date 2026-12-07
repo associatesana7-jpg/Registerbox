@@ -14,7 +14,7 @@ import {
 } from "@/lib/pdf-tool-content";
 import { takeToolFiles, queueToolFiles } from "@/lib/tool-upload.web";
 import { ToolsShell } from "./tools-shell.web";
-import { PdfToolSeo, PdfToolGuide } from "./pdf-tool-discovery.web";
+import { PdfToolSeo, PdfToolGuide, pdfToolHeading, pdfToolAnswer } from "./pdf-tool-discovery.web";
 import { pdfToolPath } from "@/lib/pdf-tool-routes";
 import { createPdfPreviewSession } from "@/lib/pdf-previews.web";
 import { reorderPdfPages } from "@/lib/pdf-page-order";
@@ -28,7 +28,7 @@ export default function PdfWorkspace({
   const initial = PDF_TOOLS.some((t) => t.id === initialTool)
     ? (initialTool as PdfAction)
     : "organise";
-  const [action, setAction] = useState<PdfAction>(initial);
+  const [action] = useState<PdfAction>(initial);
   const currentAction = useRef<PdfAction>(initial);
   const [files, setFiles] = useState<File[]>([]);
   const [pages, setPages] = useState<Page[]>([]);
@@ -58,7 +58,6 @@ export default function PdfWorkspace({
   const running = useRef(false);
   const mounted = useRef(true);
   const [preview, setPreview] = useState("");
-  const info = PDF_TOOLS.find((t) => t.id === action)!;
   const openFiles = useCallback(async (next: File[]) => {
     if (running.current) return;
     running.current = true;
@@ -228,8 +227,8 @@ export default function PdfWorkspace({
       <div className="tk-studio-heading">
         <Link href="/tools">← All tools</Link>
         <span className="tk-kicker">PDF · LOCAL PROCESSING</span>
-        <h1>{info.name}</h1>
-        <p>{info.detail} Your source files stay unchanged.</p>
+        <h1>{pdfToolHeading(initial)}</h1>
+        <p>{pdfToolAnswer(initial)}</p>
       </div>
       <div className="tk-mode-list" aria-label="PDF tools">
         {PDF_TOOLS.map((t) => (
@@ -238,16 +237,9 @@ export default function PdfWorkspace({
             aria-pressed={action === t.id}
             key={t.id}
             onClick={() => {
-              if (t.id === "split") {
-                queueToolFiles(files);
-                router.push(pdfToolPath("split") as Href);
-                return;
-              }
-              if (t.id === "reverse") edit([...pages].reverse());
-              currentAction.current = t.id;
-              setAction(t.id);
-              setResult(null);
-              setError("");
+              if (t.id === action) return;
+              queueToolFiles(files);
+              router.push(pdfToolPath(t.id) as Href);
             }}
           >
             {t.icon} {t.name}
@@ -255,6 +247,7 @@ export default function PdfWorkspace({
         ))}
         <Link href="/tools/pdf-converter">⇄ Convert formats ↗</Link>
       </div>
+      {files.length > 0 && <p className="tk-fine">Switching tools opens the source files. Create your PDF first to carry page edits into another tool.</p>}
       <details className="tk-more-pdf">
         <summary>PDF editor, passwords, comparison and more →</summary>
         <div className="tk-mode-list">

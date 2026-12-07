@@ -1,5 +1,7 @@
-import { PdfToolSeo, PdfToolGuide } from './pdf-tool-discovery.web';
-import { Link } from 'expo-router';
+import { PdfToolSeo, PdfToolGuide, pdfToolHeading, pdfToolAnswer } from './pdf-tool-discovery.web';
+import { Link, router, type Href } from 'expo-router';
+import { queueToolFiles, takeToolFiles } from '@/lib/tool-upload.web';
+import { pdfToolPath } from '@/lib/pdf-tool-routes';
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { convertFiles, MAX_CONVERSION_BYTES, validateConversionFiles, type ConversionMode, type ConversionResult } from '@/lib/file-converter.web';
 import { createConverterThumbnail } from '@/lib/converter-images.web';
@@ -121,8 +123,12 @@ export default function PdfConverterPage({ initialMode }: { initialMode?: Conver
 
   useEffect(() => {
     mounted.current = true;
-    return () => { mounted.current = false; if (resultUrl.current) URL.revokeObjectURL(resultUrl.current); };
-  }, []);
+    const frame = requestAnimationFrame(() => {
+      const pending = takeToolFiles();
+      if (pending.length) { try { validateConversionFiles(pending, initialMode || 'images-pdf'); setFiles(pending); } catch { setError('Choose files supported by this conversion.'); } }
+    });
+    return () => { cancelAnimationFrame(frame); mounted.current = false; if (resultUrl.current) URL.revokeObjectURL(resultUrl.current); };
+  }, [initialMode]);
   useEffect(() => { if (result) output.current?.focus(); }, [result]);
   useEffect(() => { if (error) errorBox.current?.focus(); }, [error]);
 
@@ -136,6 +142,7 @@ export default function PdfConverterPage({ initialMode }: { initialMode?: Conver
     if (running.current || next === mode) return;
     let keepFiles = false;
     try { validateConversionFiles(files, next); keepFiles = true; } catch { /* A different source format needs a new selection. */ }
+    if (initialMode) { queueToolFiles(keepFiles ? files : []); router.push(pdfToolPath(next) as Href); return; }
     setMode(next); if (!keepFiles) setFiles([]); setError(''); setTable(''); setPasteOpen(false); clearResult();
     if (input.current) input.current.value = '';
   }
@@ -156,11 +163,12 @@ export default function PdfConverterPage({ initialMode }: { initialMode?: Conver
     const next = nextMode === 'images-pdf' && nextMode === mode ? [...files, ...incoming] : incoming;
     try {
       validateConversionFiles(next, nextMode);
+      if (initialMode && nextMode !== initialMode) { queueToolFiles(next); router.push(pdfToolPath(nextMode) as Href); return; }
       clearResult(); setFiles(next); setMode(nextMode); setError('');
       if (nextMode !== mode) { setPasteOpen(false); setTable(''); }
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'This file could not be added. Please try another file.'); }
     if (input.current) input.current.value = '';
-  }, [clearResult, files, mode]);
+  }, [clearResult, files, mode, initialMode]);
 
   useEffect(() => {
     const pasteFiles = (event: ClipboardEvent) => {
@@ -214,8 +222,8 @@ export default function PdfConverterPage({ initialMode }: { initialMode?: Conver
       <nav className="rb-converter-breadcrumb" id="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Free PDF converter</span></nav>
       <section className="rb-converter-intro" aria-labelledby="converter-title">
         <div className="rb-converter-eyebrow"><span/> A LITTLE LESS PAPERWORK</div>
-        <div className="rb-converter-heading"><h1 id="converter-title">{initialMode ? modes.find(item => item.id === initialMode)!.title : <>Free PDF<br/><span>converter.</span></>}</h1><div><span className="rb-converter-free">100% free</span><p>A new format. Less paperwork.<br/>Word, Excel, PowerPoint, images and more.</p><div className="rb-converter-promises"><span><Icon name="check" size={15}/> No sign-up</span><span><Icon name="check" size={15}/> No watermark</span><span><Icon name="lock" size={15}/> On your device</span></div></div></div>
-        <p className="rb-converter-answer">{initialMode ? modes.find(item => item.id === initialMode)!.hint : "Convert Word, Excel, PowerPoint, images and text to PDF for free, or turn PDF pages into Word, Excel, PowerPoint, PNG images and plain text."} Add source files up to <strong>5 MB total</strong>; conversion happens in your browser, without login or a file upload to a conversion server.</p>
+        <div className="rb-converter-heading"><h1 id="converter-title">{initialMode ? pdfToolHeading(initialMode) : <>Free PDF<br/><span>converter.</span></>}</h1><div><span className="rb-converter-free">100% free</span><p>A new format. Less paperwork.<br/>Word, Excel, PowerPoint, images and more.</p><div className="rb-converter-promises"><span><Icon name="check" size={15}/> No sign-up</span><span><Icon name="check" size={15}/> No watermark</span><span><Icon name="lock" size={15}/> On your device</span></div></div></div>
+        <p className="rb-converter-answer">{initialMode ? pdfToolAnswer(initialMode) : "Convert Word, Excel, PowerPoint, images and text to PDF for free, or turn PDF pages into Word, Excel, PowerPoint, PNG images and plain text."} Add source files up to <strong>5 MB total</strong>; conversion happens in your browser, without login or a file upload to a conversion server.</p>
         <div className="rb-converter-intro-links"><a href="#converter-formats">See all 12 conversions <span aria-hidden="true">↓</span></a><a href="#converter-how-to">How to convert a file <span aria-hidden="true">↓</span></a></div>
       </section>
 

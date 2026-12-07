@@ -1,0 +1,18 @@
+{
+  "page": 1,
+  "leftPresent": true,
+  "rightPresent": true,
+  "leftSize": [
+    595,
+    842
+  ],
+  "rightSize": [
+    595,
+    842
+  ],
+  "changedPixels": 2554,
+  "totalPixels": 1127859,
+  "changedPercent": 0.23,
+  "leftText": "SAMPLE DOCUMENT A  Compare PDFs  Fictional stationery order  No customer information  Item   Quantity   Amount (INR)  Notebook   2   240.00 Pen set   1   120.00  TOTAL   360.00  Contact: 90000 12345 (sample)  Prepared for a demonstration only.  Name / acknowledgement SOURCE PAGE A",
+  "rightText": "SAMPLE DOCUMENT A  Compare PDFs  Fictional stationery order  No customer information  Item   Quantity   Amount (INR)  Notebook   2   240.00 Pen set   1   120.00  TOTAL   360.00  Contact: 90000 12345 (sample)  Prepared for a demonstration only.  Name / acknowledgement SOURCE PAGE A  Revised delivery date: 12 December"
+}

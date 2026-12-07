@@ -20,7 +20,7 @@ import {
   updatePdfMetadata,
 } from "@/lib/pdf-inspection.web";
 import { ToolsShell } from "./tools-shell.web";
-import { PdfToolSeo, PdfToolGuide } from "./pdf-tool-discovery.web";
+import { PdfToolSeo, PdfToolGuide, pdfToolHeading, pdfToolAnswer } from "./pdf-tool-discovery.web";
 import { pdfToolPath } from "@/lib/pdf-tool-routes";
 import PdfEditor from "./pdf-editor.web";
 import PdfCompare from "./pdf-compare.web";
@@ -85,13 +85,6 @@ export default function PdfAdvanced({
       subject: "",
       keywords: "",
     });
-  const tool =
-    initialTool === "split"
-      ? {
-          name: "Split PDF",
-          detail: "Pick pages, split ranges, or create groups of pages.",
-        }
-      : ADVANCED_PDF_TOOLS.find((t) => t.id === initialTool)!;
   const chooseFiles = useCallback(
     async (next: File[]) => {
       if (locked.current || !next.length) return;
@@ -352,8 +345,8 @@ export default function PdfAdvanced({
       <div className="tk-studio-heading">
         <Link href="/tools">← All tools</Link>
         <span className="tk-kicker">PDF · PROCESSED ON YOUR DEVICE</span>
-        <h1>{tool.name}</h1>
-        <p>{tool.detail}</p>
+        <h1>{pdfToolHeading(initialTool)}</h1>
+        <p>{pdfToolAnswer(initialTool)}</p>
       </div>
       <div className="px-workbench-nav">
         <button onClick={() => navigate("organise")}>

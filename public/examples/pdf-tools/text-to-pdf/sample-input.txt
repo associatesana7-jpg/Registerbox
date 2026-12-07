@@ -1,0 +1,8 @@
+SAMPLE STATIONERY NOTE
+
+Item | Quantity | Amount
+Notebook | 2 | 240.00
+Pen set | 1 | 120.00
+TOTAL |  | 360.00
+
+Please review the order. This is fictional sample data.
