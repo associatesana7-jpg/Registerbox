@@ -1,2 +1,1 @@
-import ImageToolPage from '@/components/website/image-tool-page.web';
-export default function Page() { return <ImageToolPage id="photo-editor" />; }
+export {default} from '@/components/website/photo-editor.web';

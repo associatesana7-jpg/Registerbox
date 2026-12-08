@@ -87,7 +87,8 @@
     "test:pdf-expanded": "node --test scripts/test-pdf-expanded.mjs",
     "pdf:discover": "node scripts/build-pdf-discovery.mjs",
     "prepare:images": "node scripts/prepare-image-assets.mjs",
-    "test:image-tools": "node --test scripts/test-image-tools.mjs"
+    "test:image-tools": "node --test scripts/test-image-tools.mjs",
+    "test:photo-editor": "node --test scripts/test-photo-editor.mjs"
   },
   "private": true
 }

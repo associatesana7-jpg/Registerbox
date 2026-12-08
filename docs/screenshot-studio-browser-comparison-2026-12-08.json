@@ -1,0 +1,338 @@
+[
+  {
+    "name": "annotation-arrow.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0.000025471217524197657,
+    "maxError": 1,
+    "changedChannels": 8
+  },
+  {
+    "name": "annotation-box.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "annotation-highlight.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "annotation-pixelate.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "annotation-redact.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "annotation-text.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "aurora.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "blur.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "browser-light.png",
+    "width": 302,
+    "height": 266,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "browser.png",
+    "width": 302,
+    "height": 266,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "default.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "dusk.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "ember.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "four-three.png",
+    "width": 347,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "laptop-light.png",
+    "width": 373,
+    "height": 289,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "laptop.png",
+    "width": 373,
+    "height": 289,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "light.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "mint.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "none.png",
+    "width": 302,
+    "height": 238,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "ocean.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "padding-large.png",
+    "width": 358,
+    "height": 316,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "padding-zero.png",
+    "width": 256,
+    "height": 214,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "phone-light.png",
+    "width": 326,
+    "height": 262,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "phone.png",
+    "width": 326,
+    "height": 262,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "portrait.png",
+    "width": 302,
+    "height": 378,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "radius-large.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "radius-zero.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "rotate-negative.png",
+    "width": 349,
+    "height": 319,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "rotate.png",
+    "width": 360,
+    "height": 335,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "shadow-large.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "shadow-zero.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "slate.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "solid.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "square.png",
+    "width": 302,
+    "height": 302,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "story.png",
+    "width": 302,
+    "height": 537,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "tilt-both.png",
+    "width": 310,
+    "height": 270,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "tilt-horizontal.png",
+    "width": 289,
+    "height": 279,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "tilt-vertical.png",
+    "width": 325,
+    "height": 242,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "transparent.png",
+    "width": 302,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "wide.png",
+    "width": 462,
+    "height": 260,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "windows-light.png",
+    "width": 302,
+    "height": 262,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  },
+  {
+    "name": "windows.png",
+    "width": 302,
+    "height": 262,
+    "meanError": 0,
+    "maxError": 0,
+    "changedChannels": 0
+  }
+]

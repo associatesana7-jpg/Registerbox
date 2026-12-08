@@ -13,9 +13,13 @@ export const toolCategories = [
 export function ToolsShell({
   children,
   title = "Dashboard",
+  workspace = false,
+  toolbar,
 }: {
   children: ReactNode;
   title?: string;
+  workspace?: boolean;
+  toolbar?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   function scrollToSection(id: string, smooth = true) {
@@ -45,7 +49,7 @@ export function ToolsShell({
     }
   }
   return (
-    <div className="tk-app" data-clarity-mask="true">
+    <div className={"tk-app"+(workspace?" tk-editor-app":"")} data-clarity-mask="true">
       <a className="tk-skip" href="#tool-main">
         Skip to tools
       </a>
@@ -102,6 +106,7 @@ export function ToolsShell({
               <span className="tk-chevron">›</span>
             </Link>
           ))}
+          {workspace&&<div className="pe-sidebar-subnav"><Link className={title==="Photo Editor"?"is-active":""} href="/tools/photo-editor">Photo Editor</Link><Link className={title==="Screenshot Studio"?"is-active":""} href="/tools/screenshot-studio">Screenshot Studio</Link><Link href="/tools/image-compressor">Image Compressor</Link><Link href="/tools/images">All 99 →</Link></div>}
         </nav>
         <div className="tk-sidebar-bottom">
           <Link href="/">Your business. Sorted. ↗</Link>
@@ -119,7 +124,8 @@ export function ToolsShell({
         />
       )}
       <div className="tk-body">
-        <header className="tk-toolbar">
+        <header className={"tk-toolbar"+(workspace?" tk-editor-toolbar":"")}>
+          {toolbar ? <><button className="tk-mobile-menu" aria-label="Open navigation" onClick={()=>setOpen(true)}>☰</button>{toolbar}</> : <>
           <button
             className="tk-mobile-menu"
             aria-label="Open navigation"
@@ -139,6 +145,7 @@ export function ToolsShell({
             <i /> Browser tools
           </span>
           <Link href="/">RegisterBox ↗</Link>
+          </>}
         </header>
         <main id="tool-main" className="tk-main">
           {children}
