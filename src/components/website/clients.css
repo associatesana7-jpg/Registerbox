@@ -64,3 +64,36 @@
   @media(prefers-reduced-motion:no-preference){.rb-clients[data-enhanced=true] .rb-clients-group{width:852px;gap:14px;padding-right:14px}.rb-clients[data-enhanced=true] .rb-client-card{width:calc((100% - 28px)/3)}.rb-clients[data-enhanced=true] .rb-clients-window{margin-right:-20px;margin-left:-8px;padding-left:8px;padding-right:20px;mask-image:linear-gradient(90deg,transparent,#000 15px,#000 calc(100% - 20px),transparent)}}
 }
 @media(prefers-reduced-motion:reduce){.rb-clients *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rb-clients .rb-clients-motion{display:none}.rb-clients .rb-clients-window{overflow:visible;mask-image:none}.rb-clients .rb-clients-track{transform:none}.rb-clients .rb-clients-group-copy{display:none}.rb-clients .rb-clients-motion:hover{transform:none}}
+
+/* Two compact, equal-speed lanes. Each copied group includes its trailing gap,
+   so translating half the track loops without a visible seam. */
+.rb-clients-window{display:grid;gap:16px}
+.rb-clients-row{min-width:0}
+.rb-clients-group{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.rb-client-card{min-height:184px;padding:16px 18px 18px;border-radius:16px}
+.rb-client-card::after{opacity:.65}
+.rb-client-logo{height:112px;margin:0 0 4px}
+.rb-client-logo>img{width:156px;height:106px;border-radius:7px}
+.rb-client-card.is-absolute-shawarma .rb-client-logo>img,.rb-client-card.is-kunafa-bakery .rb-client-logo>img{width:100px;height:100px}
+.rb-client-card h3{font-size:13px;margin-top:8px;min-height:20px}
+@media(prefers-reduced-motion:no-preference){
+  .rb-clients[data-enhanced=true] .rb-clients-group{width:auto;gap:16px;padding-right:16px}
+  .rb-clients[data-enhanced=true] .rb-client-card{width:228px}
+  .rb-clients[data-enhanced=true] .rb-clients-track{animation-duration:64s}
+  .rb-clients[data-enhanced=true] .is-reverse .rb-clients-track{animation-direction:reverse;animation-duration:55s}
+}
+@media(max-width:600px){
+  .rb-clients-window{gap:12px}
+  .rb-clients-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rb-client-card{min-height:165px;padding:12px 10px 14px;border-radius:14px}
+  .rb-client-logo{height:100px;margin:0 0 3px}
+  .rb-client-logo>img{width:138px;height:96px}
+  .rb-client-card.is-absolute-shawarma .rb-client-logo>img,.rb-client-card.is-kunafa-bakery .rb-client-logo>img{width:90px;height:90px}
+  .rb-client-card h3{font-size:12px;line-height:1.4;min-height:17px}
+  @media(prefers-reduced-motion:no-preference){
+    .rb-clients[data-enhanced=true] .rb-clients-group{width:auto;gap:12px;padding-right:12px}
+    .rb-clients[data-enhanced=true] .rb-client-card{width:184px}
+    .rb-clients[data-enhanced=true] .rb-clients-track{animation-duration:55s}
+    .rb-clients[data-enhanced=true] .is-reverse .rb-clients-track{animation-duration:47s}
+  }
+}
