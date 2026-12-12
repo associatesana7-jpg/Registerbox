@@ -15,9 +15,21 @@ const clients = [
   { name: 'Ethnix', logo: '/images/clients/ethnix.jpg', key: 'ethnix' },
   { name: 'Grand Supermarket', logo: '/images/clients/grand-supermarket.jpg', key: 'grand-supermarket' },
   { name: 'Madurai Idly Shop', logo: '/images/clients/madurai-idly-shop.jpg', key: 'madurai-idly-shop' },
+  { name: 'Curryce', logo: '/images/clients/curryce.jpg', key: 'curryce' },
+  { name: 'Dee’s Salad Station', logo: '/images/clients/dees-salad-station.jpg', key: 'dees-salad-station' },
+  { name: 'Maverick Racing', logo: '/images/clients/maverick-racing.jpg', key: 'maverick-racing' },
+  { name: 'Manjeet Refreshments', logo: '/images/clients/manjeet-refreshments.jpg', key: 'manjeet-refreshments' },
+  { name: 'Placement Solution', logo: '/images/clients/placement-solution.png', key: 'placement-solution' },
+  { name: 'Poha Planet', logo: '/images/clients/poha-planet.jpg', key: 'poha-planet' },
+  { name: 'SnacksParty.in', logo: '/images/clients/snacks-party.jpg', key: 'snacks-party' },
+  { name: 'Coffee Brewery', logo: '/images/clients/coffee-brewery.jpg', key: 'coffee-brewery' },
+  { name: 'Timecraft', logo: '/images/clients/timecraft.jpg', key: 'timecraft' },
+  { name: 'Waffle Zone', logo: '/images/clients/waffle-zone.jpg', key: 'waffle-zone' },
+  { name: 'Wanley Chinese Restaurant', logo: '/images/clients/wanley.jpg', key: 'wanley' },
+  { name: 'Chai 365', logo: '/images/clients/chai-365.avif', key: 'chai-365' },
 ] as const;
 
-const clientRows = [clients.slice(0, 7), clients.slice(7)];
+const clientRows = [clients.slice(0, 9), clients.slice(9, 17), clients.slice(17)];
 
 function ClientCards({ row, duplicate = false }: { row: readonly (typeof clients)[number][]; duplicate?: boolean }) {
   return <div className={`rb-clients-group${duplicate ? ' rb-clients-group-copy' : ''}`} aria-hidden={duplicate || undefined} inert={duplicate || undefined}>

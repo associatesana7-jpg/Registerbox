@@ -65,7 +65,7 @@
 }
 @media(prefers-reduced-motion:reduce){.rb-clients *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rb-clients .rb-clients-motion{display:none}.rb-clients .rb-clients-window{overflow:visible;mask-image:none}.rb-clients .rb-clients-track{transform:none}.rb-clients .rb-clients-group-copy{display:none}.rb-clients .rb-clients-motion:hover{transform:none}}
 
-/* Two compact, equal-speed lanes. Each copied group includes its trailing gap,
+/* Three compact, equal-speed lanes. Each copied group includes its trailing gap,
    so translating half the track loops without a visible seam. */
 .rb-clients-window{display:grid;gap:16px}
 .rb-clients-row{min-width:0}
@@ -79,8 +79,9 @@
 @media(prefers-reduced-motion:no-preference){
   .rb-clients[data-enhanced=true] .rb-clients-group{width:auto;gap:16px;padding-right:16px}
   .rb-clients[data-enhanced=true] .rb-client-card{width:228px}
-  .rb-clients[data-enhanced=true] .rb-clients-track{animation-duration:64s}
-  .rb-clients[data-enhanced=true] .is-reverse .rb-clients-track{animation-direction:reverse;animation-duration:55s}
+  .rb-clients[data-enhanced=true] .rb-clients-track{animation-duration:82s}
+  .rb-clients[data-enhanced=true] .rb-clients-row:nth-child(n+2) .rb-clients-track{animation-duration:73s}
+  .rb-clients[data-enhanced=true] .is-reverse .rb-clients-track{animation-direction:reverse}
 }
 @media(max-width:600px){
   .rb-clients-window{gap:12px}
@@ -93,7 +94,7 @@
   @media(prefers-reduced-motion:no-preference){
     .rb-clients[data-enhanced=true] .rb-clients-group{width:auto;gap:12px;padding-right:12px}
     .rb-clients[data-enhanced=true] .rb-client-card{width:184px}
-    .rb-clients[data-enhanced=true] .rb-clients-track{animation-duration:55s}
-    .rb-clients[data-enhanced=true] .is-reverse .rb-clients-track{animation-duration:47s}
+    .rb-clients[data-enhanced=true] .rb-clients-track{animation-duration:71s}
+    .rb-clients[data-enhanced=true] .rb-clients-row:nth-child(n+2) .rb-clients-track{animation-duration:63s}
   }
 }
