@@ -61,7 +61,7 @@ function SupportPanel({application,order,preferencesOnly}:{application?:string;o
   const open=(url:string)=>void Linking.openURL(url).catch(()=>setError('Couldn’t open the link. Try again or use email.'));
   return <View style={{backgroundColor:palette.white,borderWidth:1,borderColor:palette.line,borderRadius:20,padding:19,gap:10,marginVertical:12}}>
     <View style={{...actions,alignItems:'center',justifyContent:'space-between'}}>
-      <Text style={heading}>{preferencesOnly?'Order notifications':'After-payment support'}</Text>
+      <Text style={heading}>{preferencesOnly?'Service notifications':'Application and order support'}</Text>
       <Action title={busy?'Updating…':'Refresh'} disabled={busy} run={()=>update()}/>
     </View>
     {error ? <Text accessibilityRole="alert" style={detail}>{error}</Text> : null}
@@ -71,7 +71,7 @@ function SupportPanel({application,order,preferencesOnly}:{application?:string;o
       return <View key={c.id} style={{backgroundColor:palette.sky,padding:15,borderRadius:14,gap:6}}>
         <Text style={{...detail,color:palette.blue,fontWeight:'600'}}>{c.mode==='test'?'TEST · ':''}{c.title} · {c.ref}</Text>
         <Text style={heading}>{c.status?'Application · '+c.status.toLowerCase().replaceAll('_',' '):c.stage}</Text>
-        <Text style={detail}>{c.owner?'Your dedicated coordinator is '+c.owner+'.':'RegisterBox team · No individual coordinator assigned yet.'}</Text>
+        <Text style={detail}>{c.owner?'Your coordinator · '+c.owner:'RegisterBox team · No individual coordinator assigned yet.'}</Text>
         {c.pending?<Text style={detail}>Follow-up requested. Refresh here to check for a reply.</Text>:null}
         <View style={actions}>
           {!c.pending&&<Action title="Request a follow-up" disabled={busy} run={()=>update('follow',c.id)}/>}
@@ -91,7 +91,7 @@ function SupportPanel({application,order,preferencesOnly}:{application?:string;o
       </View>;
     })}
     {data&&(data.emailReady||data.waReady||data.phone)?<>
-      <Text style={detail}>Automatic updates apply to future activity on all your paid orders. Email uses your verified account address.</Text>
+      <Text style={detail}>Automatic updates apply to future activity on your paid orders and free Udyam applications. Email uses your verified account address.</Text>
       {data.emailReady&&<Action disabled={busy} title={data.email?'Email updates on · Turn off':'Turn on updates to verified email'} run={()=>update(data.email?'email_off':'email_on')}/>}
       {data.phone?<Action disabled={busy} title={'Stop WhatsApp updates to •••• '+data.phone} run={()=>update('disconnect')}/>:
         data.waReady?<View>

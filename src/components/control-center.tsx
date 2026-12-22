@@ -56,7 +56,7 @@ const navigation: { group: string; items: { label: string; icon: string; section
   { group: 'CONTROL', items: [
     { label:'Documents', icon:'▧', section:'documents' }, { label:'Groq AI Center', icon:'✦', section:'ai' },
     { label:'Integrations', icon:'⌁', section:'integrations' }, { label:'Payments & recovery', icon:'₹', section:'finance' }, { label:'Audit Logs', icon:'◉', section:'audit' }, { label:'Staff Access', icon:'⌾', section:'security' },
-    { label:'Paid support', icon:'↗', section:'support' },
+    { label:'Service support', icon:'↗', section:'support' },
     { label:'Notification Jobs', icon:'◷', section:'notifications' },
   ] },
 ];
@@ -164,7 +164,7 @@ const sectionCopy: Record<ControlCenterSection, { eyebrow: string; title: string
   ai: { eyebrow:'GROQ AI', title:'AI run history', description:'Recorded models, operations, latency and outcomes.' },
   exceptions: { eyebrow:'OPERATIONS QUEUE', title:'AI failures', description:'Failed AI runs requiring investigation. Connector failures are tracked separately.' },
   finance: { eyebrow:'FINANCE', title:'Payments', description:'Recorded payment amounts and provider status.' },
-  support: { eyebrow:'CUSTOMER CARE', title:'Paid support', description:'Oldest follow-up requests first. Reply in the workspace or acknowledge after contacting the customer. Use the application for filing updates.' },
+  support: { eyebrow:'CUSTOMER CARE', title:'Service support', description:'Oldest follow-up requests first. Reply in the workspace or acknowledge after contacting the customer. Use the application for filing updates.' },
   notifications: { eyebrow:'CUSTOMER COMMUNICATION', title:'Notification jobs', description:'Queued external notifications and delivery status. Provider delivery must be configured.' },
   security: { eyebrow:'STAFF ACCESS', title:'Staff directory', description:'Current staff access status. Role changes require a separate privileged workflow.' },
   integrations: { eyebrow:'CONNECTORS', title:'GST connections', description:'Stored GST connection status. Credentials and provider payloads remain private.' },

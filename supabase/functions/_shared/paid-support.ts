@@ -1,5 +1,5 @@
 type Env = Record<string,string | undefined>;
-type Job = {id:string;channel:'email'|'whatsapp';recipient:string;ref:string;label:string;attempt:number};
+type Job = {id:string;channel:'email'|'whatsapp';recipient:string;ref:string;label:string;attempt:number;udyam?:boolean;coordinator?:string|null};
 const reply = (status:number) => new Response(null,{status});
 
 async function signed(raw: ArrayBuffer, signature:string, secret:string) {
@@ -18,9 +18,17 @@ async function deliver(job:Job, env:Env, send:typeof fetch) {
   }
   const endpoint = email ? 'https://api.resend.com/emails' :
     `https://graph.facebook.com/${env.WA_GRAPH_VERSION}/${env.WA_PHONE_ID}/messages`;
+  const acknowledgement=job.udyam && job.label==='Udyam application received';
+  const udyamText=acknowledgement
+    ? 'We received your Udyam application for preparation review. RegisterBox assistance is free (₹0). No payment is required. This is not a government submission or approval.'
+    : job.label==='Certificate linked' ? 'Your Udyam certificate is available in your Document Wallet.' : job.label;
   const body = email ? {
-    from:env.RESEND_FROM_EMAIL, to:[job.recipient], subject:'RegisterBox · Service update ' + job.ref,
-    text:`Your RegisterBox order ${job.ref} has an update.\n\n${job.label}\n\nSign in to check progress, request a follow-up or manage updates at https://www.registerbox.in/dashboard\nNever share passwords or OTPs.`,
+    from:env.RESEND_FROM_EMAIL, to:[job.recipient], subject:job.udyam
+      ? (acknowledgement?'RegisterBox received your Udyam application · ':'RegisterBox · Udyam update · ')+job.ref
+      : 'RegisterBox · Service update ' + job.ref,
+    text:job.udyam
+      ? `${udyamText}\n\nApplication reference: ${job.ref}\nSupport: ${job.coordinator || 'RegisterBox team'}\n\nSign in to track progress or request a follow-up: https://www.registerbox.in/dashboard\n\nComplete any official identity verification yourself on https://udyamregistration.gov.in/. Never share an OTP, password or Aadhaar copy by email.`
+      : `Your RegisterBox order ${job.ref} has an update.\n\n${job.label}\n\nSign in to check progress, request a follow-up or manage updates at https://www.registerbox.in/dashboard\nNever share passwords or OTPs.`,
   } : {
     messaging_product:'whatsapp',to:job.recipient,type:'template',
     template:{name:env.WA_TEMPLATE,language:{code:env.WA_LANGUAGE},components:[

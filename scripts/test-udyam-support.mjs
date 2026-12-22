@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {fixture} from './support-review/fixture.mjs';
+const {db,exec,scalar,uid}=await fixture();
+try {
+ await exec(`insert into private.support_roster values('${uid(3)}','RegisterBox coordinator',true);
+ update private.support_settings set email_ready=true;
+ insert into business_profiles(id,user_id) values ('${uid(11)}','${uid(1)}');
+ insert into applications(id,business_id,service_id,status,submission_mode,application_number)
+ values ('${uid(12)}','${uid(11)}','${uid(18)}','READY_FOR_REVIEW','HUMAN_ASSISTED','RB-20261223-1234ABCD');`);
+ const submit=status=>exec(`update business_profiles set questionnaire='{"application_drafts":{"udyam":{"application_id":"${uid(12)}","status":"${status}"}}}' where id='${uid(11)}'`);
+ await submit('draft');
+ assert.equal(await scalar('claim_paid_update()'),null);
+ await submit('submitted_to_registerbox');
+ await submit('draft');
+ await submit('submitted_to_registerbox');
+ assert.equal(await scalar(`private.acknowledge_udyam('${uid(12)}')`),false);
+ assert.equal(await scalar('count(*)::int from service_checkout_orders'),2);
+ assert.equal(await scalar(`assigned_staff_id from applications where id='${uid(12)}'`),uid(3));
+ const first=await scalar('claim_paid_update()');
+ assert.equal(first.ref,'RB-20261223-1234ABCD');
+ assert.equal(first.udyam,true);
+ assert.equal(first.label,'Udyam application received');
+ assert.equal(first.recipient,'buyer@example.test');
+ assert.equal(await scalar('claim_paid_update()'),null);
+ const item=(await scalar('my_paid_support()')).cases.find(c=>c.mode==='udyam');
+ assert.equal(item.owner,'RegisterBox coordinator');
+ await exec(`set test.uid='${uid(2)}'`);
+ assert.equal((await scalar(`my_paid_support('follow','${item.id}')`)).cases.length,0);
+ assert.equal(await scalar('claim_paid_update()'),null);
+ await exec(`set test.uid='${uid(1)}'`);
+ await scalar(`my_paid_support('follow','${item.id}')`);
+ assert.equal((await scalar('claim_paid_update()')).label,'Follow-up requested');
+ assert.equal(await scalar(`handle_paid_support('${uid(3)}','${item.id}','acknowledge')`),true);
+ assert.equal((await scalar('claim_paid_update()')).label,'Team acknowledged your request');
+ await exec(`update applications set status='NEEDS_CUSTOMER_INFO' where id='${uid(12)}'`);
+ assert.match((await scalar('claim_paid_update()')).label,/needs customer info/);
+ await exec(`update applications set status='APPROVED',certificate_document_id=gen_random_uuid() where id='${uid(12)}'`);
+ assert.equal((await scalar('claim_paid_update()')).label,'Certificate linked');
+ assert.equal(await scalar('claim_paid_update()'),null);
+ console.log('Free Udyam support, isolation, notifications and duplicate checks passed');
+}finally{await db.close()}

@@ -56,5 +56,15 @@ do $$ begin
  end;
 end $$;
 reset role;
+do $$ begin
+ if (select count(*) from private.support_cases c join applications a on a.id=c.udyam_application
+     where a.business_id='69781d38-1f46-4fbc-a79d-3f29db19b001' and c.coordinator is not distinct from a.assigned_staff_id)<>1
+ then raise exception 'Missing or duplicate free support case'; end if;
+ if (select email_ready from private.support_settings) and
+    (select count(*) from notification_runs n where n.user_id='69781d38-1f46-4fbc-a79d-3f29db19c001'
+     and template_key='paid_support_v1' and channel='email')<>1
+ then raise exception 'Missing or duplicate acknowledgement'; end if;
+ if exists(select from service_checkout_orders where business_id='69781d38-1f46-4fbc-a79d-3f29db19b001') then raise exception 'Unexpected checkout'; end if;
+end $$;
 select 'PASS: complete Udyam intake, correct service, normalization, repeat safety, invalid-date rejection, owner isolation and anonymous denial' as verification;
 rollback;

@@ -77,3 +77,14 @@ test('scheduled dispatch needs a single-use database ticket and the probe is lim
   assert.equal((await call()).status,204);
   assert.deepEqual(recipients,[['delivered@resend.dev']]);
 });
+test('free Udyam email distinguishes review from filing and certificate delivery',async()=>{
+ const {handler,calls}=mock(['Udyam application received','Certificate linked'].map((label,i)=>({...job,id:'free-'+i,udyam:true,coordinator:'RegisterBox coordinator',label})));
+ await handler(cron());
+ const emails=calls.filter(c=>c.url.includes('api.resend.com')).map(c=>c.body);
+ assert.match(emails[0].subject,/received your Udyam application/);
+ assert.match(emails[0].text,/₹0/);
+ assert.match(emails[0].text,/not a government submission/);
+ assert.match(emails[0].text,/RegisterBox coordinator/);
+ assert.match(emails[1].text,/Document Wallet/);
+ for(const message of emails)assert.doesNotMatch(message.text,/Your RegisterBox order|Payment confirmed/);
+});

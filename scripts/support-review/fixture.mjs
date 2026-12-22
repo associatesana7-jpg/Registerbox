@@ -28,5 +28,10 @@ insert into service_checkout_orders values('${uid(6)}','${uid(1)}','${uid(5)}','
 const foundation=readFileSync('supabase/migrations/20260930182013_control_center_foundation.sql','utf8');
 await exec('create table business_profiles(id uuid primary key);insert into business_profiles values(\''+uid(5)+'\');'+foundation.match(/create table public.notification_runs [\s\S]*?\n\);/)[0]);
 await exec(readFileSync('supabase/migrations/20261222183841_paid_support.sql','utf8'));
+await exec(`alter table business_profiles add column user_id uuid,add column deleted_at timestamptz,add column questionnaire jsonb default '{}';
+alter table applications add column service_id uuid, add column created_at timestamptz default now(), add column application_number text, add column submission_mode text;
+create table services(id uuid primary key,slug text,service_fee numeric);
+insert into services values('${uid(18)}','udyam',0);`);
+await exec(readFileSync('supabase/migrations/20261222190302_free_udyam_support.sql','utf8'));
 return {db,query,scalar,exec,uid};
 }

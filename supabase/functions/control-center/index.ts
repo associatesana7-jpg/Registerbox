@@ -222,8 +222,8 @@ async function directory(request: Request, admin: ReturnType<typeof createClient
         {label:'Coordinator',value:item.owner_name || 'Unassigned'},
         {label:'Requested',value:item.requested || 'None'},
         {label:'Tracking',value:item.linked ? 'Application' : 'Order'},
-        {label:'Payment',value:item.mode + ' · ' + item.paid},
-        {label:'Checkout',value:item.id},
+        {label:item.mode==='udyam'?'Submitted':'Payment',value:item.mode==='udyam'?'Free · ₹0 · '+item.paid:item.mode + ' · ' + item.paid},
+        {label:item.mode==='udyam'?'Application reference':'Checkout',value:item.mode==='udyam'?item.ref:item.id},
       ],
     }));
   } else if (section === 'applications') {

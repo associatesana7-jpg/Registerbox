@@ -1,12 +1,18 @@
-# Paid support rollout
+# Service support rollout
 
 Keep outbound delivery off in local development. Production uses the single-use ticket scheduler and verified email only.
 
 ## What changed
 
-Existing Razorpay reconciliation, payment operator alerts, application progress, staff authentication and the notification outbox remain the source systems. A captured service checkout creates one private case. An order without an application can progress independently. Existing paid receipts get a silent history entry without changed prices, fabricated events or backdated messages. Free preparation stays outside this purchase flow. A support reference identifies a case and never authorizes access.
+Existing Razorpay reconciliation, payment operator alerts, application progress, staff authentication and the notification outbox remain the source systems. A captured service checkout creates one private case. An order without an application can progress independently. Existing paid receipts get a silent history entry without changed prices, fabricated events or backdated messages. Free Udyam preparation uses a linked application instead of a checkout. A support reference identifies a case and never authorizes access.
 
-The dashboard is account-wide. Application and receipt panels show the matching case. Refresh fetches current state. Customer-visible history includes the last ten recorded events. Application updates come from trusted changes to status or certificate linkage. This does not poll an authority or imply filing, approval, instant response or a guaranteed coordinator. A follow-up appears in Control Center → Paid support. Only an eligible assigned coordinator can reply, acknowledge contact, or publish order-only stages. Replies are predefined to keep private notes and documents out of messages. Use existing channels for detailed conversations. No WhatsApp chat inbox or email reply ingestion is included.
+The dashboard is account-wide. Application and receipt panels show the matching case. Refresh fetches current state. Customer-visible history includes the last ten recorded events. Application updates come from trusted changes to status or certificate linkage. This does not poll an authority or imply filing, approval, instant response or a guaranteed coordinator. A follow-up appears in Control Center → Service support. Only an eligible assigned coordinator can reply, acknowledge contact, or publish order-only stages. Replies are predefined to keep private notes and documents out of messages. Use existing channels for detailed conversations. No WhatsApp chat inbox or email reply ingestion is included.
+
+## Udyam support
+
+A linked Udyam submission ready for review opens a case without a payment. The roster assignment is mirrored to the application. The acknowledgement, follow-ups, progress and certificate notifications use the same verified email preference and scheduler. WhatsApp is excluded for Udyam. Older linked applications awaiting review join silently. The one-time acknowledgement helper is operator-only and protected against repeats. Do not bulk replay it. A provider ID indicates acceptance, not inbox delivery.
+
+Find the application reference in Service support. Check the original application under Applications before contacting the customer. Never request an OTP. Complete only after verifying the actual issued certificate. The internal checkout key is a case identifier for free Udyam. Financial reporting must continue to join real checkout records only.
 
 ## Before enabling in production
 
