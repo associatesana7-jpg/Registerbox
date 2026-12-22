@@ -2,6 +2,7 @@ import { SiteFooter } from './footer.web';
 import FssaiServicePage from './fssai-service-page.web';
 import { Link, type Href } from 'expo-router';
 import { useState, type ReactNode } from 'react';
+import { getServicePackage } from '@/lib/service-catalog';
 import { useApp } from '@/hooks/use-app';
 import { WebBrand } from './brand.web';
 import { BlogServiceLinks } from './blog-service-links.web';
@@ -42,7 +43,7 @@ const localSearchContent: Record<string, { title: string; description: string }>
   },
   gst_registration: {
     title: 'GST Registration in Bangalore | Documents & Help | RegisterBox',
-    description: 'GST registration assistance in Bengaluru. Check business eligibility, owned or rented address proof and the application process with our local team.',
+    description: 'Compare self-filing with RegisterBox assistance in Bengaluru. Check turnover, rented or home office proof, service fees and timing for urgent GST applications.',
   },
 };
 
@@ -61,13 +62,21 @@ export default function ServicePage({ slug }: { slug: string }) {
   const destination = publicServiceStartPath(service.category);
   const startHref: Href = !session && destination.startsWith('/onboarding/') ? { pathname: '/auth', params: { next: destination } } : packages.length || session ? destination as Href : { pathname: '/auth', params: { next: destination } };
   const priceActionHref: Href = packages.length > 1 ? `${path}#packages` as Href : startHref;
+  const introductoryGst = service.category === 'gst_registration' && getServicePackage('gst-registration-monthly');
+  const freeUdyam = service.category === 'udyam';
   const registration = ['gst_registration', 'food', 'retail', 'udyam'].includes(service.category);
   const actionLabel = registration || service.category === 'gst' ? serviceActionLabels[service.category] : packages.length > 1 ? 'Choose a package' : packages.length ? 'Continue to checkout' : serviceActionLabels[service.category];
   const price = packages.length ? `${packages.length > 1 ? 'From ' : ''}${packagePrice(Math.min(...packages.map(item => item.amountPaise)))}` : ['company', 'llp'].includes(service.category) ? details.pricing?.value || 'Ask for a quote' : 'Ask for a quote';
   const isQuoted = /quotation|quote/.test(price);
   const whatsapp = `${contact.whatsapp}?text=${encodeURIComponent(`Hi RegisterBox, I need help with ${ui.title} in Bengaluru. ${readiness[stage].label}. My business type and area are: `)}`;
+  const searchSummary: Record<string, [string, string]> = {
+    company: ['Private Limited Company Registration in Bengaluru | RegisterBox', 'Compare incorporation costs in Bangalore. See which director and registered office records to prepare and request a quote separate from Karnataka stamp duty.'],
+    new: ['Starting a Business in Bengaluru | Registration Checklist | RegisterBox', 'Compare proprietorship, LLP and company options. Check GST, food and shop registrations for your activity and premises in Bengaluru.'],
+    udyam: ['Free Udyam Registration Assistance | RegisterBox', 'Prepare your MSME details for free with RegisterBox. Complete verification yourself on the official Udyam portal. Both steps cost ₹0.'],
+  };
+  const summary = searchSummary[service.category];
   const serviceSchema = {
-    '@type': 'Service', '@id': `${siteUrl}${path}#service`, name: service.title, description: details.intro, url: `${siteUrl}${path}`,
+    '@type': 'Service', '@id': `${siteUrl}${path}#service`, name: service.title, description: summary ? answer.answer : details.intro, url: `${siteUrl}${path}`,
     provider: { '@id': `${siteUrl}/#organization` }, areaServed: { '@type': 'City', name: 'Bengaluru' },
     dateModified: localSearch ? review.isoDate : packages.length ? '2026-10-22' : review.isoDate,
     ...(packages.length ? { offers: packages.map(item => ({
@@ -85,7 +94,7 @@ export default function ServicePage({ slug }: { slug: string }) {
   ] };
   if (service.category === 'food') return <FssaiServicePage/>;
   return <div className={`rb-public-page rb-sx-page rb-answer-page rb-sx-${ui.tone}${packages.length ? ' rb-sx-priced' : ''}`}>
-    <Seo title={localSearch?.title || `${ui.title} in Bengaluru | RegisterBox`} description={localSearch?.description || `${ui.title} support in Bengaluru.${packages.length ? ` Packages ${price.toLowerCase()}. No GST added to the RegisterBox service fee.` : ' See what to prepare and how RegisterBox helps.'} New Thippasandra and Marathahalli.`} path={path} schema={[serviceSchema, breadcrumbs, ...(localSearch ? [{ '@type': 'WebPage', '@id': `${siteUrl}${path}#webpage`, url: `${siteUrl}${path}`, name: localSearch.title, description: localSearch.description, dateModified: review.isoDate, about: { '@id': `${siteUrl}${path}#service` }, reviewedBy: { '@id': `${siteUrl}/#organization` } }] : [])]}/>
+    <Seo title={summary?.[0] || localSearch?.title || `${ui.title} in Bengaluru | RegisterBox`} description={summary?.[1] || localSearch?.description || `${ui.title} support in Bengaluru.${packages.length ? ` Packages ${price.toLowerCase()}. No GST added to the RegisterBox service fee.` : ' See what to prepare and how RegisterBox helps.'} New Thippasandra and Marathahalli.`} path={path} schema={[serviceSchema, breadcrumbs, ...(localSearch ? [{ '@type': 'WebPage', '@id': `${siteUrl}${path}#webpage`, url: `${siteUrl}${path}`, name: localSearch.title, description: localSearch.description, dateModified: review.isoDate, about: { '@id': `${siteUrl}${path}#service` }, reviewedBy: { '@id': `${siteUrl}/#organization` } }] : [])]}/>
     <header className="rb-public-header rb-container"><WebBrand/><Link href="/services">All services <span aria-hidden="true">↗</span></Link></header>
     <main className="rb-container rb-sx-main">
       <nav className="rb-sx-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/services">Services</Link><span>/</span><span>{ui.title}</span></nav>
@@ -97,12 +106,14 @@ export default function ServicePage({ slug }: { slug: string }) {
           <p className="rb-answer-direct">{answer.answer}</p>
           {localSearch && <p className="rb-sx-audience">Speak to our Bengaluru team. <a href="#bengaluru-branches">See our New Thippasandra and Marathahalli branches</a>; call before visiting. Share private documents only through your secure application.</p>}
           <div className="rb-service-actions"><Link className="rb-button" href={startHref}>{actionLabel} <ServiceIcon name="arrow"/></Link><a className="rb-secondary-button" href={`tel:${contact.phone.replace(/[^+0-9]/g, '')}`}>Talk to our team</a></div>
-          <p className="rb-sx-audience">{registration ? 'Complete your registration details and send them to RegisterBox. Your package and secure payment step follow submission.' : packages.length ? 'Choose your package, review your details and pay securely with Razorpay.' : session ? 'Continue directly to your selected service.' : 'One email sign-in, then straight to this service. Save and continue later.'}</p>
-          {service.category === 'udyam' && <p className="rb-sx-audience">RegisterBox is an independent assistance provider. Official Udyam registration is free. You complete government identity verification and declarations yourself; never share an OTP. Existing Udyam or GST certificates are optional supporting records.</p>}
+          <p className="rb-sx-audience">{freeUdyam ? 'Free preparation and review. No payment is required.' : registration ? 'Complete your registration details and send them to RegisterBox. Your package and secure payment step follow submission.' : packages.length ? 'Choose your package, review your details and pay securely with Razorpay.' : session ? 'Continue directly to your selected service.' : 'One email sign-in, then straight to this service. Save and continue later.'}</p>
+          {service.category === 'udyam' && <p className="rb-sx-audience">RegisterBox is an independent assistance provider. Complete registration for free on the <a href="https://udyamregistration.gov.in/">official Udyam portal</a>. You complete government identity verification and declarations yourself; never share an OTP. Existing Udyam or GST certificates are optional supporting records.</p>}
           <p className="rb-sx-audience">{ui.audience}</p>
           <ul className="rb-sx-benefits">{ui.benefits.map(item => <li key={item}><span><ServiceIcon name="check"/></span>{item}</li>)}</ul>
           <a className="rb-sx-doc-link" href="#documents">See what to prepare <span aria-hidden="true">↓</span></a>
-          {service.category === 'gst_registration' && <Link className="rb-sx-doc-link" href="/blog/gst-registration-documents-and-address-proof">Legal ownership and GST address-proof guide <span aria-hidden="true">↗</span></Link>}
+          {service.category === 'gst_registration' && <Link className="rb-sx-doc-link" href="/blog/gst-registration-documents-and-address-proof">GST address proof for owned, rented or shared premises <span aria-hidden="true">↗</span></Link>}
+          {service.category === 'company' && <Link className="rb-sx-doc-link" href="/blog/company-registration-cost-bengaluru">Compare incorporation costs and digital signature fees ↗</Link>}
+          {service.category === 'gst_registration' && <a className="rb-sx-doc-link" href="#gst-options">Compare self-filing, assistance and urgent requests ↓</a>}
           {service.category === 'llp' && <Link className="rb-sx-doc-link" href="/blog/llp-registration-partner-agreement">LLP registration and partner-agreement guide <span aria-hidden="true">↗</span></Link>}
         </div>
         <aside className="rb-sx-start-card" aria-label="Your next step">
@@ -112,7 +123,7 @@ export default function ServicePage({ slug }: { slug: string }) {
             <div className="rb-sx-price">{isQuoted ? 'A quote for your business.' : price}</div>
             {startingPackage && <div className="rb-sx-card-billing">{startingPackage.billingLabel}</div>}
             <Link className="rb-button rb-sx-primary" href={startHref}>{actionLabel} <ServiceIcon name="arrow"/></Link>
-            <small>{packages.length ? 'Secure Razorpay checkout · Clear service scope' : 'Secure workspace · Save and continue later'}</small>
+            <small>{freeUdyam ? 'Free Udyam preparation' : packages.length ? 'Secure Razorpay checkout · Clear service scope' : 'Secure workspace · Save and continue later'}</small>
             <p>{isQuoted ? 'Start your details online. Scope and fees are confirmed before paid work begins.' : startingPackage ? startingPackage.feeNote : 'Government charges, where applicable, are separate. Confirm scope before proceeding.'}</p>
             <a className="rb-sx-call" href={contact.telephoneHref}><ServiceIcon name="phone"/> Questions? Call our team ↗</a>
             <a className="rb-sx-message" href={whatsapp} target="_blank" rel="noopener noreferrer">Or chat on WhatsApp ↗</a>
@@ -122,16 +133,27 @@ export default function ServicePage({ slug }: { slug: string }) {
 
       <ServicePackages category={service.category}/>
 
+      {service.category === 'gst_registration' && (
+        <section id="gst-options" className="rb-answer-recommendation" aria-labelledby="gst-options-title">
+          <h2 id="gst-options-title">Which GST route fits my business?</h2>
+          <div className="rb-answer-detail-body">
+            <p><strong>Checking turnover?</strong> A Bengaluru freelancer with clients outside Karnataka should check annual aggregate turnover, the type of work and any compulsory registration rules before applying. <Link href="/blog/gst-registration-for-freelancers-small-business">Check freelancer and small business examples</Link>.</p>
+            <p><strong>Filing yourself?</strong> You can apply directly on the <a href="https://www.gst.gov.in/">GST portal</a> without hiring a CA. Ordinary registration has no government application fee. The {price} one-time RegisterBox service includes eligibility review, preparation and query coordination. It excludes return filing.</p>
+            {introductoryGst && <p><strong>Also need your first returns?</strong> Compare the <Link href={`/services/gst-returns#package-${introductoryGst.id}` as Href}>{packagePrice(introductoryGst.amountPaise)} introductory package</Link> before choosing. It covers registration assistance and GSTR-1 and GSTR-3B support for one agreed month. Later months require a separate agreement. There is no automatic renewal.</p>}
+            <p><strong>Need a GSTIN urgently?</strong> Check that the lease or consent letter matches your Bengaluru address and the signatory is available for verification. Paying for help cannot guarantee faster approval. <Link href="/blog/fast-gst-registration-three-hours">Read about Tatkal GST fees and timing</Link>.</p>
+          </div>
+        </section>
+      )}
       <section className="rb-answer-recommendation" id="our-recommendation" aria-labelledby="recommendation-title"><h2 id="recommendation-title">Our recommendation</h2><p>{answer.recommendation}</p></section>
 
       <div className="rb-sx-confidence"><span><ServiceIcon name="check"/> Bengaluru team</span><span><ServiceIcon name="check"/> Clear scope before work</span><span><ServiceIcon name="check"/> No guaranteed approvals</span></div>
 
       <section className="rb-sx-journey" id="application-start" aria-labelledby="journey-title">
-        <div className="rb-sx-section-heading"><div><div className="rb-sx-kicker">THREE SIMPLE STEPS</div><h2 id="journey-title">How does the RegisterBox process work?</h2></div><p>{packages.length ? 'Clear prices, secure payment and an agreed scope.' : 'Start in your existing RegisterBox workspace.'}</p></div>
+        <div className="rb-sx-section-heading"><div><div className="rb-sx-kicker">THREE SIMPLE STEPS</div><h2 id="journey-title">How does the RegisterBox process work?</h2></div><p>{freeUdyam ? 'Prepare your information for free.' : packages.length ? 'Clear prices, secure payment and an agreed scope.' : 'Start in your existing RegisterBox workspace.'}</p></div>
         <ol className="rb-sx-step-grid">{(registration ? [
           ['Share your business details', 'Sign in, choose your business and complete the guided registration questions.'],
           ['Review & send to RegisterBox', 'Check your answers and add the requested documents. For Udyam, existing certificates are optional. Sending creates your preparation case.'],
-          ['Review your package & pay', 'The payment step follows submission. Pay securely with Razorpay; government filing and approval remain separate.'],
+          freeUdyam ? ['Complete official verification', 'Use the official Udyam portal yourself. Never share an OTP. No fee is due.'] : ['Review your package & pay', 'The payment step follows submission. Pay securely with Razorpay; government filing and approval remain separate.'],
         ] : service.category === 'gst' ? [
           ['Choose your business', 'Sign in and select your business in the GST workspace.'],
           ['Prepare & review', 'Organise records and review the relevant return draft.'],
@@ -155,7 +177,7 @@ export default function ServicePage({ slug }: { slug: string }) {
 
       <section className="rb-sx-readiness" aria-labelledby="readiness-title">
         <div><div className="rb-sx-kicker">START WHERE YOU ARE</div><h2 id="readiness-title">Where are you right now?</h2><div className="rb-sx-stage-options" role="group" aria-label="Your preparation stage">{readiness.map((item, i) => <button type="button" key={item.label} aria-pressed={stage === i} onClick={() => setStage(i)}>{stage === i && <ServiceIcon name="check"/>}{item.label}</button>)}</div></div>
-        <div className="rb-sx-stage-answer" aria-live="polite"><span className="rb-sx-step-no"><ServiceIcon name="spark"/></span><p>{readiness[stage].description}</p><Link href={startHref}>Continue to {registration ? 'my application' : service.category === 'gst' ? 'my GST workspace' : packages.length ? 'packages & checkout' : 'my workspace'} <span aria-hidden="true">↗</span></Link></div>
+        <div className="rb-sx-stage-answer" aria-live="polite"><span className="rb-sx-step-no"><ServiceIcon name="spark"/></span><p>{freeUdyam ? ['Share your enterprise activity and location for free guidance.', 'Check your business details against your records. Never share your OTP.', 'Check for an existing Udyam number before starting a new application.'][stage] : readiness[stage].description}</p><Link href={startHref}>Continue to {registration ? 'my application' : service.category === 'gst' ? 'my GST workspace' : packages.length ? 'packages & checkout' : 'my workspace'} <span aria-hidden="true">↗</span></Link></div>
       </section>
 
       <section className="rb-sx-finer-details" aria-labelledby="details-title">
@@ -169,7 +191,7 @@ export default function ServicePage({ slug }: { slug: string }) {
         <ServiceDetail title="Official sources & content review" id="official-sources"><ul className="rb-source-list">{details.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a><span>{source.note}</span></li>)}</ul><p>Source-reviewed {review.date}. {review.author}. {review.note} Requirements can change; check the authority at the time of filing.</p></ServiceDetail>
       </section>
 
-      <section className="rb-sx-bottom" aria-labelledby="next-title"><div><div className="rb-sx-kicker">ONE CLEAR NEXT STEP</div><h2 id="next-title">Ready for your next chapter?</h2><p>{registration ? 'Submit your business details, then review your package and secure payment.' : service.category === 'gst' ? 'Review your return in the GST workspace. Eligible nil filing has a ₹0 service fee.' : packages.length ? 'Choose your package and review everything before secure payment.' : 'Start online. Save your progress. Pick up where you left off.'}</p></div><div><Link className="rb-button" href={startHref}>{actionLabel} <ServiceIcon name="arrow"/></Link><a href={contact.callback} target="_blank" rel="noopener noreferrer">Need a hand? Request a callback ↗</a></div></section>
+      <section className="rb-sx-bottom" aria-labelledby="next-title"><div><div className="rb-sx-kicker">ONE CLEAR NEXT STEP</div><h2 id="next-title">Ready for your next chapter?</h2><p>{freeUdyam ? 'Send your details for free preparation assistance.' : registration ? 'Submit your business details, then review your package and secure payment.' : service.category === 'gst' ? 'Review your return in the GST workspace. Eligible nil filing has a ₹0 service fee.' : packages.length ? 'Choose your package and review everything before secure payment.' : 'Start online. Save your progress. Pick up where you left off.'}</p></div><div><Link className="rb-button" href={startHref}>{actionLabel} <ServiceIcon name="arrow"/></Link><a href={contact.callback} target="_blank" rel="noopener noreferrer">Need a hand? Request a callback ↗</a></div></section>
 
       <div className="rb-answer-branches"><BranchDetails/></div>
       <CustomerFeedback/>

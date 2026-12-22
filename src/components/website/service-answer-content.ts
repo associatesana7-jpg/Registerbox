@@ -8,8 +8,8 @@ export type ServiceAnswerContent = {
 // application destinations remain owned by the shared service catalogue.
 export const serviceAnswerContent: Record<string, ServiceAnswerContent> = {
   company: {
-    question: 'How do I register a private limited company?',
-    answer: 'Start with the founders, ownership, business activity and registered office. Prepare the director, subscriber and office records, then review the incorporation and linked forms before submission to MCA. Incorporation creates the company; tax, local and sector approvals may still be needed before it operates.',
+    question: 'How do I register a private limited company in Bengaluru?',
+    answer: 'Share your proposed name, directors, ownership split, authorised capital and Bengaluru office proof. RegisterBox helps prepare the incorporation forms and quotes its fee separately from MCA charges and Karnataka stamp duty. Check whether you need new digital signatures before comparing totals.',
     recommendation: 'Settle ownership and funding plans before reserving a name. A company can suit share-based ownership and future investors, but the incorporation decision also brings continuing governance and filing work. Compare that commitment with an LLP or another structure first.',
   },
   llp: {
@@ -49,7 +49,7 @@ export const serviceAnswerContent: Record<string, ServiceAnswerContent> = {
   },
   new: {
     question: 'Which registrations do I need to start a business?',
-    answer: 'There is no single registration that covers every new business. Your ownership structure, activity, location, workforce and selling model determine the entity, tax, sector and local approvals to check. Map those requirements and their sequence before starting operations.',
+    answer: 'Start with who owns the business. A solo consultant can explore a proprietorship. Co-founders can compare an LLP with a private limited company. Then check GST based on your sales and activity. For a Bengaluru café, also check FSSAI and the rules for your premises before signing a lease.',
     recommendation: 'Make an approval map before committing to a structure or premises. A quick incorporation may be convenient, but a slower sector or premises approval can determine when the business can actually open.',
   },
   online: {

@@ -63,7 +63,7 @@ const foodApplication = { ...application, services: { slug: 'fssai' } };
 
 
 test('application packages use authoritative service slugs and never invent quoted prices', () => {
-  for (const [slug, category, id] of [['gst-registration', 'gst_registration', 'gst-registration'], ['fssai', 'food', 'fssai-licence'], ['shops-establishment', 'retail', 'shop-establishment'], ['udyam', 'udyam', 'udyam-registration']]) {
+  for (const [slug, category, id] of [['gst-registration', 'gst_registration', 'gst-registration'], ['fssai', 'food', 'fssai-licence'], ['shops-establishment', 'retail', 'shop-establishment']]) {
     assert.equal(applicationCategory({ services: { slug }, form_data: { category: 'wrong' } }), category);
     assert.deepEqual(applicationCheckoutPackageIds(category, { ...foodApplication, questionnaire: foodQuestionnaire() }), [id]);
   }
@@ -139,8 +139,26 @@ test('application checkout cannot select another service or pay a service awaiti
     assert.equal(result.status, 400); assert.equal(f.calls.some(x => x.url.includes('api.razorpay')), false);
   }
 });
-test('each published registration persists its application and owner business with its exact price', async () => {
-  for (const [slug, package_id, amount] of [['gst-registration', 'gst-registration', 199900], ['fssai', 'fssai-licence', 199900], ['shops-establishment', 'shop-establishment', 449900], ['udyam', 'udyam-registration', 49900]]) {
+test('free Udyam never creates a payment, including legacy requests', async () => {
+  for (const slug of ['udyam', 'udyam-registration']) {
+    const services = { slug };
+    assert.equal(applicationCategory({ services }), 'udyam');
+    assert.deepEqual(applicationCheckoutPackageIds('udyam'), []);
+    for (const body of [
+      { package_id: 'udyam-registration' },
+      { ...applicationBody, package_id: 'udyam-registration', amount: 49900 },
+      { ...applicationBody, package_id: 'udyam-registration', amount: 0 },
+      { ...applicationBody, package_id: 'gst-registration' },
+    ]) {
+      const f = fixture({ application: { ...application, services }, ownsBusiness: true });
+      const result = await f.handler('create')(f.request(body));
+      assert.equal(result.status, 400);
+      assert.equal(f.calls.some(x => x.url.includes('api.razorpay') || (x.method === 'POST' && x.url.includes('/rest/'))), false);
+    }
+  }
+});
+test('each published paid registration persists its application and owner business with its exact price', async () => {
+  for (const [slug, package_id, amount] of [['gst-registration', 'gst-registration', 199900], ['fssai', 'fssai-licence', 199900], ['shops-establishment', 'shop-establishment', 449900]]) {
     const f = fixture({ application: { ...application, services: { slug } }, ownsBusiness: true, questionnaire: slug === 'fssai' ? foodQuestionnaire() : undefined });
     const result = await f.handler('create')(f.request({ ...applicationBody, package_id, business_id: undefined }));
     assert.equal(result.status, 200); assert.equal((await result.json()).application_id, applicationId);

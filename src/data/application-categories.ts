@@ -40,7 +40,7 @@ applicationCategories.udyam={
     {type:'GST_CERTIFICATE',label:'GST registration certificate',when:['gst_status','Registered'],optional:true},
   ],
   source:'https://udyamregistration.gov.in/',
-  notice:'RegisterBox provides paid application preparation and review. Confirm the assistance fee and scope with our team. You complete official identity verification and declarations yourself; never share OTPs or Aadhaar copies here.',
+  notice:'RegisterBox Udyam preparation and official registration are free (₹0). No payment is required. You complete official identity verification and declarations yourself; never share OTPs or Aadhaar copies here.',
 };
 applicationCategories.company.questions=applicationCategories.company.questions.map(q=>q.key==='directors'?{...q,options:countOptions(2,15),min:2,max:15,integer:true}:q.key==='shareholders'?{...q,options:countOptions(2,200),min:2,max:200,integer:true}:q);
 applicationCategories.company.questions.push({key:'alternate_name',label:'Alternative proposed company name'},{key:'authorized_capital',label:'Proposed authorized share capital in ₹',numeric:true,min:1},{key:'subscribed_capital',label:'Proposed subscribed share capital in ₹',numeric:true,min:1},{key:'foreign_participation',label:'Are any subscribers or directors foreign nationals / overseas entities?',options:yesNo},{key:'dsc_ready',label:'Do proposed signatories have a DSC?',options:['All','Some','None']},...contact);

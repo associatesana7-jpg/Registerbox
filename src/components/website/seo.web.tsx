@@ -27,9 +27,10 @@ export function Seo({ title, description, path, schema = [], image = '/images/re
   const imageUrl = `${siteUrl}${image}`;
   const titleForSearch = searchTitle(title);
   return <><Head>
+    <html lang={language.split('-')[0]}/>
     <title>{titleForSearch}</title>
     {path === '/' && <meta name="google-site-verification" content="tHYGV4Nf7s-_9zUnDr7Go8WytrfDnJvteo3-zCyZr7k"/>}<meta name="description" content={description}/>
-    <meta name="robots" content="index,follow,max-image-preview:large"/><link rel="canonical" href={url}/>
+    <meta name="robots" content={path === '/checkout' ? 'noindex,follow' : 'index,follow,max-image-preview:large'}/><link rel="canonical" href={url}/>
     {alternates?.map(alternate => <link key={alternate.language} rel="alternate" hrefLang={alternate.language} href={`${siteUrl}${alternate.path}`}/>)}
     {!alternates&&alternatePath&&<link rel="alternate" hrefLang={language} href={url}/>}
     {!alternates&&alternatePath&&<link rel="alternate" hrefLang={language === 'hi-IN' ? 'en-IN' : 'hi-IN'} href={`${siteUrl}${alternatePath}`}/>}

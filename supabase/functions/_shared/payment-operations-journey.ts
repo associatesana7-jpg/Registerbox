@@ -9,7 +9,7 @@ export function createJourneyHandler(dependencies: PaymentDependencies) {
       const userId = await paymentUser(request, dependencies); const body = await paymentBody(request);
       if (!paymentUuid.test(String(body.journey_id)) || !paymentUuid.test(String(body.event_id)) || !journeyKinds.has(String(body.event))) throw new PaymentOperationsError('Invalid checkout event.', 400);
       const selected = getServicePackage(String(body.package_id));
-      if (!selected) throw new PaymentOperationsError('Choose a valid service package.', 400);
+      if (!selected || selected.amountPaise < 100) throw new PaymentOperationsError('Choose a valid service package.', 400);
       const ids: Record<string, string | null> = {};
       for (const key of ['application_id','business_id','checkout_id']) { if (body[key] != null && !paymentUuid.test(String(body[key]))) throw new PaymentOperationsError('Invalid checkout reference.', 400); ids[key] = body[key] == null ? null : String(body[key]); }
       if (body.safe_code != null && !/^[A-Z0-9_]{1,64}$/.test(String(body.safe_code))) throw new PaymentOperationsError('Invalid event code.', 400);

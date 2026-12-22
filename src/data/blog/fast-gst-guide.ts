@@ -2,8 +2,8 @@ import type { BlogArticle } from './types';
 
 export const fastGstGuide: BlogArticle[] = [{
   slug: 'fast-gst-registration-three-hours',
-  title: 'Tatkal GST registration in 3 hours? RegisterBox’s fast service and the official rules',
-  description: 'Need GST registration quickly? Learn what RegisterBox can prepare in 3–24 hours, who may qualify for the official three-working-day route, and when a GSTIN is actually issued.',
+  title: 'Tatkal GST registration fees and instant GSTIN claims',
+  description: 'Ordinary GST registration has no government application fee. Compare optional preparation costs, urgent document checks and official processing times.',
   publishedAt: '2026-10-22',
   category: 'Registrations',
   serviceCategory: 'gst_registration',

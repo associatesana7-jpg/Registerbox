@@ -11,7 +11,7 @@ export const startupGuides: BlogArticle[] = [
     image: 'formation',
     imageAlt: 'Illustration of business owners organising their business information before an online registration',
     intro: [
-      'Udyam registration identifies an eligible micro, small or medium enterprise under the Government of India’s MSME framework. You can use RegisterBox for paid assistance with organising the business information, reviewing existing records and understanding the application steps. You complete official verification and declarations yourself.',
+      'Udyam registration identifies an eligible micro, small or medium enterprise under the Government of India’s MSME framework. You can use RegisterBox for free assistance with organising the business information, reviewing existing records and understanding the application steps. You complete official verification and declarations yourself.',
       'Before opening the form, check which enterprise you are registering, whose Aadhaar applies and whether the business needs a GSTIN. This guide explains the current limits and a sensible preparation process. Udyam recognises an eligible MSME; it does not create a company or replace the permissions needed to run a particular activity.',
     ],
     sections: [
@@ -73,14 +73,14 @@ export const startupGuides: BlogArticle[] = [
         id: 'get-help',
         heading: 'Apply with RegisterBox for guided assistance',
         paragraphs: [
-          'RegisterBox’s guided application gathers your enterprise activity, locations, existing registration status and contact details. If you already have an Udyam or GST certificate, you can optionally add it for review. The team confirms the assistance fee and scope before paid work begins.',
+          'RegisterBox’s guided application gathers your enterprise activity, locations, existing registration status and contact details. If you already have an Udyam or GST certificate, you can optionally add it for review. There is no fee for this review.',
           'RegisterBox provides independent preparation and guidance. The Ministry identifies its portal and government single-window systems as the authorised registration channels. You remain responsible for official identity verification and declarations. Keep Aadhaar copies and OTPs out of your RegisterBox application.',
         ],
         sourceIds: ['udyam-official'],
       },
     ],
     faqs: [
-      { question: 'Why is RegisterBox assistance paid if government Udyam registration has no fee?', answer: 'The government does not charge an Udyam filing fee. RegisterBox charges separately for the agreed preparation, review and guidance. Confirm the quote and scope before work begins.' },
+      { question: 'Does RegisterBox charge for Udyam assistance?', answer: 'The government does not charge an Udyam filing fee. RegisterBox preparation, review and guidance are also free.' },
       { question: 'Is GST registration compulsory just to get Udyam?', answer: 'GSTIN is required according to the applicability of the CGST Act and the MSME clarification. Check the GST position for the actual enterprise rather than assuming every applicant needs a new GSTIN.' },
       { question: 'Do I need to renew my Udyam certificate every year?', answer: 'The official portal says registration does not need renewal. Keep your business information accurate through the applicable update process.' },
       { question: 'Can I include manufacturing and services in one Udyam registration?', answer: 'Yes. The official guidance permits multiple manufacturing or service activities in one registration and says an enterprise must not file more than one Udyam registration.' },

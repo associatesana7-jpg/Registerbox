@@ -14,7 +14,7 @@ export const demoCompliances: ComplianceItem[] = [
   { id: '3', name: 'Trade Licence', slug: 'trade-licence', status: 'REQUIRED', fee: 999, icon: '🏬', reason: 'A Bengaluru restaurant needs municipal trade permission.' },
   { id: '4', name: 'Shops & Establishment', slug: 'shops-establishment', status: 'REQUIRED', fee: 999, icon: '🏢', reason: 'Your commercial premises and employees trigger a state assessment.' },
   { id: '5', name: 'Professional Tax', slug: 'professional-tax', status: 'CHECK_REQUIRED', fee: 499, icon: '₹', reason: 'Professional tax depends on the Karnataka employee setup.' },
-  { id: '6', name: 'Udyam (MSME)', slug: 'udyam', status: 'RECOMMENDED', fee: 499, icon: '◉', reason: 'Recommended to access MSME recognition and benefits.' },
+  { id: '6', name: 'Udyam (MSME)', slug: 'udyam', status: 'RECOMMENDED', fee: 0, icon: '◉', reason: 'Recommended to access MSME recognition and benefits.' },
   { id: '7', name: 'Trademark', slug: 'trademark', status: 'OPTIONAL', fee: 6999, icon: '®', reason: 'Optional protection for the ABC Foods name and brand.' },
 ];
 

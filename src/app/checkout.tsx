@@ -1,5 +1,5 @@
 import * as Linking from 'expo-linking';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text } from 'react-native';
 
@@ -13,6 +13,7 @@ export default function CheckoutScreen() {
   const selected = requestedId ? getServicePackage(requestedId) : undefined;
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  if (selected?.serviceCategory === 'udyam') return <Redirect href="/services/udyam-registration"/>;
   async function openWebsite() {
     setBusy(true);
     setError('');

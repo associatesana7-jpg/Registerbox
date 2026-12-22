@@ -1,4 +1,4 @@
-import { Link, type Href, useLocalSearchParams } from 'expo-router';
+import { Redirect, Link, type Href, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 
 import { useApp } from '@/hooks/use-app';
@@ -52,6 +52,7 @@ export default function WebCheckout() {
   const applicationId = hydrated ? (Array.isArray(requestedApplication) ? requestedApplication[0] : requestedApplication) : undefined;
   const selected: ServicePackage = (requestedId ? getServicePackage(requestedId) : undefined) ?? servicePackages[0];
   const { session, business } = useApp();
+  if (selected?.serviceCategory === 'udyam') return <Redirect href="/services/udyam-registration"/>;
   return <CheckoutPage key={`${session?.user.id || 'public'}:${business.id || ''}:${selected.id}:${applicationId || ''}`} selected={selected} requestedId={requestedId} applicationId={applicationId}/>;
 }
 
@@ -210,12 +211,12 @@ function CheckoutPage({ selected, requestedId, applicationId }: { selected: Serv
   const summaryAmount = pending ? matchingPendingOrder?.amount ?? null : selected.amountPaise;
   const summaryTitle = matchingPendingOrder?.package_title || pendingPackage?.title || selected.title;
   const showResult = confirmed?.result.status === 'paid';
-  const shown = servicePackages.filter(item => matchesFilter(item, filter));
+  const shown = servicePackages.filter(item => item.amountPaise >= 100 && matchesFilter(item, filter));
 
   if (application && (!packageInScope && !matchingPendingOrder || application.orders.some(order => order.status === 'paid' || order.status === 'authorized' && !pending) || ['APPROVED', 'CANCELLED', 'REJECTED'].includes(application.status))) return <div className="rb-public-page rb-checkout"><header className="rb-ck-header rb-ck-container"><WebBrand/><Link href="/compliance">My applications ↗</Link></header><main className="rb-ck-container" style={{ maxWidth: 760, paddingTop: 40, paddingBottom: 60 }}><ApplicationPaymentCard applicationId={application.id}/></main></div>;
 
   return <div className="rb-public-page rb-checkout">
-    <Seo title="Service Packages & Secure Checkout | RegisterBox" description="GST registration ₹1,999, FSSAI Basic Registration ₹1,999 including the first-year government fee, Udyam ₹499, trademark, DSC and annual compliance plans. Clear RegisterBox fees and secure Razorpay checkout." path="/checkout"/>
+    <Seo title="Service Packages & Secure Checkout | RegisterBox" description="GST registration ₹1,999, FSSAI Basic Registration ₹1,999 including the first-year government fee, trademark, DSC and annual compliance plans. Clear RegisterBox fees and secure Razorpay checkout." path="/checkout"/>
     <a className="rb-skip" href="#checkout-main">Skip to checkout</a>
     <header className="rb-ck-header rb-ck-container"><WebBrand/><div><span className="rb-ck-security"><Icon name="lock" size={15}/> Secure checkout</span><a href={contact.telephoneHref}>Need help? <span>Call our team ↗</span></a></div></header>
 
