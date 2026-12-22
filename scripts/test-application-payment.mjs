@@ -132,7 +132,7 @@ function applicationHarness({ os = 'web', category = 'gst_registration' } = {}) 
   return { render, footer, review, routes, operations, pending };
 }
 
-test('every supported web registration enters payment only after the submission RPC succeeds', async () => {
+test('successful web submission skips payment for Udyam and preserves all other handoffs', async () => {
   for (const category of Object.keys(categories).filter(category => category !== 'gst')) {
     const fixture = applicationHarness({ category });
     await fixture.review();
@@ -144,7 +144,15 @@ test('every supported web registration enters payment only after the submission 
     assert.ok(fixture.operations.includes('write-draft'), `${category}: save the draft before submitting`);
     fixture.pending[0].resolve({ data: { applicationId: APPLICATION_ID, reference: 'RB-FIXTURE' }, error: null });
     await flush();
-    assert.deepEqual(fixture.routes, [`/onboarding/payment?application=${APPLICATION_ID}`]);
+    if (category === 'udyam') {
+      assert.deepEqual(fixture.routes, []);
+      assert.match(categories.udyam.notice, /free.*₹0/);
+      assert.equal(fixture.footer().props.title, 'View my applications');
+      fixture.footer().props.onContinue();
+      assert.deepEqual(fixture.routes, ['/(tabs)/compliance']);
+    } else {
+      assert.deepEqual(fixture.routes, [`/onboarding/payment?application=${APPLICATION_ID}`]);
+    }
     assert.equal(fixture.footer().props.saved, true, `${category}: preserve submitted confirmation`);
   }
 });

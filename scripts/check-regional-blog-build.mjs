@@ -38,6 +38,8 @@ for (const locale of availableBlogLocales()) {
     if (!article) continue;
     const route = blogPath(locale.code, article.slug);
     const html = htmlFor(route);
+    const rootTag = html.match(/<html[^>]*>/i)?.[0] || '';
+    assert.deepEqual([...rootTag.matchAll(/\blang="([^"]+)"/g)].map(match => match[1]), [locale.code], route + ' needs one document language');
     const nativeScript = { kn: /[\u0C80-\u0CFF]/, ta: /[\u0B80-\u0BFF]/ }[locale.code];
     if (nativeScript) assert.match(article.title, nativeScript, `${route} must have a native-language title`);
     assert.ok(html.includes(`<h1>${escape(article.title)}</h1>`), `${route} needs translated static H1`);

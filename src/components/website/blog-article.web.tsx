@@ -3,6 +3,8 @@ import Head from 'expo-router/head';
 import { blogArticleDate, blogArticleModifiedDate, blogImage, blogReadMinutes, type BlogArticle } from '@/data/blog';
 import { blogAlternates, blogLocale, blogPath, blogUi, localizedArticle, type BlogLocale } from '@/data/blog/localized';
 import { BlogActions } from './blog-actions.web';
+import { getServicePackage } from '@/lib/service-catalog';
+import { blogPackagePrice } from './blog-offers.ts';
 import { BlogOffers } from './blog-offers.web';
 import { BlogPricingLead, BlogPricingDock } from './blog-pricing-lead.web';
 import { BlogVideoPlayer } from './blog-video.web';
@@ -33,6 +35,8 @@ export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string;
   const related = article.relatedSlugs.map(slug => localizedArticle(slug, locale)).filter((item): item is BlogArticle => Boolean(item)).slice(0, 3);
   const video = blogVideos[article.slug];
   const watchPage = Boolean(video && video.watchPath === path);
+  const signature = locale === 'en' && slug === 'company-registration-cost-bengaluru' && getServicePackage('digital-signature-individual');
+  const gst = locale === 'en' && slug === 'fast-gst-registration-three-hours' && getServicePackage('gst-registration');
   const answerFirst = ['gstr-1-vs-gstr-3b', 'gst-registration-documents-and-address-proof', 'shop-establishment-registration-karnataka', 'shop-and-establishment-registration-process'].includes(slug);
   const schema: Record<string, unknown>[] = [
     {
@@ -76,6 +80,14 @@ export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string;
         <h1>{article.title}</h1><p className="rbg-deck">{article.description}</p>
         <p className="rbg-byline">{blogUi(locale, 'by')} <Link href={'/blog/editorial-policy' as Href}>RegisterBox</Link> <span>·</span> <time dateTime={publishedAt}>{dateLabel}</time> <span>·</span> {blogReadMinutes(article)} {blogUi(locale, 'readMinutes')}</p>
         {modifiedAt !== publishedAt && <p className="rbg-byline">{blogUi(locale, 'updated')} <time dateTime={modifiedAt}>{modifiedLabel}</time></p>}
+        {signature && <div className="rbg-answer rbg-quick-answer">
+          <p><strong>What can you price before getting a quote?</strong> If two directors each need a new <Link href="/services/digital-signature">individual signing certificate and token</Link>, the RegisterBox example is 2 × {blogPackagePrice(signature.amountPaise)} = {blogPackagePrice(2 * signature.amountPaise)} for signatures alone. Skip that cost if both already have suitable certificates.</p>
+          <p>For the full setup cost, add applicable MCA charges, Karnataka stamp duty and the <Link href="/services/private-limited-company-registration">incorporation assistance quote</Link>. Check whether the quote already includes signatures before adding them.</p>
+        </div>}
+        {gst && <div className="rbg-answer rbg-quick-answer">
+          <p><strong>What does Tatkal GST registration cost?</strong> The ordinary government application fee is ₹0. RegisterBox lists {blogPackagePrice(gst.amountPaise)} for <Link href="/services/gst-registration">GST registration assistance</Link>. This pays for preparation. It buys no priority with the tax authority.</p>
+          <p>Instant GST registration is not guaranteed. Rules 9A and 14A provide faster routes for qualifying applications. The three-working-day period is separate from RegisterBox preparation time. Only the GST authority can issue your GSTIN. <a href="#official-fast-route">Check the official fast-track rules</a>.</p>
+        </div>}
         {answerFirst && <div className="rbg-answer rbg-quick-answer" id="quick-answer"><p>{article.intro[0]}</p><nav aria-label={blogUi(locale, 'onPage')} className="rbg-quick-links">{article.sections.slice(0, 3).map(section => <a key={section.id} href={`#${section.id}`}>{section.heading}</a>)}</nav></div>}
         {article.availabilityNote && <p className="rbg-availability" role="note"><strong>{blogUi(locale, 'available')}</strong> {article.availabilityNote}</p>}
         {!watchPage && <BlogActions article={article} compact locale={locale}/>}

@@ -19,6 +19,7 @@ function load(file, modules) {
 const content = load('src/components/website/content.ts', {});
 const root = load('src/app/_layout.web.tsx', {
   'expo-router': { Stack: 'Stack' },
+  'expo-router/head': { default: 'Head' },
   '@/providers/app-provider': { AppProvider: 'AppProvider' },
   '@/components/website/shell.web': { WebShell: 'WebShell' },
   '@/components/public-analytics': { PublicAnalytics: 'PublicAnalytics' },
@@ -26,8 +27,10 @@ const root = load('src/app/_layout.web.tsx', {
   '@/components/website/service-experience.css': {},
 }).default();
 assert.equal(root.type, 'AppProvider');
-assert.equal(root.props.children.type, 'Stack', 'Auth/loading shell must be inside the navigator');
-const shell = root.props.children.props.layout({ children: 'screen-content' });
+const [head, navigator] = root.props.children;
+assert.equal(head.props.children.props.lang, 'en');
+assert.equal(navigator.type, 'Stack', 'Auth/loading shell must be inside the navigator');
+const shell = navigator.props.layout({ children: 'screen-content' });
 assert.equal(shell.type, 'WebShell');
 assert.equal(shell.props.children[1], 'screen-content');
 

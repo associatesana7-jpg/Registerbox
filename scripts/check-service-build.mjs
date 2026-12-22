@@ -93,8 +93,8 @@ for (const question of faq[0].mainEntity) {
 const webPage = graph.find(node => node['@type'] === 'WebPage');
 assert.equal(webPage?.dateModified, '2026-10-25', 'FSSAI: actual content review date');
 const feed = JSON.parse(readFileSync(resolve(output, 'service-feed.json'), 'utf8'));
-const baselinePrices = { 'gst-registration': 1999, 'fssai-licence': 1999, 'udyam-registration': 499, 'shop-establishment': 4499, 'income-tax-filing': 1999, 'mca-compliance-annual': 9999, 'trademark-instant': 1899, 'trademark-non-msme': 2988, 'trademark-form48': 2988, 'digital-signature-individual': 2100, 'digital-signature-organisation': 2100, 'gst-registration-monthly': 1499, 'proprietorship-gst': 7899, 'gst-annual-itr': 19899 };
-assert.equal(feed.services.length, Object.keys(baselinePrices).length, 'Preserve paid catalogue scope');
+const baselinePrices = { 'gst-registration': 1999, 'fssai-licence': 1999, 'udyam-registration': 0, 'shop-establishment': 4499, 'income-tax-filing': 1999, 'mca-compliance-annual': 9999, 'trademark-instant': 1899, 'trademark-non-msme': 2988, 'trademark-form48': 2988, 'digital-signature-individual': 2100, 'digital-signature-organisation': 2100, 'gst-registration-monthly': 1499, 'proprietorship-gst': 7899, 'gst-annual-itr': 19899 };
+assert.equal(feed.services.length, Object.keys(baselinePrices).length, 'Preserve public catalogue scope');
 for (const [id, price] of Object.entries(baselinePrices)) assert.equal(feed.services.find(item => item.id === id)?.price, price, 'Published feed amount for ' + id);
 const sitemap = readFileSync(resolve(output, 'sitemap.xml'), 'utf8');
 const foodMapEntry = sitemap.match(/<url>\s*<loc>https:\/\/www\.registerbox\.in\/services\/fssai-food-business<\/loc>([\s\S]*?)<\/url>/)?.[1];
@@ -112,3 +112,33 @@ for (const slug of ['fssai-home-kitchen-cloud-kitchen', 'fssai-licence-cost-gove
 }
 console.log('Verified FSSAI static price/scope, matching FAQ/Service/Breadcrumb metadata, discovery dates, unchanged catalogue amounts and four-language guide crosslinks.');
 console.log('Verified all ' + services.length + ' service pages, preserved application routes, directory and home actions.');
+
+// A crawler must be able to reach local-language answers without executing the app.
+for (const [service, guide] of [
+  ['gst-registration', 'gst-registration-for-freelancers-small-business'],
+  ['gst-registration', 'fast-gst-registration-three-hours'],
+  ['gst-registration', 'gst-registration-time-delay-status'],
+  ['gst-registration', 'gst-registration-fees-bengaluru'],
+  ['gst-returns', 'gst-return-filing-fees-bengaluru'],
+  ['gst-returns', 'nil-gst-return-late-fees-filing-cost'],
+  ['gst-returns', 'gstr-9-9c-fy-2025-26-checklist'],
+  ['shop-establishment-registration', 'shop-establishment-karnataka-fees-renewal'],
+]) {
+  const html = readFileSync(resolve(output, 'services', service + '.html'), 'utf8');
+  for (const prefix of ['', '/hi', '/kn', '/ta']) {
+    const path = prefix + '/blog/' + guide;
+    assert.ok(html.includes('href="' + path + '"'), service + ' must link directly to ' + path);
+    assert.ok(existsSync(resolve(output, path.slice(1) + '.html')), path + ' missing');
+  }
+}
+const urgent = readFileSync(resolve(output, 'blog/fast-gst-registration-three-hours.html'), 'utf8');
+const costGuide = readFileSync(resolve(output, 'blog/company-registration-cost-bengaluru.html'), 'utf8');
+assert.ok(urgent.includes('₹1,999') && urgent.includes('₹0') && urgent.includes('Instant GST registration is not guaranteed'));
+assert.ok(costGuide.includes('₹4,200') && costGuide.includes('for signatures alone'));
+assert.ok(!feed.services.find(item => item.id === 'udyam-registration').checkout_url);
+assert.ok(feed.services.filter(item => item.price > 0).every(item => item.checkout_url));
+
+const registration = html('services/gst-registration');
+assert.ok(registration.includes('/services/gst-returns#package-gst-registration-monthly'));
+assert.ok(html('services/gst-returns').includes('id="package-gst-registration-monthly"'));
+assert.ok(registration.includes('₹1,499') && registration.includes('₹1,999') && registration.includes('no automatic renewal'));

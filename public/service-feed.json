@@ -3,7 +3,7 @@
   "currency": "INR",
   "country": "IN",
   "price_note": "Final RegisterBox prices. No GST is added. Government fees and statutory dues are separate where applicable, except that the eligible FSSAI Basic Registration package includes the first annual government registration fee of ₹100. State and Central licences require a separate quote.",
-  "service_fee_updated": "2026-10-24",
+  "service_fee_updated": "2026-12-22",
   "services": [
     {
       "id": "gst-registration",
@@ -55,19 +55,18 @@
       "description": "Guided MSME registration assistance for your business.",
       "brand": "RegisterBox",
       "category": "udyam",
-      "price": 499,
+      "price": 0,
       "currency": "INR",
-      "billing_period": "one-time",
+      "billing_period": "Free",
       "includes": [
         "Business details review",
         "MSME application preparation",
-        "Registration submission assistance",
-        "Certificate handover"
+        "Guidance for applicant verification on the official portal"
       ],
-      "fee_note": "Final RegisterBox assistance fee. No GST is added. The official Udyam portal registration is free.",
+      "fee_note": "RegisterBox preparation and official Udyam registration are both free. No payment is required. Complete verification yourself on the official portal.",
       "url": "https://www.registerbox.in/services/udyam-registration#package-udyam-registration",
       "canonical_url": "https://www.registerbox.in/services/udyam-registration",
-      "checkout_url": "https://www.registerbox.in/checkout?package=udyam-registration",
+      "checkout_url": null,
       "image": "https://www.registerbox.in/images/registerbox-og.jpg",
       "country_of_service": "IN"
     },
@@ -280,7 +279,7 @@
       "billing_period": "for 1 year",
       "includes": [
         "GST registration for proprietorship",
-        "Udyam registration assistance",
+        "Free Udyam preparation assistance",
         "GSTR-1 support for 12 months",
         "GSTR-3B support for 12 months",
         "Business compliance tracking"

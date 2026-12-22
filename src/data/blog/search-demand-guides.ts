@@ -1282,7 +1282,7 @@ export const searchDemandGuides: BlogArticle[] = [
         "id": "registerbox-help",
         "heading": "Why would I use RegisterBox if the official process is free?",
         "paragraphs": [
-          "You may choose help reviewing business details, understanding the form and coordinating the registration or certificate handover. RegisterBox’s charge is for the agreed assistance, not a compulsory government fee.",
+          "You may choose help reviewing business details, understanding the form and coordinating the registration or certificate handover. RegisterBox offers Udyam preparation free of charge.",
           "Read the current Udyam service and package scope, or use the official route yourself. Ask for a clear explanation if your request concerns a correction, migration or an existing record rather than a new registration."
         ],
         "internalLinks": [

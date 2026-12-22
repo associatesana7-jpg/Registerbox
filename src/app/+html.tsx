@@ -11,7 +11,7 @@ const clarityBootstrap = `(function(c,l,a,r,i,t,y){
 
 export default function RootHtml({ children }: PropsWithChildren) {
   const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } = useServerDocumentContext();
-  return <html lang="en" {...htmlAttributes}>
+  return <html dir="ltr" {...htmlAttributes}>
     <head>
       <meta charSet="utf-8"/>
       <meta httpEquiv="X-UA-Compatible" content="IE=edge"/>

@@ -24,7 +24,7 @@ const content = load('src/components/website/content.ts');
 function render(packageId, signedIn = false, pending = null) {
   const account = { session: signedIn ? { user: { id: 'fixture-user', email: 'fixture@example.test' } } : null, business: {}, loadingSession: false };
   const screen = load('src/components/website/checkout.web.tsx', {
-    'expo-router': { Link: 'Link', useLocalSearchParams: () => ({ package: packageId }) },
+    'expo-router': { Redirect: props => jsx('Redirect', props), Link: 'Link', useLocalSearchParams: () => ({ package: packageId }) },
     react: { useEffect() {}, useState: initial => [typeof initial === 'function' ? initial() : initial, () => {}], useRef: initial => ({ current: initial }), useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot() },
     '@/hooks/use-app': { useApp: () => account }, '@/lib/service-catalog': catalogue,
     '@/lib/application-checkout.web': { isApplicationId: () => false },
@@ -36,8 +36,16 @@ function render(packageId, signedIn = false, pending = null) {
   return nodes(screen.type(screen.props));
 }
 
-test('all registration checkout actions preserve the selected category through guest sign-in', () => {
-  for (const [packageId, category] of [['gst-registration', 'gst_registration'], ['fssai-licence', 'food'], ['udyam-registration', 'udyam'], ['shop-establishment', 'retail']]) {
+test('legacy Udyam checkout opens the free service for guests and members', () => {
+  for (const signedIn of [true, false]) {
+    const tree = render('udyam-registration', signedIn);
+    assert.equal(tree[0].type, 'Redirect');
+    assert.equal(tree[0].props.href, '/services/udyam-registration');
+  }
+});
+
+test('all paid registration checkout actions preserve the selected category through guest sign-in', () => {
+  for (const [packageId, category] of [['gst-registration', 'gst_registration'], ['fssai-licence', 'food'], ['shop-establishment', 'retail']]) {
     const links = render(packageId).filter(node => node.type === 'Link' && node.props.className === 'rb-ck-primary');
     assert.equal(links.length, 3, `${category}: early summary, details and order summary actions`);
     for (const link of links) {
@@ -48,7 +56,7 @@ test('all registration checkout actions preserve the selected category through g
 });
 
 test('signed-in registration customers proceed directly to the correct application', () => {
-  for (const [packageId, category] of [['gst-registration', 'gst_registration'], ['fssai-licence', 'food'], ['udyam-registration', 'udyam'], ['shop-establishment', 'retail']]) {
+  for (const [packageId, category] of [['gst-registration', 'gst_registration'], ['fssai-licence', 'food'], ['shop-establishment', 'retail']]) {
     const links = render(packageId, true).filter(node => node.type === 'Link' && node.props.className === 'rb-ck-primary');
     assert.equal(links.length, 3);
     for (const link of links) assert.equal(link.props.href, `/onboarding/application?category=${category}`);
@@ -69,4 +77,65 @@ test('pending payments without an authoritative order amount never claim today�
   const price = tree.find(node => node.props?.className === 'rb-ck-quick-price');
   assert(price);
   assert.equal(price.props.children[0].props.children, 'Verify total');
+});
+
+test('legacy compliance checkout skips free Udyam even with a stale database price', async () => {
+  const writes = [];
+  const supabase = {
+    rpc: async () => ({ data: [{ service_slug: 'udyam', service_fee: 499 }] }),
+    from(table) {
+      return {
+        select: () => ({ in: (_, slugs) => ({ data: slugs.map(slug => ({ id: slug, service_fee: slug === 'udyam' ? 499 : 100 })) }) }),
+        insert(values) {
+          writes.push([table, values]);
+          return { select: () => ({ single: () => ({ data: { id: 'fixture' } }) }) };
+        },
+      };
+    },
+  };
+  const api = load('src/lib/registerbox-api.ts', {
+    'expo-document-picker': {}, 'expo-file-system': {}, '@/lib/supabase': { supabase },
+    '@/lib/privacy-center': {}, '@/lib/auth-gateway': {},
+  });
+  assert.equal((await api.runComplianceScan('fixture'))[0].fee, 0);
+  const free = await api.createCheckout('fixture', ['udyam', 'udyam-registration']);
+  assert.equal(free.orderId, null);
+  assert.equal(free.amount, 0);
+  assert.equal(writes.length, 0);
+  const mixed = await api.createCheckout('fixture', ['udyam', 'other']);
+  assert.equal(mixed.amount, 118);
+  assert.equal(writes[1][1].length, 1);
+  assert.equal(writes[1][1][0].service_id, 'other');
+});
+
+test('Udyam cases keep their records and historical amounts without offering another checkout', () => {
+  const scope = load('supabase/functions/_shared/application-checkout.ts');
+  for (const status of ['new', 'pending_payment', 'paid', 'authorized']) {
+    const application = {
+      id: 'case', services: { slug: 'udyam', name: 'Udyam' },
+      orders: status === 'new' ? [] : [{ id: 'old', status, amount: 49900, package_id: 'udyam-registration' }],
+    };
+    const { ApplicationPaymentCard } = load('src/components/application-payment-card.web.tsx', {
+      'expo-router': { Link: 'Link' },
+      react: { useEffect() {}, useState: value => [value === null ? application : value, () => {}] },
+      '@/hooks/use-app': { useApp: () => ({ session: { user: { id: 'owner' } } }) },
+      '@/lib/application-checkout.web': { ...scope, isApplicationId: () => true },
+      '@/lib/service-catalog': catalogue,
+      '@/lib/razorpay-checkout.web': { readPendingCheckout: () => assert.fail('Udyam must not reopen checkout') },
+      '@/lib/payment-journey.web': { usePaymentJourney: context => assert.equal(context, null) },
+      './website/content': content, './website/application-payment.css': {},
+    });
+    const card = ApplicationPaymentCard({ applicationId: application.id });
+    const tree = card.type(card.props);
+    const markup = JSON.stringify(tree);
+    assert.match(markup, /application-details/);
+    assert.doesNotMatch(markup, /Review & pay|Request my service quote|\/checkout/);
+    if (['paid','authorized'].includes(status)) {
+      assert.match(markup, /₹499/);
+      assert.match(markup, status === 'paid' ? /Payment verified/ : /capture pending/);
+    } else {
+      assert.match(markup, /Free Udyam preparation · ₹0/);
+      assert.doesNotMatch(markup, /₹499/);
+    }
+  }
 });

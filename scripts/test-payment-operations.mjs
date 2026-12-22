@@ -114,3 +114,18 @@ test('paid receipt with earlier failed attempt is not incorrectly flagged abando
  assert.deepEqual(paymentAttention({status:'paid',provider_mode:'live',last_activity_at:'2000-01-01',failed_attempts:1}),[]);
  assert.ok(paymentAttention({status:'viewed',provider_mode:'unknown',last_activity_at:'2000-01-01'}).some(x=>x.includes('30 minutes')));
 });
+
+test('free Udyam rejects stale checkout events before any journey write', async () => {
+  const requests = [];
+  const handle = createJourneyHandler({ env, fetch: async url => {
+    requests.push(String(url));
+    return json({ id: user });
+  } });
+  const response = await handle(req({
+    journey_id: journey, event_id: event, event: 'payment_page_viewed',
+    package_id: 'udyam-registration', amount: 49900,
+  }));
+  assert.equal(response.status, 400);
+  assert.equal(requests.length, 1);
+  assert.ok(requests[0].endsWith('/auth/v1/user'));
+});

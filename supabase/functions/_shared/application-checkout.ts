@@ -6,7 +6,6 @@ const categoryPackages: Record<string, string[]> = {
   gst_registration: ['gst-registration'],
   food: ['fssai-licence'],
   retail: ['shop-establishment'],
-  udyam: ['udyam-registration'],
 };
 const serviceCategories: Record<string, string> = {
   'gst-registration': 'gst_registration',

@@ -112,12 +112,15 @@ export async function saveBusiness(input: BusinessInput) {
   return business.id;
 }
 
+// The legacy compliance scan can still return the old database fee during rollout.
+const isFreeUdyam = (slug: string) => slug === 'udyam' || slug === 'udyam-registration';
+
 export async function runComplianceScan(businessId: string): Promise<ComplianceItem[]> {
   const { data, error } = await supabase.rpc('run_compliance_scan', { target_business_id: businessId });
   if (error) throw error;
   return (data ?? []).map((row, index) => ({
     id: row.result_id, name: row.service_name, slug: row.service_slug,
-    status: row.status as ComplianceItem['status'], fee: Number(row.service_fee), reason: row.reason,
+    status: row.status as ComplianceItem['status'], fee: isFreeUdyam(row.service_slug) ? 0 : Number(row.service_fee), reason: row.reason,
     icon: ['🍽️', '▦', '🏬', '🏢', '₹', '◉', '®'][index] ?? '✓',
   }));
 }
@@ -296,9 +299,12 @@ export async function ensureDraftBusiness(intentId: string, suggestedName?: stri
 }
 
 export async function createCheckout(businessId: string, slugs: string[]) {
-  const { data: services, error: servicesError } = await supabase.from('services').select('id, slug, service_fee').in('slug', slugs);
+  const billable = slugs.filter(slug => !isFreeUdyam(slug));
+  if (!billable.length) return { orderId: null, amount: 0 };
+  const { data: services, error: servicesError } = await supabase.from('services').select('id, slug, service_fee').in('slug', billable);
   if (servicesError) throw servicesError;
   const subtotal = (services ?? []).reduce((sum, service) => sum + Number(service.service_fee), 0);
+  if (!subtotal) return { orderId: null, amount: 0 };
   const tax = Math.round(subtotal * 0.18 * 100) / 100;
   const { data: order, error: orderError } = await supabase.from('orders').insert({ business_id: businessId, status: 'pending_payment', subtotal, tax, total: subtotal + tax }).select('id').single();
   if (orderError) throw orderError;
