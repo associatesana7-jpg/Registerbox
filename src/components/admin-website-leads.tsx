@@ -11,7 +11,7 @@ import {
 
 const filters: { key: WebsiteLeadStatus | 'all'; label: string }[] = [
   { key: 'new', label: 'New' }, { key: 'all', label: 'All' },
-  { key: 'contacted', label: 'Contacted' }, { key: 'closed', label: 'Closed' },
+  { key: 'contacted', label: 'Contacted' }, { key: 'qualified', label: 'Qualified' }, { key: 'closed', label: 'Closed' },
 ];
 
 function dateLabel(value: string) {
@@ -70,7 +70,7 @@ export function AdminWebsiteLeads({ staff, query, refreshKey }: { staff: Control
 
   return <ScrollView contentContainerStyle={[styles.page, compact && styles.pageCompact]}>
     <View style={[styles.hero, compact && styles.heroCompact]}>
-      <View style={styles.heroCopy}><Text style={styles.eyebrow}>WEBSITE CALLBACK QUEUE</Text><Text style={styles.title}>Turn interest into a helpful call.</Text><Text style={styles.subtitle}>Every visitor here explicitly asked RegisterBox to contact them. Call promptly, then update the outcome so the queue stays useful.</Text></View>
+      <View style={styles.heroCopy}><Text style={styles.eyebrow}>WEBSITE CALLBACK QUEUE</Text><Text style={styles.title}>Turn interest into a helpful call.</Text><Text style={styles.subtitle}>Every visitor here explicitly asked RegisterBox to contact them. Mark Qualified after confirming service coverage and interest in paid help.</Text></View>
       <View style={styles.heroMetric}><Text style={styles.metricValue}>{counts.new}</Text><Text style={styles.metricLabel}>NEW ENQUIRIES</Text><Text style={styles.metricHint}>Waiting for a first response</Text></View>
     </View>
 
@@ -78,11 +78,11 @@ export function AdminWebsiteLeads({ staff, query, refreshKey }: { staff: Control
     {!!error && <View style={styles.error}><Text style={styles.errorText}>{error}</Text><Pressable onPress={() => void load()}><Text style={styles.retry}>Try again</Text></Pressable></View>}
 
     {loading ? <View style={styles.loading}><ActivityIndicator color="#0865F7"/><Text style={styles.loadingText}>Loading secure enquiries…</Text></View> : !visible.length ? <View style={styles.empty}><Text style={styles.emptyIcon}>✓</Text><Text style={styles.emptyTitle}>{query ? 'No matching enquiries' : 'The queue is clear'}</Text><Text style={styles.emptyText}>{query ? 'Try a name, phone number or service.' : 'New callback requests will appear here automatically.'}</Text></View> : <View style={styles.grid}>{visible.map(lead => <View key={lead.id} style={[styles.card, lead.status === 'new' && styles.cardNew]}>
-      <View style={styles.cardTop}><View style={styles.avatar}><Text style={styles.avatarText}>{lead.fullName.slice(0, 1).toUpperCase()}</Text></View><View style={styles.identity}><Text style={styles.name}>{lead.fullName}</Text><Text style={styles.time}>{dateLabel(lead.createdAt)} · {lead.locale.toUpperCase()}</Text></View><View style={[styles.status, lead.status === 'new' ? styles.status_new : lead.status === 'contacted' ? styles.status_contacted : styles.status_closed]}><Text style={styles.statusText}>{lead.status.toUpperCase()}</Text></View></View>
+      <View style={styles.cardTop}><View style={styles.avatar}><Text style={styles.avatarText}>{lead.fullName.slice(0, 1).toUpperCase()}</Text></View><View style={styles.identity}><Text style={styles.name}>{lead.fullName}</Text><Text style={styles.time}>{dateLabel(lead.createdAt)} · {lead.locale.toUpperCase()}</Text></View><View style={[styles.status, lead.status === 'new' ? styles.status_new : lead.status === 'contacted' || lead.status === 'qualified' ? styles.status_contacted : styles.status_closed]}><Text style={styles.statusText}>{lead.status.toUpperCase()}</Text></View></View>
       <View style={styles.service}><Text style={styles.serviceLabel}>NEEDS HELP WITH</Text><Text style={styles.serviceValue}>{lead.serviceLabel}</Text></View>
       <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(`tel:+91${cleanPhone(lead.phone)}`)} style={({ pressed }) => [styles.call, pressed && styles.pressed]}><View><Text style={styles.callLabel}>CALL NOW</Text><Text selectable style={styles.phone}>+91 {lead.phone}</Text></View><Text style={styles.callArrow}>↗</Text></Pressable>
       <View style={styles.source}><Text style={styles.sourceLabel}>Came from</Text><Text numberOfLines={1} style={styles.sourcePath}>{lead.sourcePath}</Text></View>
-      <View style={styles.actions}><Text style={styles.actionsLabel}>OUTCOME</Text><View style={styles.actionRow}>{(['new', 'contacted', 'closed'] as WebsiteLeadStatus[]).map(status => <Pressable key={status} disabled={!canUpdate || updating === lead.id} onPress={() => void changeStatus(lead, status)} style={[styles.action, lead.status === status && styles.actionActive]}><Text style={[styles.actionText, lead.status === status && styles.actionTextActive]}>{status === 'new' ? 'To call' : status === 'contacted' ? 'Contacted' : 'Close'}</Text></Pressable>)}{updating === lead.id && <ActivityIndicator size="small" color="#0865F7"/>}</View></View>
+      <View style={styles.actions}><Text style={styles.actionsLabel}>OUTCOME</Text><View style={styles.actionRow}>{(['new', 'contacted', 'qualified', 'closed'] as WebsiteLeadStatus[]).map(status => <Pressable key={status} disabled={!canUpdate || updating === lead.id} onPress={() => void changeStatus(lead, status)} style={[styles.action, lead.status === status && styles.actionActive]}><Text style={[styles.actionText, lead.status === status && styles.actionTextActive]}>{status === 'new' ? 'To call' : status === 'contacted' ? 'Contacted' : status === 'qualified' ? 'Qualified' : 'Close'}</Text></Pressable>)}{updating === lead.id && <ActivityIndicator size="small" color="#0865F7"/>}</View></View>
     </View>)}</View>}
     <Text style={styles.security}>Contact details are shown only to authorised staff. Viewing and status changes are recorded in the audit log.</Text>
   </ScrollView>;

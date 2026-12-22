@@ -7,7 +7,7 @@ export type ChecklistService = { id: string; path: string; title: Localized; act
 // These links describe the public catalogue's scope, never an approval guarantee.
 export const CHECKLIST_SERVICES = {
   gst: { id: 'gst', path: '/services/gst-registration', kind: 'service', title: l('GST registration', 'GST पंजीकरण', 'GST ನೋಂದಣಿ'), action: l('Get GST registration help', 'GST पंजीकरण में मदद लें', 'GST ನೋಂದಣಿಗೆ ಸಹಾಯ ಪಡೆಯಿರಿ'), detail: l('See eligibility review, document preparation and application assistance.', 'पात्रता की जाँच, दस्तावेज़ की तैयारी और आवेदन सहायता देखें।', 'ಅರ್ಹತೆಯ ಪರಿಶೀಲನೆ, ದಾಖಲೆ ಸಿದ್ಧತೆ ಮತ್ತು ಅರ್ಜಿ ಸಹಾಯದ ವಿವರ ನೋಡಿ.') },
-  fssai: { id: 'fssai', path: '/services/fssai-food-business', kind: 'service', title: l('FSSAI registration & licence', 'FSSAI पंजीकरण और लाइसेंस', 'FSSAI ನೋಂದಣಿ ಮತ್ತು ಪರವಾನಗಿ'), action: l('Get FSSAI help', 'FSSAI में मदद लें', 'FSSAI ಸಹಾಯ ಪಡೆಯಿರಿ'), detail: l('Explore food-business registration and licence assistance for your activity.', 'अपने खाद्य व्यवसाय के लिए पंजीकरण और लाइसेंस सहायता देखें।', 'ನಿಮ್ಮ ಆಹಾರ ಉದ್ಯಮಕ್ಕೆ ನೋಂದಣಿ ಮತ್ತು ಪರವಾನಗಿ ಸಹಾಯವನ್ನು ನೋಡಿ.') },
+  fssai: { id: 'fssai', path: '/services/fssai-food-business', kind: 'service', title: l('FSSAI registration & licence', 'FSSAI पंजीकरण और लाइसेंस', 'FSSAI ನೋಂದಣಿ ಮತ್ತು ಪರವಾನಗಿ'), action: l('Get FSSAI help', 'FSSAI में मदद लें', 'FSSAI ಸಹಾಯ ಪಡೆಯಿರಿ'), detail: l('FSSAI registration and licence assistance for Bengaluru premises only.', 'केवल बेंगलुरु में स्थित खाद्य व्यवसायों के लिए सहायता।', 'ಬೆಂಗಳೂರಿನ ಆಹಾರ ಉದ್ಯಮಗಳಿಗೆ ಮಾತ್ರ ಸಹಾಯ ಲಭ್ಯ.') },
   udyam: { id: 'udyam', path: '/services/udyam-registration', kind: 'service', title: l('Udyam / MSME assistance', 'उद्यम / MSME सहायता', 'ಉದ್ಯಮ / MSME ಸಹಾಯ'), action: l('View Udyam assistance', 'उद्यम सहायता देखें', 'ಉದ್ಯಮ ಸಹಾಯವನ್ನು ನೋಡಿ'), detail: l('Free RegisterBox preparation. Registration on the official government portal is free.', 'RegisterBox की सहायता मुफ़्त है। आधिकारिक सरकारी पोर्टल पर पंजीकरण मुफ़्त है।', 'RegisterBox ಸಹಾಯ ಉಚಿತ. ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನೋಂದಣಿ ಉಚಿತ.') },
   shops: { id: 'shops', path: '/services/shop-establishment-registration', kind: 'service', title: l('Shop & establishment registration', 'दुकान एवं प्रतिष्ठान पंजीकरण', 'ಅಂಗಡಿ ಮತ್ತು ವಾಣಿಜ್ಯ ಸಂಸ್ಥೆ ನೋಂದಣಿ'), action: l('Get establishment registration help', 'प्रतिष्ठान पंजीकरण में मदद लें', 'ಸಂಸ್ಥೆಯ ನೋಂದಣಿಗೆ ಸಹಾಯ ಪಡೆಯಿರಿ'), detail: l('See state-specific establishment registration support and document guidance.', 'राज्य के अनुसार प्रतिष्ठान पंजीकरण सहायता और दस्तावेज़ की जानकारी देखें।', 'ರಾಜ್ಯಕ್ಕೆ ಅನುಗುಣವಾದ ಸಂಸ್ಥೆ ನೋಂದಣಿ ಸಹಾಯ ಮತ್ತು ದಾಖಲೆಗಳ ಮಾಹಿತಿ ನೋಡಿ.') },
   company: { id: 'company', path: '/services/private-limited-company-registration', kind: 'service', title: l('Private limited company setup', 'प्राइवेट लिमिटेड कंपनी गठन', 'ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ ಕಂಪನಿ ಸ್ಥಾಪನೆ'), action: l('Explore private limited company setup', 'प्राइवेट लिमिटेड कंपनी गठन देखें', 'ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ ಕಂಪನಿ ಸ್ಥಾಪನೆ ನೋಡಿ'), detail: l('Explore the private limited route, its scope and a quotation for your setup.', 'प्राइवेट लिमिटेड गठन की प्रक्रिया, सहायता का दायरा और कोटेशन देखें।', 'ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ ಸ್ಥಾಪನೆಯ ವಿಧಾನ, ಸಹಾಯದ ವ್ಯಾಪ್ತಿ ಮತ್ತು ದರದ ವಿವರ ನೋಡಿ.') },
@@ -20,7 +20,10 @@ export function serviceForLicence(result: LicenceResult, answers: Answers): Chec
   if (result.status === 'not-triggered') return undefined;
   switch (result.id) {
     case 'gst': return CHECKLIST_SERVICES.gst;
-    case 'fssai': return CHECKLIST_SERVICES.fssai;
+    case 'fssai':
+      if (answers.state && answers.state !== 'KA') return undefined;
+      if (answers.city?.trim() && !/^(bangalore|bengaluru)( city)?$/i.test(answers.city.trim())) return undefined;
+      return CHECKLIST_SERVICES.fssai;
     case 'udyam': return CHECKLIST_SERVICES.udyam;
     case 'shops-establishment': return CHECKLIST_SERVICES.shops;
     case 'entity-registration': return answers.entity === 'company' ? CHECKLIST_SERVICES.company : answers.entity === 'llp' ? CHECKLIST_SERVICES.llp : CHECKLIST_SERVICES.setup;

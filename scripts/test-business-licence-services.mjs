@@ -18,7 +18,10 @@ test('service destinations are existing public pages with complete translations'
 
 test('registration results lead to the matching offered service and entity route', () => {
   assert.equal(serviceForLicence(result('gst'), {}).path, '/services/gst-registration');
-  assert.equal(serviceForLicence(result('fssai'), {}).path, '/services/fssai-food-business');
+  assert.equal(serviceForLicence(result('fssai'), { state: 'TN', city: 'Chennai' }), undefined);
+  assert.equal(serviceForLicence(result('fssai'), { state: 'KA', city: 'Mysuru' }), undefined);
+  assert.equal(serviceForLicence(result('gst'), { state: 'TN', city: 'Chennai' }).path, '/services/gst-registration');
+  assert.equal(serviceForLicence(result('fssai'), { state: 'KA', city: 'Bangalore' }).path, '/services/fssai-food-business');
   assert.equal(serviceForLicence(result('udyam'), {}).path, '/services/udyam-registration');
   assert.equal(serviceForLicence(result('shops-establishment'), {}).path, '/services/shop-establishment-registration');
   assert.equal(serviceForLicence(result('entity-registration'), { entity:'llp' }).path, '/services/llp-registration');

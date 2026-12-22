@@ -3,6 +3,7 @@
 Business registration preparation and compliance workspaces in India. Based in Bengaluru.
 
 - [Services](https://www.registerbox.in/services)
+- [After-payment support](https://www.registerbox.in/services/gst-registration#after-payment) covers paid order tracking, linked application stages, follow-up requests and a named coordinator once assigned. Automatic email updates depend on availability.
 - [Contact](https://www.registerbox.in/contact)
 - [Privacy and service information](https://www.registerbox.in/policies)
 
@@ -67,7 +68,8 @@ Read these pages without an account. Their question headings, checklists and FAQ
 ## Service support
 
 - GST registration assistance: prepare business information and documents with RegisterBox. Confirm the service scope with the team before proceeding.
-- [GST registration support](https://www.registerbox.in/services/gst-registration)
+- [GST return filing across India](https://www.registerbox.in/services/gst-returns) — existing GSTIN filing by quote, introductory registration plus one month and annual packages.
+- [GST registration support across India](https://www.registerbox.in/services/gst-registration)
 
 
 ## Published service prices and secure payment
@@ -75,7 +77,7 @@ Read these pages without an account. Their question headings, checklists and FAQ
 RegisterBox service fees are final: no GST is added. Government fees, tax dues and statutory charges are separate unless a package explicitly includes them. Registration details are submitted to RegisterBox first; the package review and Razorpay payment step follow. A payment receipt does not prove government submission, approval or filing.
 
 - [GST registration — ₹1,999](https://www.registerbox.in/services/gst-registration)
-- [FSSAI Basic Registration — ₹1,999](https://www.registerbox.in/services/fssai-food-business): application assistance for one new registration at one eligible premises, including the first annual ₹100 government registration fee. No GST is added. State/Central licences are quoted separately. New certificates issued from 1 April 2026 have perpetual validity; annual fees and applicable compliance continue. Future annual fees, extra premises, modifications, testing, audits and local permissions are outside this package.
+- [FSSAI Basic Registration — ₹1,999](https://www.registerbox.in/services/fssai-food-business): application assistance for one new registration at one eligible Bengaluru premises, including the first annual ₹100 government registration fee. No GST is added. State/Central licences are quoted separately. New certificates issued from 1 April 2026 have perpetual validity; annual fees and applicable compliance continue. Future annual fees, extra premises, modifications, testing, audits and local permissions are outside this package.
 - [Free Udyam preparation — ₹0](https://www.registerbox.in/services/udyam-registration): official Udyam registration is free. The applicant completes official identity verification; never share OTPs.
 - [Shop & Establishment assistance — ₹4,499](https://www.registerbox.in/services/shop-establishment-registration)
 - [Income tax filing — ₹1,999 per agreed return](https://www.registerbox.in/services/income-tax-filing)

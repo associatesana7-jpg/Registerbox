@@ -195,7 +195,7 @@ test('the submitted-application fee card records a page view before its review-a
 test('food fee card offers Basic only for matched intake and keeps quote and existing-payment paths', () => {
   const helpers = load('supabase/functions/_shared/application-checkout.ts', {});
   const catalogue = load('supabase/functions/_shared/service-catalog.ts', {});
-  const answers = { food_route: 'Registration', food_activity: 'Cloud kitchen', existing_fssai: 'No', multi_state: 'No', turnover: '900000', food_products: 'Meals' };
+  const answers = { city: 'Bengaluru', district: 'Bangalore Urban', state: 'Karnataka', pincode: '560075', address_confirmed: 'Yes', food_route: 'Registration', food_activity: 'Cloud kitchen', existing_fssai: 'No', multi_state: 'No', turnover: '900000', food_products: 'Meals' };
   const makeApplication = (patch = {}, options = {}) => ({
     id: APPLICATION, business_id: BUSINESS, status: 'READY_FOR_REVIEW', businessName: 'Fixture kitchen', orders: [], services: { name: 'FSSAI', slug: 'fssai' },
     questionnaire: { application_drafts: { food: { application_id: APPLICATION, status: 'submitted_to_registerbox', answers: { ...answers, ...patch } } } }, ...options,
@@ -216,10 +216,15 @@ test('food fee card offers Basic only for matched intake and keeps quote and exi
   }
   const basic = render(makeApplication());
   assert.ok(basic.some(node => node.type === 'Link' && node.props.className === 'rb-ap-button'));
-  for (const value of [makeApplication({ food_route: 'State licence' }), makeApplication({ food_route: 'Central licence' }), makeApplication({ existing_fssai: 'Yes' }), makeApplication({}, { questionnaire: null })]) {
+  for (const value of [makeApplication({ food_route: 'State licence' }), makeApplication({ food_route: 'Central licence' }), makeApplication({ existing_fssai: 'Yes' })]) {
     const tree = render(value);
     assert.equal(tree.some(node => node.type === 'Link' && node.props.className === 'rb-ap-button'), false);
     assert.ok(tree.some(node => node.type === 'a' && node.props.children?.[0] === 'Request my service quote '));
+  }
+  for (const value of [makeApplication({ city: 'Mumbai' }), makeApplication({}, { questionnaire: null })]) {
+    const tree = render(value);
+    assert.ok(tree.some(node => node.props.href === 'https://foscos.fssai.gov.in/'));
+    assert.ok(!tree.some(node => node.props.className === 'rb-ap-button'));
   }
   const original = { id: CHECKOUT, package_id: 'fssai-licence', package_title: 'FSSAI Licence', amount: 299900, status: 'paid', razorpay_payment_id: 'pay_fixture' };
   const paid = render(makeApplication({ food_route: 'State licence' }, { orders: [original] }));

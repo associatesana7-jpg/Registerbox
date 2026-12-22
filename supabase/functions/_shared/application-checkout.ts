@@ -31,6 +31,23 @@ export function applicationCategory(application: CheckoutApplication): string | 
 const object = (value: unknown): Record<string, unknown> | null =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 
+// Match the confirmed premises, not the applicant's current location or a PIN prefix.
+// Keep in sync with the admission check in bengaluru_food_scope.sql.
+export function isBengaluruFoodAddress(value: unknown): boolean {
+  const address = object(value);
+  const normal = (field: unknown) => typeof field === 'string' ? field.trim().toLowerCase() : '';
+  return address?.address_confirmed === 'Yes'
+    && normal(address.state) === 'karnataka'
+    && /^(bangalore|bengaluru)( city)?$/.test(normal(address.city))
+    && /^(bangalore|bengaluru)( urban| city)?$/.test(normal(address.district))
+    && /^5[689][0-9]{4}$/.test(normal(address.pincode));
+}
+
+export function hasBengaluruFoodPremises(application: CheckoutApplication): boolean {
+  const draft = object(object(object(application.questionnaire)?.application_drafts)?.food);
+  return !!application.id && draft?.application_id === application.id && isBengaluruFoodAddress(draft.answers);
+}
+
 // This is a conservative package-scope check on the saved intake, not a legal
 // eligibility determination. Specialist, incomplete and legacy cases need review.
 function isNewBasicFoodIntake(application?: CheckoutApplication): boolean {
@@ -39,7 +56,7 @@ function isNewBasicFoodIntake(application?: CheckoutApplication): boolean {
   const draft = object(drafts?.food);
   if (draft?.application_id !== application.id || draft.status !== 'submitted_to_registerbox') return false;
   const answers = object(draft.answers);
-  if (!answers || answers.food_route !== 'Registration' || answers.existing_fssai !== 'No' || answers.multi_state !== 'No') return false;
+  if (!answers || !isBengaluruFoodAddress(answers) || answers.food_route !== 'Registration' || answers.existing_fssai !== 'No' || answers.multi_state !== 'No') return false;
   // Manufacturing can involve proprietary/specialist products; catering has a
   // different route. The intake cannot establish their fixed Basic scope.
   if (!['Restaurant', 'Cloud kitchen', 'Retail'].includes(String(answers.food_activity))) return false;

@@ -16,7 +16,7 @@ assert.match(text(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), /How do I
 assert.doesNotMatch(home, /<details[^>]+class="[^"]*(?:faq|answer)[^"]*"/i, 'Homepage answers are visible without JavaScript or expanding');
 assert.equal((home.match(/aria-labelledby="business-answer-\d+"/g) || []).length, 6);
 const food = html('/services/fssai-food-business');
-assert.equal((food.match(/aria-labelledby="food-answer-\d+"/g) || []).length, 14);
+assert.equal((food.match(/aria-labelledby="food-answer-\d+"/g) || []).length, 15);
 assert.doesNotMatch(food, /<details\b/, 'Every FSSAI answer is visible');
 for (const page of [home, food]) {
   const graph = [...page.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match => JSON.parse(match[1])['@graph'] || []);

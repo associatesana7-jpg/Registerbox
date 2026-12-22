@@ -1,3 +1,4 @@
+import { PaidSupport } from '@/components/paid-support';
 import { Link, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ApplicationPaymentCard } from '@/components/application-payment-card';
@@ -91,6 +92,7 @@ export default function ApplicationProgress() {
 
 
 
+    <PaidSupport application={application.id}/>
             <div className="rb-progress-payment"><ApplicationPaymentCard key={application.id} applicationId={application.id}/></div>
           </div>
 

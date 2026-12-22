@@ -2306,6 +2306,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      my_paid_support: {
+        Args: { action?: string; target?: string }
+        Returns: Json
+      }
       submit_application_draft: {
         Args: { p_business: string; p_category: string }
         Returns: Json

@@ -8,7 +8,7 @@
     {
       "id": "gst-registration",
       "title": "GST Registration",
-      "description": "Get your business ready for GST with guided registration assistance.",
+      "description": "Online GST registration assistance across India. Return filing is separate.",
       "brand": "RegisterBox",
       "category": "gst_registration",
       "price": 1999,
@@ -30,7 +30,7 @@
     {
       "id": "fssai-licence",
       "title": "FSSAI Basic Registration",
-      "description": "Application assistance for one eligible premises, including the first annual government registration fee.",
+      "description": "Application assistance for one eligible Bengaluru premises, including the first annual government registration fee.",
       "brand": "RegisterBox",
       "category": "food",
       "price": 1999,
@@ -42,12 +42,13 @@
         "Submission and query coordination for one new registration",
         "First annual government registration fee of ₹100"
       ],
-      "fee_note": "Final package price. No GST is added. Covers one new Basic Registration at one eligible premises and the first annual government fee. State and Central licences require a separate quote. Future annual fees, additional premises, modifications, testing, audits and local permissions are excluded. Approval is subject to the competent authority.",
+      "fee_note": "Final package price. No GST is added. Bengaluru only. Covers one new Basic Registration at one eligible premises and the first annual government fee. State and Central licences require a separate quote. Future annual fees, additional premises, modifications, testing, audits and local permissions are excluded. Approval is subject to the competent authority.",
       "url": "https://www.registerbox.in/services/fssai-food-business#package-fssai-licence",
       "canonical_url": "https://www.registerbox.in/services/fssai-food-business",
       "checkout_url": "https://www.registerbox.in/checkout?package=fssai-licence",
       "image": "https://www.registerbox.in/images/registerbox-og.jpg",
-      "country_of_service": "IN"
+      "country_of_service": "IN",
+      "city_of_service": "Bengaluru"
     },
     {
       "id": "udyam-registration",
@@ -248,8 +249,8 @@
     },
     {
       "id": "gst-registration-monthly",
-      "title": "GST Registration + Monthly Filing",
-      "description": "Start your GST registration and first monthly return support together.",
+      "title": "GST Registration + First Month",
+      "description": "Online across India. Covers registration and one agreed month of return support. Later periods require a separate quote.",
       "brand": "RegisterBox",
       "category": "gst",
       "price": 1499,
@@ -294,7 +295,7 @@
     {
       "id": "gst-annual-itr",
       "title": "1 Year GST Filing + ITR",
-      "description": "Keep GST returns and your income tax return together in one annual plan.",
+      "description": "Get GST return support and one agreed income tax return across India in one annual plan.",
       "brand": "RegisterBox",
       "category": "gst",
       "price": 19899,

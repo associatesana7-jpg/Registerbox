@@ -18,8 +18,8 @@ export const serviceAnswerContent: Record<string, ServiceAnswerContent> = {
     recommendation: 'Agree how partners make decisions, join and leave before filing. An LLP can suit a closely held or professional business, but it does not offer share capital in the way a company does. Choose it for the ownership arrangement you need, rather than incorporation cost alone.',
   },
   gst_registration: {
-    question: 'How do I get GST registration in Bangalore (Bengaluru)?',
-    answer: 'Check whether your business activity, supplies and Karnataka location require GST registration. Prepare the PAN, business and authorised-signatory records, then choose the correct address evidence for owned, rented or consent-based premises. Registration is complete when the GST portal issues the certificate; sending details to RegisterBox is a preparation step.',
+    question: 'How do I register for GST online in India?',
+    answer: 'RegisterBox assists businesses across India. Check your activity, supplies and registration requirements for each state or union territory where you operate. Prepare the PAN, business and authorised-signatory records, then choose the correct address evidence for owned, rented or consent-based premises. Registration is complete when the GST portal issues the certificate; sending details to RegisterBox is a preparation step.',
     recommendation: 'Review the address evidence before starting the application. Resolving a mismatch in the lease, owner consent or business details early can avoid reworking the same records later. Check registration applicability as well as document readiness.',
   },
   udyam: {
@@ -38,8 +38,8 @@ export const serviceAnswerContent: Record<string, ServiceAnswerContent> = {
     recommendation: 'Confirm the State, actual commencement date and workforce before collecting documents. A clear premises record makes the application easier to prepare, while a separate branch or later change can require its own registration or amendment.',
   },
   gst: {
-    question: 'How do I prepare and file GST returns?',
-    answer: 'Select the correct business, GSTIN, return and period, then prepare and reconcile the complete records. Review exceptions, figures, any cash requirement and filing authorisation before submission. Check the actual portal filed status and acknowledgement to confirm completion.',
+    question: 'How do I file GST returns online in India?',
+    answer: 'We help businesses across India prepare GSTR-1 and GSTR-3B. Select the correct business, GSTIN, return and period, then prepare and reconcile the complete records. Review exceptions, figures, any cash requirement and filing authorisation before submission. Check the actual portal filed status and acknowledgement to confirm completion.',
     recommendation: 'Resolve missing invoices and reconciliation differences before approving a return. Starting with complete books takes more preparation than accepting displayed totals, but gives you a clearer basis for the figures and for deciding whether a return is genuinely nil.',
   },
   gst_nil: {

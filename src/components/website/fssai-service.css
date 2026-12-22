@@ -53,3 +53,9 @@
   .rb-food-mobile .rb-button{border-radius:12px;min-height:46px;max-width:43%;font-size:12px}
 }
 @media(max-width:370px){.rb-food-hero h1{font-size:35px}.rb-food-quick-offer{padding-inline:14px}.rb-food-quick-offer strong{font-size:32px}.rb-food-quick-offer>div{gap:9px}.rb-food-mobile small{max-width:112px}}
+
+.rb-food-business-grid article[id]{scroll-margin-top:24px}
+.rb-food-checklist{margin-top:10px;border-top:1px solid var(--food-line);font-size:14px}
+.rb-food-checklist strong{display:block;padding:14px 0 6px;font-weight:600}
+.rb-food-checklist a{display:inline-block;padding:13px 0 0;color:inherit;font-weight:600;text-underline-offset:3px}
+@media(max-width:600px){.rb-food-section .rb-food-business-grid{grid-template-columns:1fr}}

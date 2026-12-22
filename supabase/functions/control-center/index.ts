@@ -127,6 +127,7 @@ async function directory(request: Request, admin: ReturnType<typeof createClient
   if (['actions', 'queries', 'sla'].includes(section)) permission = 'application.read';
   if (['ai', 'exceptions', 'security', 'integrations'].includes(section)) permission = 'security.audit_read';
   if (section === 'finance') permission = 'payment.read';
+  if (section === 'support') permission = 'application.update';
   if (section === 'notifications') permission = 'notification.manage';
   const denied = requirePermission(request, access, permission);
   if (denied) return denied;
@@ -209,6 +210,21 @@ async function directory(request: Request, admin: ReturnType<typeof createClient
           value:/password|secret|token|otp|aadhaar/i.test(key)?'Restricted':/pan|gstin|phone|mobile|email|account_number/i.test(key)?mask(String(answer)):compact(String(answer),'Not answered',500),
         }))],
       };
+    }));
+  } else if (section === 'support') {
+    const { data, error } = await admin.rpc('paid_support_queue',{page_start:start});
+    if (error) throw error;
+    rows = (data ?? []).map((item: {id:string;ref:string;package:string;business:string|null;owner_name:string|null;stage:string;requested:string|null;linked:boolean;mode:string;paid:string}) => ({
+      id:item.id, businessId:item.business || undefined, kind:'Support',
+      title:item.package + ' · ' + item.ref, subtitle:item.owner_name || 'Unassigned',
+      status:item.requested ? 'Follow-up requested' : item.linked ? 'Application linked' : item.stage,
+      fields:[
+        {label:'Coordinator',value:item.owner_name || 'Unassigned'},
+        {label:'Requested',value:item.requested || 'None'},
+        {label:'Tracking',value:item.linked ? 'Application' : 'Order'},
+        {label:'Payment',value:item.mode + ' · ' + item.paid},
+        {label:'Checkout',value:item.id},
+      ],
     }));
   } else if (section === 'applications') {
     const { data, error } = await admin.from('applications').select('id,business_id,application_number,status,priority,progress_percentage,government_reference,submission_mode,sla_due_at,created_at,business_profiles(legal_name,trade_name),services(name,government_authority)').is('deleted_at', null).order('updated_at', { ascending: false }).range(start, start + 99);
@@ -582,6 +598,15 @@ Deno.serve(async (request) => {
     if(body.action?.startsWith('lead_'))return await websiteLeads(admin,access,body,(result,status)=>json(request,result,status));
     if(body.action?.startsWith('payment_'))return await paymentOperations(admin,access,body,(result,status)=>json(request,result,status),env);
     if(body.action?.startsWith('crm_'))return await clientRegister(admin,access,body,(result,status)=>json(request,result,status));
+    if (body.action === 'handle_support') {
+      const denied = requirePermission(request, access, 'application.update');
+      if (denied) return denied;
+      const {target, operation} = body as {target?:string;operation?:string};
+      if (!target || !operation) return json(request,{error:'Select a support case.'},400);
+      const {data,error} = await admin.rpc('handle_paid_support',{actor_id:access.userId,target,operation});
+      if (error || !data) return json(request,{error:'Refresh the queue and check your coordinator assignment.'},409);
+      return json(request,{ok:true});
+    }
     if (body.action === 'me') {
       return json(request, { staff: { email: access.email, displayName: access.displayName, roles: access.roles, permissions: [...access.permissions] } });
     }

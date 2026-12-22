@@ -57,7 +57,7 @@ const verifyBody = { checkout_token: token, razorpay_order_id: 'order_fixture', 
 const application = { id: applicationId, business_id: businessId, status: 'READY_FOR_REVIEW', services: { slug: 'gst-registration' } };
 const applicationBody = { package_id: 'gst-registration', application_id: applicationId, business_id: businessId, idempotency_key: requestId };
 const linkedOrder = { ...pendingOrder, business_id: businessId, application_id: applicationId, request_id: otherRequestId };
-const basicFoodAnswers = { food_route: 'Registration', food_activity: 'Cloud kitchen', existing_fssai: 'No', multi_state: 'No', turnover: '1200000', food_products: 'Freshly prepared meals' };
+const basicFoodAnswers = { city: 'Bengaluru', district: 'Bangalore Urban', state: 'Karnataka', pincode: '560075', address_confirmed: 'Yes', food_route: 'Registration', food_activity: 'Cloud kitchen', existing_fssai: 'No', multi_state: 'No', turnover: '1200000', food_products: 'Freshly prepared meals' };
 const foodQuestionnaire = (answers = basicFoodAnswers, draft = {}) => ({ application_drafts: { food: { status: 'submitted_to_registerbox', application_id: applicationId, answers, ...draft } } });
 const foodApplication = { ...application, services: { slug: 'fssai' } };
 
@@ -83,6 +83,7 @@ test('Basic food package scope uses only a matched submitted intake, never unkno
     assert.deepEqual(ids(questionnaire), [], 'Missing, malformed or unlinked intake requires review');
   }
   for (const patch of [
+    { city: 'Mysuru' }, { city: undefined }, { state: 'Tamil Nadu' }, { district: 'Bangalore Rural' }, { pincode: '110001' }, { address_confirmed: 'No' },
     { food_route: 'State licence' }, { food_route: 'Central licence' }, { food_route: 'Need eligibility review' }, { food_route: undefined },
     { existing_fssai: 'Yes' }, { existing_fssai: undefined }, { multi_state: 'Yes' }, { multi_state: undefined },
     { food_activity: 'Catering' }, { food_activity: 'Manufacturing' }, { food_activity: 'Importer' }, { food_activity: undefined },
@@ -93,6 +94,7 @@ test('Basic food package scope uses only a matched submitted intake, never unkno
 });
 test('food checkout rejects quote routes, existing or unknown scope and direct purchases before order creation', async () => {
   for (const questionnaire of [undefined, {}, foodQuestionnaire(null), foodQuestionnaire(basicFoodAnswers, { application_id: otherRequestId }), ...[
+    { city: 'Mysuru' }, { city: undefined }, { state: 'Tamil Nadu' }, { district: 'Bangalore Rural' }, { pincode: '110001' }, { address_confirmed: 'No' },
     { food_route: 'State licence' }, { food_route: 'Central licence' }, { food_route: 'Need eligibility review' },
     { existing_fssai: 'Yes' }, { food_activity: 'Catering' }, { food_activity: 'Manufacturing' }, { multi_state: 'Yes' }, { turnover: '15000001' },
   ].map(patch => foodQuestionnaire({ ...basicFoodAnswers, ...patch }))]) {
@@ -105,6 +107,14 @@ test('food checkout rejects quote routes, existing or unknown scope and direct p
   const result = await f.handler('create')(f.request({ package_id: 'fssai-licence', business_id: businessId, idempotency_key: requestId }));
   assert.equal(result.status, 400); assert.equal(f.getOrder(), null);
   assert.equal(f.calls.some(call => call.url.includes('api.razorpay') || call.method === 'POST'), false);
+});
+test('earlier unpaid food orders cannot reopen the old price', async () => {
+  const order = { ...linkedOrder, package_id: 'fssai-licence', amount: 299900 };
+  const f = fixture({ order, application: foodApplication, ownsBusiness: true, questionnaire: foodQuestionnaire() });
+  const result = await f.handler('create')(f.request({ ...applicationBody, package_id: order.package_id }));
+  assert.equal(result.status, 409);
+  assert.match((await result.json()).error, /earlier FSSAI order/);
+  assert.equal(f.getOrder().amount, 299900);
 });
 test('previous food payments verify against their stored amount and retain the original scope', async () => {
   for (const paymentStatus of ['captured', 'authorized']) {

@@ -9,9 +9,9 @@ type StaffAccess = {
 };
 
 type Reply = (body: unknown, status?: number) => Response;
-type LeadStatus = 'new' | 'contacted' | 'closed';
+type LeadStatus = 'new' | 'contacted' | 'qualified' | 'closed';
 
-const statuses = new Set<LeadStatus>(['new', 'contacted', 'closed']);
+const statuses = new Set<LeadStatus>(['new', 'contacted', 'qualified', 'closed']);
 
 function can(access: StaffAccess, permission: string, reply: Reply) {
   return access.permissions.has(permission)
@@ -78,7 +78,7 @@ export async function websiteLeads(
 
     const { data, error } = await admin.from('website_callback_leads').update({
       status,
-      last_contacted_at: status === 'contacted' ? new Date().toISOString() : current.last_contacted_at,
+      last_contacted_at: status === 'contacted' || status === 'qualified' ? new Date().toISOString() : current.last_contacted_at,
       last_actor_id: access.userId,
     }).eq('id', id).eq('status', current.status).select('*').maybeSingle();
     if (error) throw error;

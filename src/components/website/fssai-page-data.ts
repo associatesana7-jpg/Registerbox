@@ -7,6 +7,7 @@ export const fssaiSources = [
   { label: 'Official FoSCoS application portal', href: 'https://foscos.fssai.gov.in/', note: 'Apply directly, track an application and verify your record.' },
 ];
 export const fssaiFaqs = [
+  { question: 'Can I apply through RegisterBox from outside Bangalore?', answer: 'The food premises must be in Bengaluru. We check the business address, even for delivery-only kitchens. For a location outside Bengaluru, use the official FoSCoS portal.' },
   { question: 'What does the ₹1,999 FSSAI package include?', answer: 'It covers assistance with one eligible new Basic Registration at one premises, document review, application preparation and coordination, plus the first-year government registration fee. No GST is added under the current RegisterBox pricing policy. State and Central licences require a separate quote.' },
   { question: 'How long is FSSAI registration valid in 2026?', answer: 'FSSAI registrations and licences issued on or after 1 April 2026 have perpetual validity unless suspended, cancelled or surrendered. The first-year description refers to the government fee included in this package. Later annual fees and ongoing compliance remain your responsibility; this is not an automatically renewing subscription.' },
   { question: 'Who can use Basic Registration in 2026?', answer: 'The revised general registration turnover band is up to ₹1.5 crore. Eligibility still depends on the official kind-of-business rules. A turnover figure alone is not enough: caterers, importers, e-commerce operators and other special activities can require a licence. We review your actual activity before confirming the Basic package.' },
@@ -23,9 +24,9 @@ export const fssaiFaqs = [
   { question: 'Are other local approvals included?', answer: 'No. FSSAI does not replace any applicable municipal trade permission, Shops and Establishments registration, GST, fire, premises or other activity-specific approval. We can discuss those separately after reviewing your business.' },
 ];
 export const fssaiBusinessTypes = [
-  { title: 'Home bakers & home cooks', text: 'Cakes, snacks, pickles or meals sold from home. Check the actual preparation and selling activity.' },
-  { title: 'Cloud kitchens & tiffin services', text: 'Delivery-only kitchens, home-based canteens and dabba services need the right activity classification.' },
-  { title: 'Cafés & restaurants', text: 'Map food service, turnover and every operating location before choosing the route.' },
+  { id: 'home-kitchen', checklist: 'Have a list of products, expected annual sales and proof of your use of the home ready. Note whether you bake to order or package goods for resale.', title: 'Home bakers & home cooks', text: 'List what you make, pack and sell. Prepare proof for the Bengaluru home where you cook, and ask for an activity review before paying.' },
+  { id: 'cloud-kitchen', checklist: 'Match the address on your rent agreement or consent letter to the kitchen. List delivery brands, sales channels and any shared preparation areas.', title: 'Cloud kitchens & tiffin services', text: 'Use the kitchen address, even for delivery-only orders. List each preparation site and the foods you sell through apps or directly.' },
+  { id: 'restaurant', checklist: 'Separate dine-in, takeaway and catering activities. Tell us if you have an existing licence or a second location before choosing a new registration.', title: 'Cafés & restaurants', text: 'Bring your menu, expected turnover and premises records. Flag separate kitchens or branches for a scope review.' },
   { title: 'Retailers & food shops', text: 'Grocery, packaged-food and other food retail activity must match the application.' },
   { title: 'Manufacturers & repackers', text: 'Product, processing and specialist food categories can change both the licence and document requirements.' },
   { title: 'Caterers, importers & platforms', text: 'Special categories need a separate eligibility review; the Basic offer is not a universal fit.' },

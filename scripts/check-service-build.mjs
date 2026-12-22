@@ -91,14 +91,15 @@ for (const question of faq[0].mainEntity) {
   assert(visibleFaqs.some(text => text.includes(cleanText(question.name)) && text.includes(cleanText(question.acceptedAnswer.text))), 'FSSAI: FAQ schema must match a readable question and answer: ' + question.name);
 }
 const webPage = graph.find(node => node['@type'] === 'WebPage');
-assert.equal(webPage?.dateModified, '2026-10-25', 'FSSAI: actual content review date');
+assert.equal(webPage?.dateModified, '2026-12-22', 'FSSAI: service area update date');
 const feed = JSON.parse(readFileSync(resolve(output, 'service-feed.json'), 'utf8'));
+assert.equal(feed.services.find(item => item.id === 'fssai-licence').city_of_service, 'Bengaluru');
 const baselinePrices = { 'gst-registration': 1999, 'fssai-licence': 1999, 'udyam-registration': 0, 'shop-establishment': 4499, 'income-tax-filing': 1999, 'mca-compliance-annual': 9999, 'trademark-instant': 1899, 'trademark-non-msme': 2988, 'trademark-form48': 2988, 'digital-signature-individual': 2100, 'digital-signature-organisation': 2100, 'gst-registration-monthly': 1499, 'proprietorship-gst': 7899, 'gst-annual-itr': 19899 };
 assert.equal(feed.services.length, Object.keys(baselinePrices).length, 'Preserve public catalogue scope');
 for (const [id, price] of Object.entries(baselinePrices)) assert.equal(feed.services.find(item => item.id === id)?.price, price, 'Published feed amount for ' + id);
 const sitemap = readFileSync(resolve(output, 'sitemap.xml'), 'utf8');
 const foodMapEntry = sitemap.match(/<url>\s*<loc>https:\/\/www\.registerbox\.in\/services\/fssai-food-business<\/loc>([\s\S]*?)<\/url>/)?.[1];
-assert.match(foodMapEntry || '', /<lastmod>2026-10-25<\/lastmod>/, 'FSSAI: truthful sitemap modification date');
+assert.match(foodMapEntry || '', /<lastmod>2026-12-22<\/lastmod>/, 'FSSAI: truthful sitemap modification date');
 const llms = readFileSync(resolve(output, 'llms.txt'), 'utf8');
 assert.match(llms, /\[FSSAI[^\n]*₹1,999[^\n]*fssai-food-business/, 'FSSAI: discovery price agrees');
 assert.match(llms, /Basic[^\n]*first.(?:year|annual)[^\n]*government|first.(?:year|annual)[^\n]*government[^\n]*Basic/i, 'FSSAI: discovery includes Basic fee scope');
@@ -142,3 +143,25 @@ const registration = html('services/gst-registration');
 assert.ok(registration.includes('/services/gst-returns#package-gst-registration-monthly'));
 assert.ok(html('services/gst-returns').includes('id="package-gst-registration-monthly"'));
 assert.ok(registration.includes('₹1,499') && registration.includes('₹1,999') && registration.includes('no automatic renewal'));
+
+for (const slug of ['gst-registration', 'gst-returns', 'free-nil-gst-filing', 'proprietorship', 'fssai-food-business']) {
+  const page = html('services/' + slug);
+  const metadata = [...page.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap(match => JSON.parse(match[1])['@graph'] || []);
+  const service = metadata.find(node => node['@type'] === 'Service');
+  const local = slug === 'fssai-food-business';
+  assert.deepEqual(service?.areaServed, local ? { '@type': 'City', name: 'Bengaluru' } : { '@type': 'Country', name: 'India' }, slug);
+  assert.match(cleanText(page), local ? /Bengaluru only/ : /ALL INDIA/);
+}
+assert.match(cleanText(html('services/gst-returns')), /Request a filing quote/);
+for (const id of ['cloud-kitchen', 'home-kitchen', 'restaurant']) assert.ok(food.includes('id="' + id + '"'));
+
+for (const name of ['gst-registration','gst-returns','fssai-food-business','proprietorship']) {
+  const page = readFileSync(resolve(process.argv[2] || 'dist', 'services', name + '.html'), 'utf8');
+  const visible = page.replace(/<script[\s\S]*?<\/script>/gi, '');
+  assert.match(visible, /id="after-payment"/);
+  assert.match(visible, /dedicated coordinator once assigned/);
+  assert.match(visible, /automatic updates go to your verified email/);
+  assert.match(page, /Track paid orders and linked applications in your workspace/);
+}
+console.log('Verified crawlable support copy and matching service descriptions.');

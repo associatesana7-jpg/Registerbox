@@ -8,7 +8,7 @@ import { PublicAnswers } from './public-answers.web';
 import './service-experience.css';
 
 const path = '/services/free-nil-gst-filing';
-const description = 'File eligible nil GSTR-1 and GSTR-3B returns with a ₹0 RegisterBox service fee. Check eligibility, review your return and authorize filing in your GST workspace.';
+const description = 'File eligible nil GSTR-1 and GSTR-3B returns across India with a ₹0 RegisterBox service fee. Check eligibility, review your return and authorize filing in your GST workspace.';
 const eligibility = [
   'Select the correct GSTIN, return and completed tax period. Registration type, filing frequency and previous-return requirements must allow filing.',
   'Review complete books and GST records for every disclosure required by that form. No sales or zero tax alone does not establish nil eligibility.',
@@ -40,7 +40,7 @@ export default function FreeNilGstFilingPage() {
   const schema = [
     {
       '@type': 'Service', name: 'Free nil GST return filing', description, url: `${siteUrl}${path}`,
-      serviceType: 'Eligible nil GSTR-1 and GSTR-3B return filing',
+      areaServed: { '@type': 'Country', name: 'India' }, serviceType: 'Eligible nil GSTR-1 and GSTR-3B return filing',
       provider: { '@id': `${siteUrl}/#organization` },
       offers: {
         '@type': 'Offer', url: `${siteUrl}${path}`, price: 0, priceCurrency: 'INR',
@@ -60,7 +60,7 @@ export default function FreeNilGstFilingPage() {
       <nav className="rb-sx-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/services">Services</Link><span>/</span><span>Free nil GST filing</span></nav>
       <section className="rb-sx-hero" aria-labelledby="nil-title">
         <div className="rb-sx-intro">
-          <div className="rb-sx-kicker"><span/> GSTR-1 · GSTR-3B · NIL RETURNS</div>
+          <div className="rb-sx-kicker"><span/> ALL INDIA · GSTR-1 · GSTR-3B · NIL RETURNS</div>
           <h1 id="nil-title">Can I file a nil GST return for free?</h1>
           <p className="rb-sx-promise">Eligible nil returns. ₹0 RegisterBox service fee.</p>
           <p className="rb-sx-audience">Review your eligibility and file through your GST workspace. Government dues, if any, are separate.</p>

@@ -19,6 +19,7 @@ const feed = {
     canonical_url: `${base}/services/${serviceSlugs[item.serviceCategory]}`,
     checkout_url: item.amountPaise === 0 ? null : `${base}/checkout?package=${item.id}`,
     image: `${base}/images/registerbox-og.jpg`, country_of_service: 'IN',
+    ...(item.serviceCategory === 'food' ? { city_of_service: 'Bengaluru' } : {}),
   })),
   free_service: {
     id: 'free-nil-gst-filing', title: 'Free nil GST filing', price: 0, currency: 'INR',

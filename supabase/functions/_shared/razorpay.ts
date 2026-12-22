@@ -119,6 +119,9 @@ export function createCheckoutHandler(action: 'create' | 'verify', dependencies:
         const checkOrder = (order: CheckoutOrder | undefined) => {
           if (order && ((order.application_id ?? null) !== applicationId || order.package_id !== selected.id)) throw new CheckoutError('Start a new checkout when changing packages or applications.', 409);
           if (order?.status === 'paid' || order?.status === 'authorized') throw new CheckoutError('Payment already received for this checkout. Check its payment status before paying again.', 409);
+          if (order && selected.serviceCategory === 'food' && order.amount !== selected.amountPaise) {
+            throw new CheckoutError('This earlier FSSAI order has a different fee. Do not pay it. Contact RegisterBox to reconcile the old order before retrying.', 409);
+          }
           if (applicationId && order?.status === 'failed') throw new CheckoutError('Start a new checkout for this application after checking the previous payment attempt.', 409);
         };
         const existing = await db(`service_checkout_orders?user_id=eq.${user.id}&request_id=eq.${requestId}&select=*`) as CheckoutOrder[];
@@ -160,6 +163,7 @@ export function createCheckoutHandler(action: 'create' | 'verify', dependencies:
             throw new CheckoutError('Your payment order is already being prepared. Please wait and retry. If this continues, contact RegisterBox before starting another payment.', 409);
           }
           order = claimed[0];
+          checkOrder(order);
         }
         let created: Record<string, unknown>;
         try {

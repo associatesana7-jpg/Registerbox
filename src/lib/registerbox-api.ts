@@ -299,6 +299,9 @@ export async function ensureDraftBusiness(intentId: string, suggestedName?: stri
 }
 
 export async function createCheckout(businessId: string, slugs: string[]) {
+  if (slugs.some(slug => slug === 'fssai' || slug === 'fssai-licence')) {
+    throw new Error('Open the Bengaluru food application to confirm Basic Registration eligibility before paying.');
+  }
   const billable = slugs.filter(slug => !isFreeUdyam(slug));
   if (!billable.length) return { orderId: null, amount: 0 };
   const { data: services, error: servicesError } = await supabase.from('services').select('id, slug, service_fee').in('slug', billable);

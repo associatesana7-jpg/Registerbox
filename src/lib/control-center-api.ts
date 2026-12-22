@@ -43,7 +43,7 @@ export type ControlCenterDashboard = {
   generatedAt: string;
 };
 
-export type ControlCenterSection = 'customers' | 'businesses' | 'applications' | 'drafts' | 'documents' | 'licenses' | 'intents' | 'audit' | 'actions' | 'queries' | 'sla' | 'ai' | 'exceptions' | 'finance' | 'notifications' | 'security' | 'integrations';
+export type ControlCenterSection = 'support' | 'customers' | 'businesses' | 'applications' | 'drafts' | 'documents' | 'licenses' | 'intents' | 'audit' | 'actions' | 'queries' | 'sla' | 'ai' | 'exceptions' | 'finance' | 'notifications' | 'security' | 'integrations';
 
 export type ControlCenterDirectoryRow = {
   id: string;
@@ -65,7 +65,7 @@ export type ControlCenterDirectory = {
   generatedAt: string;
 };
 
-export type WebsiteLeadStatus = 'new' | 'contacted' | 'closed';
+export type WebsiteLeadStatus = 'new' | 'contacted' | 'qualified' | 'closed';
 
 export type WebsiteLead = {
   id: string;
@@ -107,7 +107,7 @@ export async function verifyControlCenterOtp(email: string, token: string) {
 }
 
 export async function controlCenterRequest<T>(
-  action: 'me' | 'dashboard' | 'directory' | 'document_link' | 'filing_workspace' | `crm_${string}` | `payment_${string}` | `lead_${string}`,
+  action: 'handle_support' | 'me' | 'dashboard' | 'directory' | 'document_link' | 'filing_workspace' | `crm_${string}` | `payment_${string}` | `lead_${string}`,
   payload: Record<string, unknown> = {},
 ): Promise<T> {
   const { data, error } = await supabase.functions.invoke<T>('control-center', { body: { action, ...payload } });

@@ -1,7 +1,7 @@
 import { Link, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useApp } from '@/hooks/use-app';
-import { applicationCategory, applicationCheckoutPackageIds, applicationCheckoutPath, isApplicationId, loadApplicationCheckout, type ApplicationCheckout } from '@/lib/application-checkout.web';
+import { hasBengaluruFoodPremises, applicationCategory, applicationCheckoutPackageIds, applicationCheckoutPath, isApplicationId, loadApplicationCheckout, type ApplicationCheckout } from '@/lib/application-checkout.web';
 import { getServicePackage } from '@/lib/service-catalog';
 import { readPendingCheckout } from '@/lib/razorpay-checkout.web';
 import { usePaymentJourney } from '@/lib/payment-journey.web';
@@ -39,6 +39,9 @@ function PaymentCard({ applicationId }: { applicationId: string }) {
   if (!application) return <section className="rb-ap-card" aria-busy="true"><h2>Checking your application…</h2><p>Loading its service and payment status.</p></section>;
   const freeUdyam = applicationCategory(application) === 'udyam';
   const recordLink = <Link className="rb-ap-record" href={{ pathname: '/application-details', params: { id: application.id } }}>View application & documents ↗</Link>;
+  if (!received && !closed && applicationCategory(application) === 'food' && !hasBengaluruFoodPremises(application)) {
+    return <section className="rb-ap-card"><h2>Check your food business address</h2><p>RegisterBox assists only premises in Bengaluru (Bangalore). Confirm your city and district in the application before paying. For other cities, visit <a href="https://foscos.fssai.gov.in/">FoSCoS</a>.</p>{recordLink}</section>;
+  }
   if (!received && freeUdyam) {
     return <section className="rb-ap-card"><h2>Free Udyam preparation · ₹0</h2><p>No payment is required. Complete verification yourself on the official Udyam portal.</p>{recordLink}</section>;
   }

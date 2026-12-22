@@ -1,3 +1,4 @@
+import { PaidSupport } from '@/components/paid-support';
 import { Link, router, type Href } from 'expo-router';
 import { AppIcon, type AppIconName } from './app-icon';
 import { BusinessProfilePicker } from './business-profile-picker';
@@ -55,6 +56,7 @@ export default function CustomerHome() {
 
     {error ? <div className="rb-overview-error"><ErrorBanner message={error}/></div> : null}
 
+    <PaidSupport/>
     <section className="rb-overview-metrics" aria-label="Business at a glance" aria-busy={busy}>
       {metrics.map(item => <Link key={item.label} href={item.href as Href} className="rb-overview-metric">
         <div className="rb-overview-metric-top"><span>{item.label}</span><Icon name={item.icon} size={19}/></div>

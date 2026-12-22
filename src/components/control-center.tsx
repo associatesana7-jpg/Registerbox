@@ -56,6 +56,7 @@ const navigation: { group: string; items: { label: string; icon: string; section
   { group: 'CONTROL', items: [
     { label:'Documents', icon:'▧', section:'documents' }, { label:'Groq AI Center', icon:'✦', section:'ai' },
     { label:'Integrations', icon:'⌁', section:'integrations' }, { label:'Payments & recovery', icon:'₹', section:'finance' }, { label:'Audit Logs', icon:'◉', section:'audit' }, { label:'Staff Access', icon:'⌾', section:'security' },
+    { label:'Paid support', icon:'↗', section:'support' },
     { label:'Notification Jobs', icon:'◷', section:'notifications' },
   ] },
 ];
@@ -163,6 +164,7 @@ const sectionCopy: Record<ControlCenterSection, { eyebrow: string; title: string
   ai: { eyebrow:'GROQ AI', title:'AI run history', description:'Recorded models, operations, latency and outcomes.' },
   exceptions: { eyebrow:'OPERATIONS QUEUE', title:'AI failures', description:'Failed AI runs requiring investigation. Connector failures are tracked separately.' },
   finance: { eyebrow:'FINANCE', title:'Payments', description:'Recorded payment amounts and provider status.' },
+  support: { eyebrow:'CUSTOMER CARE', title:'Paid support', description:'Oldest follow-up requests first. Reply in the workspace or acknowledge after contacting the customer. Use the application for filing updates.' },
   notifications: { eyebrow:'CUSTOMER COMMUNICATION', title:'Notification jobs', description:'Queued external notifications and delivery status. Provider delivery must be configured.' },
   security: { eyebrow:'STAFF ACCESS', title:'Staff directory', description:'Current staff access status. Role changes require a separate privileged workflow.' },
   integrations: { eyebrow:'CONNECTORS', title:'GST connections', description:'Stored GST connection status. Credentials and provider payloads remain private.' },
@@ -184,6 +186,15 @@ function DirectoryPanel({ section, data, loading, error, query, onRetry, onOpenB
   const [reason, setReason] = useState('');
   const [opening, setOpening] = useState(false);
   const [openError, setOpenError] = useState('');
+  const updateSupport = async (target:string, operation:string) => {
+    setOpening(true);
+    setOpenError('');
+    try {
+      await controlCenterRequest('handle_support',{target,operation});
+      onRetry();
+    } catch (e) { setOpenError(e instanceof Error ? e.message : 'Refresh the queue.'); }
+    finally { setOpening(false); }
+  };
   const copy = sectionCopy[section];
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -210,7 +221,20 @@ function DirectoryPanel({ section, data, loading, error, query, onRetry, onOpenB
     <View style={{flexDirection:'row',gap:12,marginVertical:12}}><Pressable disabled={!data?.page||loading} onPress={()=>onPage((data?.page||0)-1)}><Text>← Previous</Text></Pressable><Text>Page {(data?.page||0)+1} · Search covers this page</Text><Pressable disabled={!data?.hasMore||loading} onPress={()=>onPage((data?.page||0)+1)}><Text>Next →</Text></Pressable></View>
     {loading?<View style={styles.directoryLoading}><ActivityIndicator color={palette.blue}/><Text style={styles.directoryLoadingText}>Loading protected records…</Text></View>:!filtered.length?<View style={styles.directoryEmpty}><Text style={styles.emptyIcon}>✓</Text><Text style={styles.emptyTitle}>{query?'No matching records':'No records yet'}</Text><Text style={styles.emptyText}>{query?'Try a different search.':'Customer activity will appear here automatically.'}</Text></View>:<View style={[styles.directoryGrid,stacked&&styles.stack]}>
       <View style={styles.recordList}>{filtered.map((row)=><Pressable key={row.id} onPress={()=>{setSelectedId(row.id);setReason('');setOpenError('')}} style={({pressed})=>[styles.recordRow,selected?.id===row.id&&styles.recordRowActive,pressed&&styles.navItemPressed]}><View style={styles.recordIcon}><Text style={styles.recordIconText}>{row.kind==='Document'?'▧':row.kind==='Customer'?'◎':row.kind==='Business'?'▣':'▤'}</Text></View><View style={styles.recordMain}><View style={styles.recordTitleRow}><Text numberOfLines={1} style={styles.recordTitle}>{row.title}</Text><View style={styles.recordStatus}><Text style={styles.recordStatusText}>{humanStatus(row.status)}</Text></View></View><Text numberOfLines={2} style={styles.recordSubtitle}>{row.subtitle}</Text><Text style={styles.recordKind}>{row.kind.toUpperCase()}</Text></View></Pressable>)}</View>
-      {selected&&<View style={styles.recordDetail}><View style={styles.recordDetailTop}><View><Text style={styles.panelEyebrow}>{selected.kind.toUpperCase()} RECORD</Text><Text style={styles.recordDetailTitle}>{selected.title}</Text><Text style={styles.recordDetailSubtitle}>{selected.subtitle}</Text></View><View style={styles.statusBadge}><Text style={styles.statusText}>{humanStatus(selected.status)}</Text></View></View><View style={styles.fieldGrid}>{selected.fields.map((field)=><View key={field.label} style={styles.fieldCard}><Text style={styles.fieldCardLabel}>{field.label}</Text><Text selectable style={styles.fieldCardValue}>{field.value}</Text></View>)}</View>{section==='documents'&&selected.canOpenDocument&&<View style={styles.documentAccess}><Text style={styles.documentAccessTitle}>Open private document</Text><Text style={styles.documentAccessCopy}>Enter why you need access. The reason is audited and the link expires after 60 seconds.</Text><TextInput accessibilityLabel="Document access reason" value={reason} onChangeText={setReason} maxLength={240} placeholder="Example: Verify identity evidence for the active FSSAI case" placeholderTextColor="#94A1B7" multiline style={styles.reasonInput}/><PrimaryButton label="Create secure preview link" busy={opening} disabled={reason.trim().length<12} onPress={()=>openDocument(selected)}/>{!!openError&&<Text style={styles.inlineError}>{openError}</Text>}</View>}</View>}
+      {selected&&<View style={styles.recordDetail}><View style={styles.recordDetailTop}><View><Text style={styles.panelEyebrow}>{selected.kind.toUpperCase()} RECORD</Text><Text style={styles.recordDetailTitle}>{selected.title}</Text><Text style={styles.recordDetailSubtitle}>{selected.subtitle}</Text></View><View style={styles.statusBadge}><Text style={styles.statusText}>{humanStatus(selected.status)}</Text></View></View><View style={styles.fieldGrid}>{selected.fields.map((field)=><View key={field.label} style={styles.fieldCard}><Text style={styles.fieldCardLabel}>{field.label}</Text><Text selectable style={styles.fieldCardValue}>{field.value}</Text></View>)}</View>{section==='support'&&selected.kind==='Support'&&<View style={styles.documentAccess}>
+        {selected.subtitle==='Unassigned' ? <PrimaryButton label="Take this case" busy={opening} onPress={()=>updateSupport(selected.id,'claim')}/> : <>
+          {selected.status==='Follow-up requested'&&<>
+            <Text style={styles.documentAccessCopy}>Send a reply to the customer’s workspace</Text>
+            {['Your coordinator is reviewing your request','Please check your open document requests','Please contact the team to discuss your case'].map(reply=><PrimaryButton key={reply} label={reply} busy={opening} onPress={()=>updateSupport(selected.id,reply)}/>)}
+            <PrimaryButton label="I contacted the customer" busy={opening} onPress={()=>updateSupport(selected.id,'acknowledge')}/>
+          </>}
+          {selected.fields.some(f=>f.label==='Tracking'&&f.value==='Order')&&<>
+            <Text style={styles.documentAccessCopy}>Publish a customer update</Text>
+            {['Team review','Information requested','In progress','Completed','Closed'].map(stage=><PrimaryButton key={stage} label={stage} busy={opening} disabled={selected.status===stage} onPress={()=>updateSupport(selected.id,stage)}/>)}
+          </>}
+        </>}
+        {!!openError&&<Text style={styles.inlineError}>{openError}</Text>}
+      </View>}{section==='documents'&&selected.canOpenDocument&&<View style={styles.documentAccess}><Text style={styles.documentAccessTitle}>Open private document</Text><Text style={styles.documentAccessCopy}>Enter why you need access. The reason is audited and the link expires after 60 seconds.</Text><TextInput accessibilityLabel="Document access reason" value={reason} onChangeText={setReason} maxLength={240} placeholder="Example: Verify identity evidence for the active FSSAI case" placeholderTextColor="#94A1B7" multiline style={styles.reasonInput}/><PrimaryButton label="Create secure preview link" busy={opening} disabled={reason.trim().length<12} onPress={()=>openDocument(selected)}/>{!!openError&&<Text style={styles.inlineError}>{openError}</Text>}</View>}</View>}
     </View>}
   </ScrollView>;
 }

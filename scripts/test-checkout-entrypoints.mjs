@@ -28,6 +28,7 @@ function render(packageId, signedIn = false, pending = null) {
     react: { useEffect() {}, useState: initial => [typeof initial === 'function' ? initial() : initial, () => {}], useRef: initial => ({ current: initial }), useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot() },
     '@/hooks/use-app': { useApp: () => account }, '@/lib/service-catalog': catalogue,
     '@/lib/application-checkout.web': { isApplicationId: () => false },
+    '@/components/paid-support': { PaidSupport: 'PaidSupport' },
     '@/components/application-payment-card.web': { ApplicationPaymentCard: 'ApplicationPaymentCard' },
     '@/lib/payment-journey.web': { usePaymentJourney: () => null },
     '@/lib/razorpay-checkout.web': { readPendingCheckout: () => pending },
@@ -98,6 +99,7 @@ test('legacy compliance checkout skips free Udyam even with a stale database pri
     '@/lib/privacy-center': {}, '@/lib/auth-gateway': {},
   });
   assert.equal((await api.runComplianceScan('fixture'))[0].fee, 0);
+  await assert.rejects(api.createCheckout('fixture', ['fssai']), /Bengaluru food application/);
   const free = await api.createCheckout('fixture', ['udyam', 'udyam-registration']);
   assert.equal(free.orderId, null);
   assert.equal(free.amount, 0);
