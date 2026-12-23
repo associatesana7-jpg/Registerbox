@@ -70,6 +70,10 @@ export type WebsiteLeadStatus = 'new' | 'contacted' | 'qualified' | 'closed';
 export type WebsiteLead = {
   id: string;
   fullName: string;
+  email?: string | null;
+  businessName?: string | null;
+  packageName?: string | null;
+  message?: string | null;
   phone: string;
   serviceKey: string;
   serviceLabel: string;

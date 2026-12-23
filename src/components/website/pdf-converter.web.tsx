@@ -1,3 +1,4 @@
+import { ServiceFinder, SocialProof } from './directory.web';
 import { PdfToolSeo, PdfToolGuide, pdfToolHeading, pdfToolAnswer } from './pdf-tool-discovery.web';
 import { Link, router, type Href } from 'expo-router';
 import { queueToolFiles, takeToolFiles } from '@/lib/tool-upload.web';
@@ -217,7 +218,7 @@ export default function PdfConverterPage({ initialMode }: { initialMode?: Conver
 
   return <div className="rb-public-page rb-converter">
     <>{initialMode ? <PdfToolSeo id={initialMode}/> : <Seo title="Free PDF Converter | Word, Excel, PowerPoint & Images | RegisterBox" description={description} path={path} schema={converterSchema}/>}</>
-    <header className="rb-public-header rb-container"><WebBrand/><Link href="/">Back to RegisterBox <span aria-hidden="true">↗</span></Link></header>
+    <header className="rb-public-header rb-container"><WebBrand/><Link href="/">Back to RegisterBox <span aria-hidden="true">↗</span></Link></header><div className="rb-finder-row" lang="en"><ServiceFinder/></div>
     <main className="rb-container rb-converter-main">
       <nav className="rb-converter-breadcrumb" id="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Free PDF converter</span></nav>
       <section className="rb-converter-intro" aria-labelledby="converter-title">
@@ -272,6 +273,6 @@ export default function PdfConverterPage({ initialMode }: { initialMode?: Conver
       <div className="rb-converter-more"><div><span className="rb-converter-eyebrow">A LITTLE MORE OFF YOUR PLATE</span><h2>Paperwork beyond a PDF?</h2><p>Explore registration and compliance support for your business.</p></div><Link href="/services">Explore services <Icon name="arrow" size={20}/></Link></div>
       {initialMode && <PdfToolGuide id={initialMode}/>}
     </main>
-    <SiteFooter/>
+    <SocialProof/><SiteFooter/>
   </div>;
 }

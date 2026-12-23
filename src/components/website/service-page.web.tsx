@@ -1,3 +1,6 @@
+import { ServiceExample } from './service-illustration.web';
+import './fssai-service.css';
+import { Enquiry } from './enquiry.web';
 import { AfterPayment, supportSummary } from './after-payment.web';
 import { SiteFooter } from './footer.web';
 import FssaiServicePage from './fssai-service-page.web';
@@ -5,7 +8,7 @@ import { Link, type Href } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { getServicePackage } from '@/lib/service-catalog';
 import { useApp } from '@/hooks/use-app';
-import { WebBrand } from './brand.web';
+import { DirectoryHeader, SocialProof } from '@/components/website/directory.web';
 import { BlogServiceLinks } from './blog-service-links.web';
 import { contact } from './content';
 import { contentReview, serviceDetails } from './service-details';
@@ -99,7 +102,7 @@ export default function ServicePage({ slug }: { slug: string }) {
   if (service.category === 'food') return <FssaiServicePage/>;
   return <div className={`rb-public-page rb-sx-page rb-answer-page rb-sx-${ui.tone}${packages.length ? ' rb-sx-priced' : ''}`}>
     <Seo title={summary?.[0] || localSearch?.title || `${ui.title} in Bengaluru | RegisterBox`} description={summary?.[1] || localSearch?.description || `${ui.title} support in Bengaluru.${packages.length ? ` Packages ${price.toLowerCase()}. No GST added to the RegisterBox service fee.` : ' See what to prepare and how RegisterBox helps.'} New Thippasandra and Marathahalli.`} path={path} schema={[serviceSchema, breadcrumbs, ...(localSearch ? [{ '@type': 'WebPage', '@id': `${siteUrl}${path}#webpage`, url: `${siteUrl}${path}`, name: localSearch.title, description: localSearch.description, dateModified: nationwide ? '2026-12-22' : review.isoDate, about: { '@id': `${siteUrl}${path}#service` }, reviewedBy: { '@id': `${siteUrl}/#organization` } }] : [])]}/>
-    <header className="rb-public-header rb-container"><WebBrand/><Link href="/services">All services <span aria-hidden="true">↗</span></Link></header>
+    <DirectoryHeader/>
     <main className="rb-container rb-sx-main">
       <nav className="rb-sx-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/services">Services</Link><span>/</span><span>{ui.title}</span></nav>
       <section className="rb-sx-hero" aria-labelledby="service-title">
@@ -121,7 +124,7 @@ export default function ServicePage({ slug }: { slug: string }) {
           {service.category === 'gst_registration' && <a className="rb-sx-doc-link" href="#gst-options">Compare self-filing, assistance and urgent requests ↓</a>}
           {service.category === 'llp' && <Link className="rb-sx-doc-link" href="/blog/llp-registration-partner-agreement">LLP registration and partner-agreement guide <span aria-hidden="true">↗</span></Link>}
         </div>
-        <aside className="rb-sx-start-card" aria-label="Your next step">
+        <div className="rb-offer-stack"><aside className="rb-sx-start-card" aria-label="Your next step">
           <div className="rb-sx-card-visual"><div className="rb-sx-visual-ring"/><img src={`/images/${ui.icon}-v1-136.webp`} width="112" height="112" alt={`${ui.title} service illustration`} fetchPriority="high"/><span className="rb-sx-visual-label"><ServiceIcon name="spark"/> YOUR NEXT CHAPTER</span></div>
           <div className="rb-sx-card-body">
             <div className="rb-sx-price-label">{isQuoted ? 'LET’S UNDERSTAND YOUR REQUIREMENT' : 'REGISTERBOX ASSISTANCE FEE'}</div>
@@ -133,10 +136,15 @@ export default function ServicePage({ slug }: { slug: string }) {
             <a className="rb-sx-call" href={contact.telephoneHref}><ServiceIcon name="phone"/> Questions? Call our team ↗</a>
             <a className="rb-sx-message" href={whatsapp} target="_blank" rel="noopener noreferrer">Or chat on WhatsApp ↗</a>
           </div>
-        </aside>
+        </aside><Enquiry key={service.category} category={service.category} title={ui.title}/></div>
       </section>
 
+      <nav className="rb-food-jump" aria-label="On this page">
+        <a href="#fees">Fees</a><a href="#eligibility">Eligibility</a><a href="#request-call">Ask us</a><a href="#documents">Documents</a><a href="#application-start">Process</a>
+        <a href="#our-recommendation">Our recommendation</a><a href="#official-sources">Sources</a><a href="#customer-feedback">Reviews</a>
+      </nav>
       <ServicePackages category={service.category}/>
+      <ServiceExample category={service.category}/>
       {!!packages.length && !freeUdyam && <AfterPayment/>}
 
       {service.category === 'gst' && (
@@ -217,7 +225,7 @@ export default function ServicePage({ slug }: { slug: string }) {
       <BlogServiceLinks category={service.category}/>
       <section className="rb-sx-related"><h2>Looking for something else?</h2><div>{publicServices.filter(item => item.category !== service.category && item.group === service.group).slice(0, 4).map(item => <Link key={item.slug} href={`/services/${item.slug}` as Href}>{servicePresentation[item.category].title}<ServiceIcon name="arrow"/></Link>)}</div></section>
     </main>
-    <SiteFooter/>
+    <SocialProof/><SiteFooter/>
     <div className="rb-sx-mobile-action"><span><small>{ui.title}</small><b>{isQuoted ? 'Scope & quote first' : price}</b></span><a className="rb-sx-mobile-call" href={contact.telephoneHref} aria-label="Call RegisterBox"><ServiceIcon name="phone"/></a><Link className="rb-button" href={priceActionHref}>{packages.length > 1 ? 'See packages' : registration ? 'Apply now' : packages.length ? 'Get started' : actionLabel} ↗</Link></div>
   </div>;
 }

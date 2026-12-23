@@ -17,7 +17,7 @@ assert.doesNotMatch(home, /<details[^>]+class="[^"]*(?:faq|answer)[^"]*"/i, 'Hom
 assert.equal((home.match(/aria-labelledby="business-answer-\d+"/g) || []).length, 6);
 const food = html('/services/fssai-food-business');
 assert.equal((food.match(/aria-labelledby="food-answer-\d+"/g) || []).length, 15);
-assert.doesNotMatch(food, /<details\b/, 'Every FSSAI answer is visible');
+assert.doesNotMatch(food, /<details\b(?! class="rb-review-full">)/, 'Every FSSAI answer is visible');
 for (const page of [home, food]) {
   const graph = [...page.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match => JSON.parse(match[1])['@graph'] || []);
   const faq = graph.find(node => node['@type'] === 'FAQPage');
@@ -35,16 +35,16 @@ for (const route of serviceRoutes) {
   const page = html(route);
   assert.match(text(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), /\?$/, route + ': specific question heading');
   const guidance = page.replace(/<details class="rb-package-details">[\s\S]*?<\/details>/g, '');
-  assert.doesNotMatch(guidance, /<details\b/, route + ': guidance and FAQ answers remain visible; only detailed package inclusions may expand');
+  assert.doesNotMatch(guidance, /<details\b(?! class="rb-review-full">)/, route + ': guidance and FAQ answers remain visible; only detailed package inclusions may expand');
   if (!route.endsWith('fssai-food-business') && !route.endsWith('free-nil-gst-filing')) {
-    assert((page.match(/class="rb-answer-detail"/g) || []).length >= 8, route + ': full guidance and sources before JavaScript');
+    assert((page.match(/class="rb-answer-detail(?: [^"]*)?"/g) || []).length >= 8, route + ': full guidance and sources before JavaScript');
     assert(page.includes('Our recommendation'), route + ': labelled editorial judgment');
   }
 }
 const directory = html('/services');
 const foodCard = directory.match(/<article\b[^>]*>[\s\S]*?Eligible Basic package[\s\S]*?<\/article>/)?.[0];
 assert(foodCard?.includes('First annual government fee included'), 'Directory explains the food offer inclusion');
-assert.doesNotMatch(directory, /<details\b/, 'Directory answers visible');
+assert.doesNotMatch(directory, /<details\b(?! class="rb-review-full">)/, 'Directory answers visible');
 const { availableBlogLocales, localizedArticle, blogPath } = readLocalizedBlogCatalog();
 let blogCount = 0;
 for (const article of readBlogArticles()) for (const locale of availableBlogLocales(article.slug)) {

@@ -2,7 +2,7 @@ import { SiteFooter } from '@/components/website/footer.web';
 import { Link, type Href } from 'expo-router';
 import { useState } from 'react';
 import { useApp } from '@/hooks/use-app';
-import { WebBrand } from '@/components/website/brand.web';
+import { DirectoryHeader, SocialProof, DirectoryList, findServices } from '@/components/website/directory.web';
 import { Seo, siteUrl } from '@/components/website/seo.web';
 import { contact } from '@/components/website/content';
 import '@/components/website/service-entry.css';
@@ -23,13 +23,13 @@ export default function ServicesPage() {
   const shown = publicServices.filter(service => (group === 'All services' || group === service.group) && `${service.title} ${service.detail} ${servicePresentation[service.category].title}`.toLowerCase().includes(query.trim().toLowerCase()));
   return <div className="rb-public-page rb-sx-page rb-sx-catalog">
     <Seo title="Which Business Registration Do I Need in Bengaluru? | RegisterBox" description="Choose a business registration or compliance service by your activity, location and existing records. Compare package scope, documents, government-fee inclusions and practical next steps." path="/services" schema={[{ '@type': 'ItemList', itemListElement: publicServices.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: `${siteUrl}/services/${item.slug}` })) }]}/>
-    <header className="rb-public-header rb-container"><WebBrand/><a href={contact.telephoneHref}>Call our team ↗</a></header>
+    <DirectoryHeader/>
     <main className="rb-container rb-sx-main">
       <section className="rb-sx-catalog-intro rb-sa-intro" aria-labelledby="services-question"><div className="rb-sx-kicker">BENGALURU BUSINESS SUPPORT</div><h1 id="services-question">Which registration does my business need in Bengaluru?</h1><p>Choose the registration or compliance support your business needs. See the fee, check the scope and start your application—or speak to our Bengaluru team.</p><div className="rb-sx-catalog-intro-actions"><a className="rb-button" href="#service-catalog">Find my service & price <span aria-hidden="true">↓</span></a><a href={contact.telephoneHref}>Call our team ↗</a></div><div className="rb-sx-catalog-count"><span className="rb-sx-count-dot"/> New Thippasandra & Marathahalli</div></section>
       <aside className="rb-sx-catalog-help"><span aria-hidden="true">₹0</span><div><h2>Nil GST filing. Zero service fee.</h2><p>Eligible nil GSTR-1 and GSTR-3B returns stay free. Check eligibility and your filing period first.</p></div><Link className="rb-button" href={'/services/free-nil-gst-filing' as Href}>Explore free nil filing ↗</Link></aside>
       <section id="service-catalog" aria-label="Find a service">
         <div className="rb-sx-catalog-tools"><div className="rb-sx-catalog-filters" role="group" aria-label="Service category">{groups.map(item => <button type="button" key={item} aria-pressed={group === item} onClick={() => setGroup(item)}>{item}</button>)}</div><label className="rb-sx-catalog-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try GST, FSSAI or company" aria-label="Search services"/></label></div>
-        <p className="rb-sx-result-count" role="status">{shown.length} {shown.length === 1 ? 'service' : 'services'}{query.trim() ? ` matching “${query.trim()}”` : ' to help you move forward'}</p>
+        <p className="rb-sx-result-count" role="status">{shown.length} {shown.length === 1 ? 'featured service' : 'featured services'}{query.trim() ? ` matching “${query.trim()}”` : ' to help you move forward'}</p>
         <div className="rb-sx-catalog-grid">{shown.map(service => {
           const ui = servicePresentation[service.category];
           const packages = servicePackagesForCategory(service.category);
@@ -42,8 +42,9 @@ export default function ServicesPage() {
             <div className="rb-sx-catalog-card-body"><h2><Link href={`/services/${service.slug}` as Href} asChild><a>{ui.title}</a></Link></h2><div className="rb-sx-catalog-card-fee"><small>{pricing && !/quotation|quote/.test(pricing) ? service.category === 'food' ? 'Eligible Basic package' : 'Assistance fee' : 'For your business'}</small><b className={!pricing || /quotation|quote/.test(pricing) ? 'rb-sx-catalog-quote' : undefined}>{pricing && !/quotation|quote/.test(pricing) ? pricing : 'Get a clear quote'}</b>{packages.length > 0 && <small>{service.category === 'food' ? 'First annual government fee included · No GST added · State/Central quoted separately' : 'No GST added · Government fees separate where applicable'}</small>}</div><div className="rb-entry-actions"><Link href={startHref} asChild><a className="rb-entry-start" aria-label={`Start: ${ui.title}`}>{registration ? 'Start application' : packages.length ? packages.length > 1 ? 'Compare packages' : 'Choose package' : service.category === 'gst_nil' ? 'Check nil eligibility' : service.category === 'gst' ? 'Open GST workspace' : 'Start application'} <span aria-hidden="true">↗</span></a></Link></div><p>{ui.audience}</p><div className="rb-sx-catalog-card-foot"><Link className="rb-entry-details" href={`/services/${service.slug}` as Href}>View details →</Link><a href={contact.telephoneHref} aria-label={`Call RegisterBox about ${ui.title}`}>Call our team ↗</a></div></div>
           </article>;
         })}</div>
-        {!shown.length && <div className="rb-sx-no-results"><h2>No match yet.</h2><p>Try a different service name or ask our team.</p><button type="button" onClick={() => { setQuery(''); setGroup('All services'); }}>Show all services</button></div>}
+        {!shown.length && !findServices(query).length && <div className="rb-sx-no-results"><h2>No match yet.</h2><p>Try a different service name or ask our team.</p><button type="button" onClick={() => { setQuery(''); setGroup('All services'); }}>Show all services</button></div>}
       </section>
+      <DirectoryList query={query}/>
       <section className="rb-sa-answers" aria-labelledby="services-answers-title">
         <header><p className="rb-sx-kicker">BEFORE YOU CHOOSE</p><h2 id="services-answers-title">What should I check before paying for a service?</h2><p>Match the work to your business first. Then compare the documents, deliverables and total price.</p></header>
         <div className="rb-sa-answer-grid">
@@ -58,6 +59,6 @@ export default function ServicesPage() {
       </section>
       <aside className="rb-sx-catalog-help"><span aria-hidden="true">✦</span><div><h2>Not sure what you need?</h2><p>Just tell us what your business does. We’ll discuss your options.</p></div><a className="rb-button" href={`${contact.whatsapp}?text=${encodeURIComponent('Hi RegisterBox, I need help choosing a service for my Bengaluru business. My business does: ')}`} target="_blank" rel="noopener noreferrer">Help me choose ↗</a></aside>
     </main>
-    <SiteFooter/>
+    <SocialProof/><SiteFooter/>
   </div>;
 }

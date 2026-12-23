@@ -456,3 +456,6 @@ verify_jwt = false
 [functions.paid-support]
 # Cron secret for dispatch, Meta HMAC for incoming WhatsApp messages.
 verify_jwt = false
+
+[functions.service-search]
+verify_jwt = true

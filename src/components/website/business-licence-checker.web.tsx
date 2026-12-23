@@ -1,3 +1,4 @@
+import { ServiceFinder, SocialProof } from './directory.web';
 import { Link, type Href } from 'expo-router';
 import { useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { evaluateBusinessLicences, REVIEWED_ON, RULE_VERSION, SOURCES, STATES, type Answers, type LicenceResult, type Locale, type Localized } from '@/lib/business-licence-checker';
@@ -162,7 +163,7 @@ export default function BusinessLicenceChecker({ initialLocale = 'en' }: { initi
   return <div className="rb-public-page blc-page" lang={locale === 'en' ? 'en-IN' : `${locale}-IN`}>
     <Seo title={title} description={description} path={path} schema={schema} language={`${initialLocale}-IN`} alternates={[{ language: 'en-IN', path: basePath }, { language: 'hi-IN', path: `${basePath}/hi` }, { language: 'kn-IN', path: `${basePath}/kn` }, { language: 'x-default', path: basePath }]}/>
     <a className="rb-skip" href="#licence-checker">{t(misc.skip)}</a>
-    <header className="blc-header rb-container"><WebBrand/><nav aria-label={t(misc.tools)}><Link href="/services" target="_blank" rel="noopener noreferrer">{t(SERVICE_COPY.ourServices)} <span aria-hidden="true">↗</span></Link><Link href={'/tools' as Href}>{t(misc.tools)} <span aria-hidden="true">↗</span></Link></nav></header>
+    <header className="blc-header rb-container"><WebBrand/><nav aria-label={t(misc.tools)}><Link href="/services" target="_blank" rel="noopener noreferrer">{t(SERVICE_COPY.ourServices)} <span aria-hidden="true">↗</span></Link><Link href={'/tools' as Href}>{t(misc.tools)} <span aria-hidden="true">↗</span></Link></nav></header><div className="rb-finder-row" lang="en"><ServiceFinder/></div>
     <main className="rb-container blc-main">
       <nav className="blc-breadcrumb" aria-label={t(misc.breadcrumbLabel)}><Link href="/">RegisterBox</Link><span aria-hidden="true">/</span><Link href={'/tools' as Href}>{t(misc.tools)}</Link><span aria-hidden="true">/</span><span aria-current="page">{t(misc.breadcrumb)}</span></nav>
       <section className="blc-hero" aria-labelledby="blc-title"><div><span className="blc-eyebrow"><span aria-hidden="true"/> {t(c.heroEyebrow)}</span><h1 id="blc-title">{t(c.heroTitle)} <em>{t(c.heroAccent)}</em></h1><p>{t(c.heroDescription)}</p><div className="blc-promises"><span>✓ {t(c.free)}</span><span>✓ {t(c.noLogin)}</span><span>✓ {t(c.private)}</span></div></div><div className="blc-hero-art" aria-hidden="true"><div className="blc-art-dots"/><div className="blc-paper"><span className="blc-paper-brand">Register<span>Box</span></span><span className="blc-paper-line"/><div><span>✓</span> GST</div><div><span>✓</span> FSSAI</div><div><span>✓</span> Udyam</div><span className="blc-paper-line short"/><div className="blc-art-stamp">IN<span>28 + 8</span></div></div><span className="blc-art-bubble">✓</span></div></section>
@@ -211,6 +212,6 @@ export default function BusinessLicenceChecker({ initialLocale = 'en' }: { initi
       <section className="blc-trust" aria-labelledby="blc-source-title"><div><h2 id="blc-source-title">{t(LICENCE_GUIDE.sourceTitle)}</h2><p>{t(LICENCE_GUIDE.sourceIntro)}</p><a href="https://www.nsws.gov.in/portal/investor-decision" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{t(misc.viewSource)} ↗</a><p className="blc-review-date">{t(c.reviewed)}: <time dateTime={REVIEWED_ON}>{date}</time> · {RULE_VERSION}</p><details className="blc-source-register"><summary>{t(c.officialSource)} <span aria-hidden="true">+</span></summary><ul>{Object.values(SOURCES).map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{source.title} ↗</a></li>)}</ul></details></div><div className="blc-privacy"><Mark>✓</Mark><h2>{t(LICENCE_GUIDE.privacyTitle)}</h2><p>{t(LICENCE_GUIDE.privacy)}</p></div></section>
       <nav className="blc-read-languages" aria-label={t(c.languageLabel)}><span>{t(LICENCE_GUIDE.languages)}</span>{(['en','hi','kn'] as const).map(language => <Link key={language} href={(language === 'en' ? basePath : `${basePath}/${language}`) as Href} asChild><a hrefLang={language} lang={language}>{languageNames[language]}</a></Link>)}</nav>
     </main>
-    <SiteFooter/>
+    <SocialProof/><SiteFooter/>
   </div>;
 }

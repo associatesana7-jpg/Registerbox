@@ -1,3 +1,4 @@
+import { ServiceFinder, SocialProof } from './directory.web';
 import { Link, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { TYPING_LANGUAGES, getTypingLanguage } from '@/data/typing-languages';
@@ -404,7 +405,7 @@ export default function IndianLanguageTyping() {
   return <div className="rb-public-page rb-typing-page">
     <Seo title="Indian Language Typing — English to Kannada, Hindi & More | RegisterBox" description="Type Indian languages with an English keyboard. Free live phonetic typing in 28 language choices, with Unicode text, Word downloads and an on-screen keyboard. No login." path={toolPath} schema={schema}/>
     <a href="#typing-source" className="rb-skip">Skip to typing editor</a>
-    <header className="rb-typing-header rb-container"><WebBrand/><nav aria-label="Free tools navigation"><Link href={'/tools' as Href}>All free tools</Link><Link href={'/tools/pdf-converter' as Href}>PDF converter <span aria-hidden="true">↗</span></Link></nav></header>
+    <header className="rb-typing-header rb-container"><WebBrand/><nav aria-label="Free tools navigation"><Link href={'/tools' as Href}>All free tools</Link><Link href={'/tools/pdf-converter' as Href}>PDF converter <span aria-hidden="true">↗</span></Link></nav></header><div className="rb-finder-row" lang="en"><ServiceFinder/></div>
     <main>
       <section className="rb-typing-hero rb-container">
         <p className="rb-typing-kicker"><span aria-hidden="true">ಅ</span> YOUR KEYBOARD. MORE POSSIBILITIES.</p>
@@ -474,6 +475,6 @@ export default function IndianLanguageTyping() {
         <h2>A few useful answers.</h2><div className="rb-typing-faq">{answers.map(item => <details key={item.question}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div>
         <p className="rb-typing-inline-note">Word suggestions use the open-source <a href="https://github.com/AI4Bharat/IndicXlit" target="_blank" rel="noopener noreferrer">AI4Bharat IndicXlit model</a>. Basic mapping and character keyboards use <a href="https://github.com/indic-transliteration/sanscript.js" target="_blank" rel="noopener noreferrer">Sanscript library</a>. Review important documents with a fluent reader. Need to change file formats? <Link href={'/tools/pdf-converter' as Href}>Open our free PDF converter →</Link></p>
       </section>
-    </main><SiteFooter/>
+    </main><SocialProof/><SiteFooter/>
   </div>;
 }

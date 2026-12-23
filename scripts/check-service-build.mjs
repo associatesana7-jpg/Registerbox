@@ -84,7 +84,7 @@ const faq = graph.filter(node => node['@type'] === 'FAQPage');
 assert.equal(faq.length, 1, 'FSSAI: FAQ metadata');
 assert(faq[0].mainEntity.length >= 10, 'FSSAI: practical questions available before JavaScript');
 const visibleFaqs = [...food.matchAll(/<article\b[^>]*aria-labelledby="food-answer-\d+"[^>]*>([\s\S]*?)<\/article>/g)].map(match => cleanText(match[1]));
-assert.doesNotMatch(food, /<details\b/, 'FSSAI: answers must not require an expand action');
+assert.doesNotMatch(food, /<details\b(?! class="rb-review-full">)/, 'FSSAI: answers must not require an expand action');
 for (const question of faq[0].mainEntity) {
   assert.equal(question['@type'], 'Question');
   assert.equal(question.acceptedAnswer?.['@type'], 'Answer');

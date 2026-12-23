@@ -47,7 +47,7 @@ export function AdminWebsiteLeads({ staff, query, refreshKey }: { staff: Control
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return leads;
-    return leads.filter(lead => [lead.fullName, lead.phone, lead.serviceLabel, lead.sourcePath, lead.status].join(' ').toLowerCase().includes(needle));
+    return leads.filter(lead => [lead.fullName, lead.message, lead.email, lead.businessName, lead.packageName, lead.phone, lead.serviceLabel, lead.sourcePath, lead.status].join(' ').toLowerCase().includes(needle));
   }, [leads, query]);
 
   const counts = useMemo(() => ({
@@ -79,7 +79,11 @@ export function AdminWebsiteLeads({ staff, query, refreshKey }: { staff: Control
 
     {loading ? <View style={styles.loading}><ActivityIndicator color="#0865F7"/><Text style={styles.loadingText}>Loading secure enquiries…</Text></View> : !visible.length ? <View style={styles.empty}><Text style={styles.emptyIcon}>✓</Text><Text style={styles.emptyTitle}>{query ? 'No matching enquiries' : 'The queue is clear'}</Text><Text style={styles.emptyText}>{query ? 'Try a name, phone number or service.' : 'New callback requests will appear here automatically.'}</Text></View> : <View style={styles.grid}>{visible.map(lead => <View key={lead.id} style={[styles.card, lead.status === 'new' && styles.cardNew]}>
       <View style={styles.cardTop}><View style={styles.avatar}><Text style={styles.avatarText}>{lead.fullName.slice(0, 1).toUpperCase()}</Text></View><View style={styles.identity}><Text style={styles.name}>{lead.fullName}</Text><Text style={styles.time}>{dateLabel(lead.createdAt)} · {lead.locale.toUpperCase()}</Text></View><View style={[styles.status, lead.status === 'new' ? styles.status_new : lead.status === 'contacted' || lead.status === 'qualified' ? styles.status_contacted : styles.status_closed]}><Text style={styles.statusText}>{lead.status.toUpperCase()}</Text></View></View>
-      <View style={styles.service}><Text style={styles.serviceLabel}>NEEDS HELP WITH</Text><Text style={styles.serviceValue}>{lead.serviceLabel}</Text></View>
+      <View style={styles.service}><Text style={styles.serviceLabel}>NEEDS HELP WITH</Text><Text style={styles.serviceValue}>{lead.packageName || lead.serviceLabel}</Text>
+        {!!lead.message && <Text selectable style={styles.serviceValue}>{lead.message}</Text>}
+        {!!lead.businessName && <Text selectable style={styles.serviceValue}>{lead.businessName}</Text>}
+        {!!lead.email && <Text selectable style={styles.serviceValue}>{lead.email}</Text>}
+      </View>
       <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(`tel:+91${cleanPhone(lead.phone)}`)} style={({ pressed }) => [styles.call, pressed && styles.pressed]}><View><Text style={styles.callLabel}>CALL NOW</Text><Text selectable style={styles.phone}>+91 {lead.phone}</Text></View><Text style={styles.callArrow}>↗</Text></Pressable>
       <View style={styles.source}><Text style={styles.sourceLabel}>Came from</Text><Text numberOfLines={1} style={styles.sourcePath}>{lead.sourcePath}</Text></View>
       <View style={styles.actions}><Text style={styles.actionsLabel}>OUTCOME</Text><View style={styles.actionRow}>{(['new', 'contacted', 'qualified', 'closed'] as WebsiteLeadStatus[]).map(status => <Pressable key={status} disabled={!canUpdate || updating === lead.id} onPress={() => void changeStatus(lead, status)} style={[styles.action, lead.status === status && styles.actionActive]}><Text style={[styles.actionText, lead.status === status && styles.actionTextActive]}>{status === 'new' ? 'To call' : status === 'contacted' ? 'Contacted' : status === 'qualified' ? 'Qualified' : 'Close'}</Text></Pressable>)}{updating === lead.id && <ActivityIndicator size="small" color="#0865F7"/>}</View></View>

@@ -1,3 +1,4 @@
+import { ServiceFinder, SocialProof } from './directory.web';
 import { BlogPriceSummary } from './blog-offers.web';
 import { Link, type Href } from 'expo-router';
 import { WebBrand } from './brand.web';
@@ -10,10 +11,10 @@ export function blogCategoryLabel(category: BlogArticle['category'], locale: Blo
   return blogUi(locale, keys[category]);
 }
 export function BlogHeader({ locale = 'en', slug }: { locale?: BlogLocale; slug?: string }) {
-  return <><a className="rb-skip" href="#blog-main">{blogUi(locale, 'skip')}</a><header className="rbg-header"><WebBrand/><div className="rbg-header-right"><nav aria-label={blogUi(locale, 'guidesNavigation')}><Link href={blogPath(locale) as Href}>{blogUi(locale, 'guides')}</Link><Link href="/services">{blogUi(locale, 'services')}</Link><Link href="/contact">{blogUi(locale, 'contact')}</Link></nav><BlogLanguageSwitch locale={locale} slug={slug}/></div></header></>;
+  return <><a className="rb-skip" href="#blog-main">{blogUi(locale, 'skip')}</a><header className="rbg-header"><WebBrand/><div className="rbg-header-right"><nav aria-label={blogUi(locale, 'guidesNavigation')}><Link href={blogPath(locale) as Href}>{blogUi(locale, 'guides')}</Link><Link href="/services">{blogUi(locale, 'services')}</Link><Link href="/contact">{blogUi(locale, 'contact')}</Link></nav><BlogLanguageSwitch locale={locale} slug={slug}/></div></header><div className="rb-finder-row" lang="en"><ServiceFinder/></div></>;
 }
 export function BlogFooter({ locale = 'en' }: { locale?: BlogLocale }) {
-  return <div data-guide-language={locale}><SiteFooter/></div>;
+  return <div data-guide-language={locale}><SocialProof/><SiteFooter/></div>;
 }
 export function BlogCard({ article, featured = false, locale = 'en' }: { article: BlogArticle; featured?: boolean; locale?: BlogLocale }) {
   const path = blogPath(locale, article.slug) as Href;

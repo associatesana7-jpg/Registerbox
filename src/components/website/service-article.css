@@ -1,0 +1,19 @@
+.rb-explainer-art{margin:0;align-self:center;min-width:0}
+.rb-explainer-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
+.rb-explainer-art figcaption{font-size:13px;line-height:1.6;color:#526581;margin-top:10px}
+.rb-case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5%;align-items:center;border-bottom:1px solid #dfe7f0;padding:44px 0}
+.rb-case h2,.rb-guide .rb-case h2{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em;line-height:1.17;margin:0 0 18px}
+.rb-case h3,.rb-guide .rb-reading h3{font-size:20px;margin:22px 0 8px;line-height:1.35}
+.rb-case p,.rb-guide .rb-reading p,.rb-guide .rb-answer-detail .rb-reading li{font-size:17px;color:#3e5472;line-height:1.75;margin:10px 0}
+.rb-case a,.rb-guide .rb-reading a{color:#1454c2;font-weight:600;display:inline-block;padding:10px 0}
+.rb-guide .rb-reading{max-width:78ch}
+.rb-guide .rb-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.rb-guide .rb-guide-summary img{flex:none}
+.rb-guide .rb-food-actions{align-items:center}
+.rb-guide .rb-food-hero .rb-ask{min-width:0}
+.rb-guide .rb-food-process p,.rb-guide .rb-food-two-cards article p,.rb-guide .rb-public-answers p{font-size:16px;line-height:1.7}
+.rb-guide .rb-answer-detail .rb-reading li{padding-left:5px}
+.rb-guide .rb-reading ul{padding-left:20px}
+@media(max-width:760px){.rb-case,.rb-guide .rb-columns{grid-template-columns:1fr;gap:20px}.rb-case{padding:28px 0}.rb-case p,.rb-guide .rb-reading p{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.rb-directory button,.rb-flyout a,.rb-ask button{transition:background-color .2s,color .2s}.rb-ask button:hover{background:#144ab5}}
+@media(prefers-reduced-motion:reduce){.rb-public-page.rb-guide{scroll-behavior:auto}}

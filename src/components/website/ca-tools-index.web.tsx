@@ -1,3 +1,4 @@
+import { ServiceFinder, SocialProof } from './directory.web';
 import { Link, type Href } from 'expo-router';
 import { CA_TOOL_GROUPS, CA_TOOLS } from '@/lib/ca-tool-catalog';
 import { WebBrand } from './brand.web';
@@ -25,7 +26,7 @@ export default function CaToolsIndex() {
   return <div className="rb-public-page tax-page ca-index" lang="en-IN">
     <Seo title="Free CA Tools India | Tax, GST & Excel Tools | RegisterBox" description={description} path={path} schema={schema}/>
     <a className="rb-skip" href="#ca-catalog">Skip to CA tools</a>
-    <header className="rb-container tax-header"><WebBrand/><nav aria-label="Website"><Link href={'/tools' as Href}>All free tools ↗</Link><Link href="/services">Our services ↗</Link></nav></header>
+    <header className="rb-container tax-header"><WebBrand/><nav aria-label="Website"><Link href={'/tools' as Href}>All free tools ↗</Link><Link href="/services">Our services ↗</Link></nav></header><div className="rb-finder-row" lang="en"><ServiceFinder/></div>
     <main className="rb-container tax-main">
       <nav className="tax-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href={'/tools' as Href}>Free tools</Link><span>/</span><span aria-current="page">CA tools</span></nav>
       <section className="tax-hero ca-hero"><div><span className="tax-eyebrow">FOR CHARTERED ACCOUNTANTS · ACCOUNTANTS · BUSINESSES IN INDIA</span><h1>Free CA tools.<br/><span>Tax, GST & accounting.</span></h1><p>Calculate tax, check GST treatment, reconcile purchases and prepare reviewable Excel data. Choose a tool below. Each one explains the facts it needs, the calculation and the cases it covers.</p><div className="tax-promises"><span>✓ {CA_TOOLS.length} free tools</span><span>✓ No account needed</span><span>✓ Processed on your device</span></div></div><aside><span className="tax-hero-glyph" aria-hidden="true">≡</span><span>Clear workings.<br/>Official sources.</span><small>Rules & scope reviewed<br/><time dateTime="2026-10-28">28 October 2026</time></small></aside></section>
@@ -34,6 +35,6 @@ export default function CaToolsIndex() {
       <section className="tax-answer"><span className="tax-eyebrow">PRACTICAL TOOLS, EXPLAINED</span><h2>Free accounting tools for Indian businesses and CA firms</h2><p>Start with the relevant period and the source records. Tax tools show their assumptions and workings; document tools show extracted data for checking. Each page includes examples, exclusions and source links so you can assess the result before using it in client work.</p><p>For everyday calculations, also use the <Link href={'/tools/gst-calculator' as Href}>GST calculator</Link>, <Link href={'/tools/gst-invoice-generator' as Href}>GST invoice generator</Link>, <Link href={'/tools/tds-calculator' as Href}>TDS calculator</Link>, <Link href={'/tools/gstin-validator' as Href}>GSTIN validator</Link> and <Link href={'/tools/gst-late-fee-calculator' as Href}>GST late-fee calculator</Link>.</p></section>
       <section className="tax-faq"><h2>Using the CA tools</h2>{faqs.map(faq => <details key={faq.question}><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</section>
       <section className="tax-scope"><div><h2>Your client data stays in this page.</h2><p>The tools do not upload the files or amounts you enter to a conversion or calculation API. Keep original documents and independently review extraction, classification and statutory conditions. Reloading clears the tool inputs.</p></div><aside><h3>Need help with GST or compliance?</h3><p>Choose a RegisterBox service when you want help with the next step. Using a tool is free.</p><Link href="/services">Explore our services ↗</Link></aside></section>
-    </main><SiteFooter/>
+    </main><SocialProof/><SiteFooter/>
   </div>;
 }

@@ -70,7 +70,7 @@
     "lint": "expo lint",
     "blog:translate": "node scripts/translate-blog.mjs",
     "blog:discover": "node scripts/build-blog-discovery.mjs",
-    "build:web": "node scripts/prepare-pdf-assets.mjs && node scripts/prepare-image-assets.mjs && node scripts/prepare-typing-assets.mjs && node scripts/prepare-ca-ocr-assets.mjs && node scripts/prepare-blog-build.mjs && node scripts/build-pdf-discovery.mjs && node scripts/build-image-discovery.mjs && expo export --platform web",
+    "build:web": "node scripts/prepare-pdf-assets.mjs && node scripts/prepare-image-assets.mjs && node scripts/prepare-typing-assets.mjs && node scripts/prepare-ca-ocr-assets.mjs && node scripts/prepare-blog-build.mjs && node scripts/build-pdf-discovery.mjs && node scripts/build-image-discovery.mjs && node scripts/build-service-directory.mjs && expo export --platform web",
     "tally:connector": "node scripts/tally-connector.mjs",
     "test:tally": "node --test scripts/test-tally.mjs scripts/test-tally-desktop.mjs",
     "build:tally:windows": "node scripts/build-tally-windows.mjs",

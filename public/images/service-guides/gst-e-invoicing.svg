@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 308" font-family="Arial,sans-serif" fill="#11294b">
+  <title>GST e-invoicing checklist</title>
+  <rect width="600" height="308" rx="24" fill="#f0f5ff"/>
+  <circle cx="488" cy="158" r="98" fill="#deebff"/>
+  <g transform="rotate(10 490 148)">
+    <rect x="426" y="73" width="136" height="170" rx="14" fill="#06765f"/>
+    <rect x="436" y="83" width="116" height="150" rx="8" fill="white"/>
+    <rect x="465" y="64" width="58" height="30" rx="8" fill="#ffb831"/>
+    <path d="M458 122h72m-72 23h53m-53 23h67" stroke="#b5cefa" stroke-width="7" stroke-linecap="round"/>
+    <path d="M487 199l12 12 26-27" stroke="#06765f" stroke-width="7" fill="none"/>
+  </g>
+  <text x="40" y="48" font-size="16" font-weight="700" fill="#06765f">REGISTERBOX  /  CHECKLIST</text>
+  <g transform="translate(40 104)">
+    <circle cx="12" cy="0" r="14" fill="#06765f"/><path d="M6 0l4 4 8-9" fill="none" stroke="white" stroke-width="3"/>
+    <text x="45" y="7" font-size="22">Turnover</text></g>
+<g transform="translate(40 166)">
+    <circle cx="12" cy="0" r="14" fill="#06765f"/><path d="M6 0l4 4 8-9" fill="none" stroke="white" stroke-width="3"/>
+    <text x="45" y="7" font-size="22">Document types</text></g>
+<g transform="translate(40 228)">
+    <circle cx="12" cy="0" r="14" fill="#06765f"/><path d="M6 0l4 4 8-9" fill="none" stroke="white" stroke-width="3"/>
+    <text x="45" y="7" font-size="22">ERP setup</text></g>
+  <text x="40" y="284" font-size="17" font-weight="700">GST e-invoicing</text>
+</svg>

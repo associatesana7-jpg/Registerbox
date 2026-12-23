@@ -26,7 +26,7 @@ export function BranchDetails() {
 }
 
 export function CustomerFeedback() {
-  return <section className="rb-feedback-panel" id="customer-feedback">
+  return <section className="rb-feedback-panel" id="share-feedback">
     <div className="rb-eyebrow">REAL EXPERIENCES. HONEST FEEDBACK.</div>
     <h2>Read real customer experiences</h2>
     <p><a href={contact.googleProfile} target="_blank" rel="noopener noreferrer">View RegisterBox and its customer reviews on Google ↗</a></p>

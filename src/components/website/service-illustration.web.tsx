@@ -1,0 +1,52 @@
+import './service-article.css';
+
+const descriptions = {
+  solo:'A small business owner checking business records at her desk',
+  ngo:'Volunteers checking project expenses against donated school supplies',
+  digital:'A business owner reviewing a digital signature on a laptop',
+  formation:'Founders comparing an ownership chart with the people behind a company',
+  accounts:'An accountant matching invoices to ledger entries before filing',
+  standards:'A manufacturer checking a product sample against a quality checklist',
+  rights:'A designer comparing packaging symbols and sketches for a brand',
+  agreements:'Two business owners reviewing clauses together before signing',
+  trade:'An entrepreneur mapping overseas markets, shipping and business locations',
+  food:'A Bengaluru kitchen operator checking ingredients and food preparation areas',
+  environment:'An engineer reviewing water quality and treatment systems at a factory',
+};
+
+export function ServiceIllustration({image,caption}:{image:keyof typeof descriptions;caption:string}){
+  return <figure className="rb-explainer-art">
+    <img src={'/images/service-editorial/'+image+'.webp'} alt={descriptions[image]} width="1000" height="667" loading="lazy" decoding="async"/>
+    <figcaption>{caption}</figcaption>
+  </figure>;
+}
+
+const situations:Record<string,[keyof typeof descriptions,string,string,string]> = {
+  gst_registration:['accounts','Why does my first invoice matter?','Registration gives the business a GST identity for its state. Before your first taxable invoice, establish which legal person supplies the goods or services, where the supply is made from and whether registration applies. These facts also affect which invoices and returns you will need to manage.','Take a freelance designer who works from a rented flat. An invoice may show a studio name while the lease shows the individual’s name. Explain that connection and check the right to use the address. RegisterBox can help review the proposed application before you authorise it.'],
+  gst:['accounts','What does a GST return tell the tax department?','A return reports information for a specific registration and period. Your sales records, purchase evidence and tax ledgers help explain the figures. Comparing them before filing can uncover a credit note, missing invoice or wrong reporting period.','A shop receives one net payout from a marketplace for dozens of orders. Match the gross sales to refunds, deductions and fees before treating the deposit as sales. RegisterBox can help organise records for the agreed filing periods.'],
+  gst_nil:['accounts','How can a quiet month still need a regular return?','A nil return tells the authority there is no reportable activity for the selected form and period. A bank account with no deposits is only one piece of evidence. A credit note, purchase, adjustment or previous liability can change the answer.','Imagine you closed your shop for renovations. There were no customer sales, but a supplier invoice arrived and an earlier sale was reversed. Check both items against the relevant return requirements. RegisterBox lets you review the period and eligibility before authorising an eligible nil filing at ₹0.'],
+  food:['food','What does the licence actually cover?','The food business operator is responsible for the activities at the premises. The same brand can run a kitchen, a retail counter and a storage facility. Write down where food is prepared, packaged, stored and sold before choosing an activity in FoSCoS.','A home baker who starts producing packaged snacks for other shops should review the new activity before relying on an earlier registration. RegisterBox can help compare the Bengaluru premises and food activity with the relevant route before quoting.'],
+  company:['formation','Who owns a private limited company?','Shareholders own shares and directors oversee the company. The same people may hold both roles. A company has its own legal identity and continuing reporting responsibilities.','Two friends starting a studio can contribute different amounts even if they work equal hours. Agree the ownership split and who signs on behalf of the company. RegisterBox can help prepare the incorporation information around that decision.'],
+  llp:['formation','What does an LLP agreement do?','A limited liability partnership combines a separate legal identity with an agreement between partners. The agreement explains how partners contribute, make decisions and share profits.','One consultant brings equipment while another brings existing projects. Agree how contributions are valued and how either partner can leave. Ask RegisterBox which agreement and incorporation steps the package covers.'],
+  retail:['agreements','What is an establishment?','A shop or establishment is a workplace where business activity takes place. The applicable state process looks at the actual operation and employment details. A municipal trade licence or food permission addresses a different issue.','A shop owner moving from a home office to a staffed outlet should check the new address and team size. RegisterBox can help review the establishment details and identify which local questions remain.'],
+  udyam:['solo','What does an Udyam record tell a buyer?','Udyam identifies a registered micro, small or medium enterprise. A buyer may request the record when adding you as a supplier. Keep the legal identity, business activity and current enterprise details consistent with your other business records.','A workshop might make components and repair machines. List both activities before choosing the relevant industry descriptions. RegisterBox offers free preparation help. The business owner should verify the official submission personally and keep the registration number for future updates.'],
+  trademark:['rights','What exactly are you protecting?','A trademark identifies the commercial source of goods or services. The name on a pack, the symbol next to it and the goods sold under it are separate parts of the filing decision.','A bakery selling packaged biscuits might later open a café. Describe both activities when discussing classes. RegisterBox can help prepare the applicant and mark information and explain which filing is included in your package.'],
+  mca:['formation','What do annual company filings explain?','The register needs a record of the company’s finances and organisational details. Annual reporting and filings triggered by particular changes have different purposes.','If a director left during the year, check whether the event was recorded before relying on the annual return. RegisterBox can help organise the calendar and clarify which filings are included.'],
+  income_tax:['accounts','Why check income beyond Form 16?','An income tax return brings together relevant income, eligible deductions and taxes already paid. An employer’s certificate describes payroll and may omit income earned elsewhere.','Someone who changed jobs and sold investments should check both employment records alongside broker statements. RegisterBox can help organise the information and review the agreed return scope.'],
+  dsc:['digital','Who is responsible for a digital signature?','A digital signature certificate links a verified identity to an electronic signing credential. The person signing must understand and control what is authorised.','A director signing company documents should confirm the correct role and portal compatibility. RegisterBox can assist with preparation. Keep the signing credential and PIN under your own control.'],
+  proprietorship:['solo','How is a sole proprietorship identified?','The owner operates personally under a chosen trade name. Different records may establish tax registration, a business address or enterprise status. Each serves its own purpose.','A designer may need evidence for onboarding with a client. Ask the client which document they accept. RegisterBox can help compare the request with available registration options.'],
+  online:['trade','What changes when I sell through a marketplace?','The platform connects you to buyers, but you still need to identify the seller of record, inventory locations and who issues invoices. Returns and deductions affect how sales reconcile with payments.','Map one order from listing to dispatch, payment and refund. RegisterBox can help check the proposed registration route using those facts.'],
+  manufacturing:['standards','What should I check before production starts?','Manufacturing permissions depend on the site, process, workforce and product. Forming an entity is only one part of the preparation.','A unit assembling electrical items needs to distinguish site permissions from product testing. RegisterBox can help organise the activity description and identify points for specialist review.'],
+  branch:['trade','Does a new outlet need new records?','A branch is another operating location. An existing legal entity may continue to own it, while tax and local permissions depend on where and how the new site operates.','Compare a second warehouse in the same state with one across a state border. Ask RegisterBox to review the addresses, existing registrations and intended stock movements.'],
+  existing:['accounts','What can a compliance review uncover?','A review compares registrations and filings with what the business actually does today. It can uncover an old address, an unrecorded change or a missing acknowledgement.','Start with the latest accepted filing for each registration and list events since then. RegisterBox can help turn those records into a list of items to check.'],
+  new:['formation','Which business decision comes first?','Decide who owns the business, who signs contracts and how the business will be funded. The choice of legal structure affects responsibility, records and future ownership changes.','A solo consultant expecting a co-founder soon should compare the cost of starting alone with the work involved in changing later. RegisterBox can help compare the available setup routes.'],
+};
+
+export function ServiceExample({category}:{category:string}){
+  const [image,heading,meaning,example]=situations[category];
+  return <section className="rb-case" aria-label="Service explained">
+    <div><h2>{heading}</h2><p>{meaning}</p><h3>How does this work in practice?</h3><p>{example}</p>
+    <a href="#request-call">Ask RegisterBox about your situation →</a></div>
+    <ServiceIllustration image={image} caption={descriptions[image]}/>
+  </section>;
+}

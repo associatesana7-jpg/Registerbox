@@ -1,3 +1,4 @@
+import { ServiceFinder, SocialProof } from './directory.web';
 import { Link, type Href } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { WebBrand } from "./brand.web";
@@ -148,7 +149,9 @@ export function ToolsShell({
           </>}
         </header>
         <main id="tool-main" className="tk-main">
+          {!workspace && !toolbar && <div className="rb-finder-row"><ServiceFinder/></div>}
           {children}
+          {!workspace && !toolbar && <SocialProof/>}
         </main>
         <footer className="tk-footer">
           RegisterBox tools · Free to use{" "}
