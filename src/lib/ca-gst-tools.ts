@@ -68,7 +68,9 @@ export function calculateEWay(input:EWayInput){
   if(!/^(?:[1-9]\d{0,3})$/.test(input.distance)||Number(input.distance)>4000)throw new Error('Enter the approximate journey distance as a whole number from 1 to 4,000 km. Use the distance accepted on the e-way bill; this tool does not measure a road route or validate PIN-to-PIN distance tolerances.');
   if(!['regular','odc','ship'].includes(input.kind))throw new Error('Choose the cargo / transport category.');
   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(input.startedAt))throw new Error('Choose the date and time when e-way-bill validity starts, in Indian Standard Time.');
-  const day=input.startedAt.slice(0,10);supportedDate(day,'2021-01-01','Validity-start date');
+  const day=input.startedAt.slice(0,10);
+  const todayIst = new Date(Date.now() + 330 * 60000).toISOString().slice(0,10);
+  if(day < '2021-01-01' || day > todayIst) throw new Error('Choose a start date from 1 January 2021 through today in India. Check current rules on the portal.');
   const hours=Number(input.startedAt.slice(11,13)),minutes=Number(input.startedAt.slice(14,16));
   if(hours>23||minutes>59)throw new Error('Enter a valid Indian Standard Time.');
   const km=Number(input.distance),perDay=input.kind==='regular'?200:20,days=Math.ceil(km/perDay),[y,m,d]=dateParts(day,'Validity-start date');

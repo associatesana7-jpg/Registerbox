@@ -165,7 +165,7 @@ export const payrollFoodGuides: BlogArticle[] = [
   },
   {
     slug: 'fssai-licence-cost-government-fees',
-    title: 'FSSAI licence cost in 2026: government fees and what changes the bill',
+    title: 'FSSAI licence fees: Basic, State and Central costs',
     description: 'Understand current FSSAI government fee examples, the April 2026 turnover changes, perpetual validity and how to compare a food-registration service quote.',
     category: 'Registrations',
     serviceCategory: 'food',

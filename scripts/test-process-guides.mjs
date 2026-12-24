@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
-import {readBlogArticles} from './blog-catalog.mjs';
+import {readBlogArticles,readLocalizedBlogCatalog} from './blog-catalog.mjs';
 const articles=readBlogArticles(),slugs=['gstr-3b-filing-process-online','dir-3-kyc-filing-online-process','esic-registration-online-for-employers','shop-and-establishment-registration-process'];
 const jsx=(type,props)=>({type,props});
 function load(file,extra={}){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,URL,require(name){if(name==='react/jsx-runtime')return {jsx,jsxs:jsx};if(name in extra)return extra[name];throw Error(`Unexpected dependency ${name}`);}});return exports;}
 const content=load('src/components/website/content.ts');
-const services=load('src/components/website/service-pages.ts',{'./content':content});
+const services=load('src/components/website/service-pages.ts',{'./content':content,'@/lib/service-catalog':load('supabase/functions/_shared/service-catalog.ts')});
 let session=null;
-const {BlogActions}=load('src/components/website/blog-actions.web.tsx',{'expo-router':{Link:'Link'},'@/hooks/use-app':{useApp:()=>({session})},'./content':content,'./service-pages':services});
+const {BlogActions}=load('src/components/website/blog-actions.web.tsx',{'@/data/blog/localized':readLocalizedBlogCatalog(),'expo-router':{Link:'Link'},'@/hooks/use-app':{useApp:()=>({session})},'./content':content,'./service-pages':services});
 function links(node){if(Array.isArray(node))return node.flatMap(links);if(!node||typeof node!=='object')return [];return [...(node.type==='Link'||node.type==='a'?[node.props]:[]),...[node.props?.children].flat().flatMap(links)];}
 const images=[];
 for(const slug of slugs){

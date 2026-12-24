@@ -4,9 +4,9 @@ export const shopProcessGuide: BlogArticle[] = [
   {
     slug: 'shop-and-establishment-registration-process',
     title: 'Karnataka shop & establishment registration online',
-    description: 'Apply through Karnataka e-Karmika: prepare Form A details and documents, check the assessed fee, save your receipt and track the registration certificate.',
+    description: 'Register a new shop or office in Karnataka online. Follow the e-Karmika Form A steps, prepare documents, check the fee and save your acknowledgement.',
     publishedAt: '2026-10-21',
-    modifiedAt: '2026-10-26',
+    modifiedAt: '2026-12-24',
     reviewedAt: '2026-10-26',
     howToSection: 'check-the-route',
     category: 'Registrations',

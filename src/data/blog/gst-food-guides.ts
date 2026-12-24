@@ -3,16 +3,16 @@ import type { BlogArticle } from './types';
 export const gstFoodGuides: BlogArticle[] = [
   {
     slug: 'gst-registration-documents-and-address-proof',
-    title: 'GST legal ownership document & address proof explained',
-    description: 'What does legal ownership document mean in GST registration? Check the address proof for owned, rented and consent premises, with official CBIC guidance.',
-    modifiedAt: '2026-10-26',
+    title: 'GST address proof & property identification copy',
+    description: 'What is a property identification copy in GST registration? Compare legal ownership documents and address proof for owned, rented and consent premises.',
+    modifiedAt: '2026-12-24',
     reviewedAt: '2026-10-26',
     category: 'Registrations',
     serviceCategory: 'gst_registration',
     image: 'formation',
     imageAlt: 'Illustration of two founders planning at a desk with a storefront model and Bengaluru skyline',
     intro: [
-      'A legal ownership document in GST registration is evidence of who owns the business premises. It supports the address declared in the application. If you rent or use someone else’s property, you also need the evidence for that arrangement; ownership proof and permission to occupy are not the same thing.',
+      'If asked for a property identification copy, check which premises record the officer needs. Compare the address and property number on your municipal record or property-tax receipt with the application. A legal ownership document shows who owns the business premises. It supports the address declared in the application. If you rent or use someone else’s property, you also need the evidence for that arrangement; ownership proof and permission to occupy are not the same thing.',
       'Start by deciding whether the premises are owned, rented or used with the owner’s consent. Then prepare the applicant’s PAN-linked identity, business details and signatory authority. This checklist separates those documents so you can spot missing evidence before applying.',
     ],
     sections: [
@@ -88,9 +88,9 @@ export const gstFoodGuides: BlogArticle[] = [
   },
   {
     slug: 'gstr-1-vs-gstr-3b',
-    title: 'What is GSTR-3B? Meaning and difference from GSTR-1',
+    title: 'GSTR-1 vs GSTR-3B: sales, purchases and tax payable',
     description: 'GSTR-3B explained in plain English: summary GST liability, purchase credit, reverse charge, the difference from GSTR-1 and how to check filing status.',
-    modifiedAt: '2026-10-26',
+    modifiedAt: '2026-12-24',
     reviewedAt: '2026-10-26',
     category: 'GST & records',
     serviceCategory: 'gst',

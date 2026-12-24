@@ -703,8 +703,8 @@ export const searchDemandGuides: BlogArticle[] = [
   },
   {
     "slug": "fssai-home-kitchen-cloud-kitchen",
-    "title": "Do home kitchens and home bakers need FSSAI registration?",
-    "description": "Check the current FSSAI route, 2026 turnover changes, home-bakery documents and practical next steps before selling food.",
+    "title": "FSSAI registration for home and cloud kitchens",
+    "description": "Check which FSSAI registration or licence fits your home bakery or cloud kitchen. Review turnover limits, documents and the FoSCoS application process.",
     "category": "Registrations",
     "serviceCategory": "food",
     "image": "home-food",
@@ -1214,16 +1214,17 @@ export const searchDemandGuides: BlogArticle[] = [
   },
   {
     "slug": "udyam-registration-fees-certificate-download",
-    "title": "Is Udyam registration free, and how do I download my certificate?",
-    "description": "Use the official free Udyam portal, understand optional assistance fees and follow the certificate print and verification steps.",
+    "title": "Udyam certificate download & free registration",
+    "description": "Print your Udyam certificate as a PDF, verify your MSME registration or recover a lost number. Get direct links to the free government portal.",
     "category": "Registrations",
     "serviceCategory": "udyam",
     "image": "udyam-certificate",
+    "modifiedAt": "2026-12-24",
     "imageAlt": "Craft entrepreneur checking an abstract digital document in a small basket-making workshop",
     "publishedAt": "2026-12-05",
     "reviewedAt": "2026-12-05",
     "intro": [
-      "Official Udyam registration is free on the Ministry of MSME portal. A private assistance fee is optional and should be clearly identified. You do not need to pay a government registration charge merely because a private website asks for one.",
+      "RegisterBox is an independent service. Registration is free on the Ministry of MSME portal. Complete OTP verification only on that portal.",
       "If you already have a Udyam number, start with the official print, verification or recovery facility. Downloading a certificate is not a reason to create a duplicate enterprise registration."
     ],
     "sections": [
@@ -1257,8 +1258,8 @@ export const searchDemandGuides: BlogArticle[] = [
         "id": "download",
         "heading": "How do I print or download the certificate?",
         "paragraphs": [
-          "Open the official Print Udyam Certificate page. Enter the required registration and contact details, choose the available OTP option and complete verification. Then view or print the certificate and save a copy from your browser.",
-          "Use the portal’s number-recovery route if you have forgotten the reference. If an OTP does not arrive, check the registered channel and the actual error instead of starting a new application."
+          "Open the official Print Udyam Certificate page. Enter the required registration and contact details, choose the available OTP option and complete verification. Open the certificate and choose Print. Select Save as PDF if your browser offers it, then check the saved file before closing the page.",
+          "Lost your number? Choose Forgot Udyam/UAM Number on the portal. If the OTP is missing, check which registered phone or email you selected and look in your spam folder. If a link returns to the homepage, use the Print / Verify menu there."
         ],
         "sourceIds": [
           "udyam-print"
@@ -1319,7 +1320,7 @@ export const searchDemandGuides: BlogArticle[] = [
       {
         "id": "udyam-print",
         "title": "Ministry of MSME: print your Udyam certificate",
-        "url": "https://udyamregistration.gov.in/PrintUdyamCertificate.aspx"
+        "url": "https://udyamregistration.gov.in/Udyam_Login.aspx"
       },
       {
         "id": "udyam-verify",

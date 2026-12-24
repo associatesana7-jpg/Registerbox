@@ -3,7 +3,7 @@ import type { BlogArticle } from './types';
 export const startupGuides: BlogArticle[] = [
   {
     slug: 'udyam-registration-process-online',
-    title: 'Udyam registration online: process, requirements and application support',
+    title: 'Free Udyam registration online: MSME checklist',
     description: 'Find the official Udyam registration link, current MSME limits, Aadhaar and PAN requirements, GST applicability and a practical checklist before you apply.',
     category: 'Registrations',
     serviceCategory: 'udyam',

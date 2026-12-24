@@ -416,7 +416,7 @@ export default function FreeToolsIndex() {
                   {g.name}
                 </span>
                 <h2>{g.name} tools</h2>
-                <p>{g.description}</p>
+                <p>{g.description}{g.id === "accounts" && <> <Link href="/tools/ca-tools">Browse all CA tools →</Link></>}</p>
               </div>
               <div className="tk-count">
                 <b>{visible.length}</b>

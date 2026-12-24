@@ -34,3 +34,9 @@ test('GTA TDS-only government exclusion and confirmed exempt freight do not beco
 test('unrecognised decision categories cannot become an exclusion or positive RCM result',()=>{assert.throws(()=>einvoice({...ei,entity:'invented'}));assert.throws(()=>rcm({...r,category:'invented'}));assert.throws(()=>rcm({...r,category:'gta',gtaRecipient:'invented'}));});
 test('historical 30-day IRP rule starts 1 November 2023 at ≥₹100 crore',()=>{assert.equal(einvoice({...ei,date:'2023-11-01',turnover:'1000000000'}).reportBy,'2023-11-30');assert.equal(einvoice({...ei,date:'2023-10-31',turnover:'1000000000'}).reportBy,undefined);assert.equal(einvoice({...ei,date:'2025-03-31',turnover:'999999999.99'}).reportBy,undefined);});
 test('EWB calculation respects the documented 4,000 km input ceiling',()=>{assert.equal(eway({distance:'4000',kind:'regular',startedAt:'2026-10-28T00:00'}).days,20);assert.throws(()=>eway({distance:'4001',kind:'regular',startedAt:'2026-10-28T00:00'}));});
+test('EWB accepts a current IST journey but rejects future dates',()=>{
+  const now = new Date(Date.now()+330*60000).toISOString().slice(0,10);
+  const start = date => eway({ distance:'201',kind:'regular',startedAt:date+'T00:00' });
+  assert.equal(start(now).days,2);
+  assert.throws(()=>start('9999-12-31'));
+});

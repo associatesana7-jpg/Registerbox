@@ -208,7 +208,7 @@
   {"group":"Free tools","title":"Bank statement to excel","path":"/tools/bank-statement-to-excel","alias":""},
   {"group":"Free tools","title":"Invoice to excel","path":"/tools/invoice-to-excel","alias":""},
   {"group":"Free tools","title":"E invoice applicability checker","path":"/tools/e-invoice-applicability-checker","alias":""},
-  {"group":"Free tools","title":"E way bill calculator","path":"/tools/e-way-bill-calculator","alias":""},
+  {"group":"Free tools","title":"PIN to PIN distance & e-way bill validity","path":"/tools/e-way-bill-calculator","alias":"pincode,pin code,gst distance calculator,ewaybill distance,expiry"},
   {"group":"Free tools","title":"Place of supply finder","path":"/tools/place-of-supply-finder","alias":""},
   {"group":"Free tools","title":"Reverse charge checker","path":"/tools/reverse-charge-checker","alias":""},
   {"group":"Free tools","title":"Depreciation calculator","path":"/tools/depreciation-calculator","alias":""},

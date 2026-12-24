@@ -30,6 +30,10 @@ for (const row of [
 for(const guide of guides) add(guide.group,guide.title,'/services/'+guide.slug,guide.alias);
 const sitemap = read('public/sitemap.xml').replace(/ *<!-- service directory -->[\s\S]*?<!-- end service directory -->\n?/,'');
 for(const [,path] of sitemap.matchAll(/<loc>https:\/\/www\.registerbox\.in(\/tools\/[^<]+)<\/loc>/g)){
+  if (path === '/tools/e-way-bill-calculator') {
+    add('Free tools','PIN to PIN distance & e-way bill validity',path,'pincode,pin code,gst distance calculator,ewaybill distance,expiry');
+    continue;
+  }
   const title=path.slice(7).replace(/-/g,' ').replace(/\b(gst|pdf|tds|hsn|sac|jpg|png|gstin|ocr|emi)\b/g,m=>m.toUpperCase());
   add('Free tools',title[0].toUpperCase()+title.slice(1),path);
 }

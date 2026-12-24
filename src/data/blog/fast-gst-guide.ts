@@ -2,8 +2,9 @@ import type { BlogArticle } from './types';
 
 export const fastGstGuide: BlogArticle[] = [{
   slug: 'fast-gst-registration-three-hours',
-  title: 'Tatkal GST registration fees and instant GSTIN claims',
-  description: 'Ordinary GST registration has no government application fee. Compare optional preparation costs, urgent document checks and official processing times.',
+  title: 'Tatkal GST registration fees & processing time',
+  description: 'Can you get instant GST registration? Check the ₹0 government application fee, optional service charges and who qualifies for faster processing.',
+  modifiedAt: '2026-12-24',
   publishedAt: '2026-10-22',
   category: 'Registrations',
   serviceCategory: 'gst_registration',

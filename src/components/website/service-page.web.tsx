@@ -42,12 +42,12 @@ const readiness = [
 
 const localSearchContent: Record<string, { title: string; description: string }> = {
   llp: {
-    title: 'LLP Registration in Bangalore | Documents & Process | RegisterBox',
-    description: 'LLP registration help in Bengaluru: partners, FiLLiP, office documents and the LLP agreement. Speak to RegisterBox in New Thippasandra or Marathahalli.',
+    title: 'LLP Registration in Bangalore | Fees & Documents | RegisterBox',
+    description: 'Request a Bengaluru LLP registration quote. Check partner documents, office proof, FiLLiP filing and whether agreement costs and stamp duty are included.',
   },
   gst_registration: {
-    title: 'GST Registration Online in India | Fees & Documents | RegisterBox',
-    description: 'Get online GST registration assistance across India for ₹1,999. Compare self-filing and address proof. Track your application and request a follow-up.',
+    title: 'GST Registration in Bangalore & Online Across India | RegisterBox',
+    description: 'Get GST registration help in Bengaluru or online across India. Check address proof, compare the service fee with self-filing and track your application.',
   },
 };
 
@@ -77,7 +77,8 @@ export default function ServicePage({ slug }: { slug: string }) {
   const searchSummary: Record<string, [string, string]> = {
     proprietorship: ['GST for Proprietorships in India | Filing Plans | RegisterBox', 'Compare online GST registration and return filing plans for proprietors across India, from the introductory month to annual assistance.'],
     gst: ['GST Return Filing Online in India | GSTR-1 & GSTR-3B | RegisterBox', 'Compare GST return filing support across India. Get a quote for monthly or quarterly filing, compare annual support or check eligibility for free nil filing.'],
-    company: ['Private Limited Company Registration in Bengaluru | RegisterBox', 'Compare incorporation costs in Bangalore. See which director and registered office records to prepare and request a quote separate from Karnataka stamp duty.'],
+    company: ['Private Limited Company Registration Cost in Bangalore | RegisterBox', 'Compare incorporation costs in Bangalore. See which director and registered office records to prepare and request a quote separate from Karnataka stamp duty.'],
+    retail: ['Shop & Establishment Registration in Bangalore | RegisterBox', `Get help with Karnataka shop registration for ${price}. Prepare premises and employee details for e-Karmika. Government fees are separate.`],
     new: ['Starting a Business in Bengaluru | Registration Checklist | RegisterBox', 'Compare proprietorship, LLP and company options. Check GST, food and shop registrations for your activity and premises in Bengaluru.'],
     udyam: ['Free Udyam Registration Assistance | RegisterBox', 'Prepare your MSME details for free with RegisterBox. Complete verification yourself on the official Udyam portal. Both steps cost ₹0.'],
   };
@@ -171,6 +172,19 @@ export default function ServicePage({ slug }: { slug: string }) {
           </div>
         </section>
       )}
+      {service.category === 'retail' && <section className="rb-answer-recommendation">
+        <h2>New registration or an existing shop certificate?</h2>
+        <p>For a new Bengaluru premises, check the <Link href="/blog/shop-and-establishment-registration-process">Form A checklist and application steps</Link>. The RegisterBox fee covers preparation and coordination. Confirm the government fee on e-Karmika using your employee count.</p>
+        <p>Already applied? <Link href="/blog/shop-establishment-registration-karnataka">Check your application status or review renewal requirements</Link> before starting again.</p>
+      </section>}
+      {service.category === 'gst_registration' && <section className="rb-answer-recommendation">
+        <h2>What does GST registration cost in Bangalore?</h2>
+        <p>The RegisterBox preparation fee is {price}. The ordinary government application fee is ₹0. Compare <Link href="/blog/gst-registration-fees-bengaluru">what the Bengaluru quote includes</Link> or <Link href="/contact#bengaluru-branches">find our New Thippasandra and Marathahalli offices</Link>. Online support is available across India.</p>
+      </section>}
+      {['llp','company'].includes(service.category) && <section className="rb-answer-recommendation">
+        <h2>What should my {service.category === 'llp' ? 'LLP' : 'company'} registration quote include?</h2>
+        <p>Ask for separate amounts for preparation, digital signatures, MCA charges and Karnataka stamp duty. {service.category === 'llp' ? 'Check whether the quote covers drafting and filing your LLP agreement.' : 'Share your proposed capital and the number of directors who need new signatures.'} <Link href="/blog/llp-vs-private-limited-company-startup">Compare an LLP with a private limited company</Link>.</p>
+      </section>}
       <section className="rb-answer-recommendation" id="our-recommendation" aria-labelledby="recommendation-title"><h2 id="recommendation-title">Our recommendation</h2><p>{answer.recommendation}</p></section>
 
       <div className="rb-sx-confidence"><span><ServiceIcon name="check"/> {nationwide ? 'Online across India' : 'Bengaluru team'}</span><span><ServiceIcon name="check"/> Clear scope before work</span><span><ServiceIcon name="check"/> No guaranteed approvals</span></div>

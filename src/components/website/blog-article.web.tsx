@@ -16,6 +16,14 @@ import './blog.css';
 import './blog-answer-first.css';
 import './blog-watch.css';
 
+const udyamActions: Record<string, string[]> = {
+  en: ['Official MSME portal', 'Print or save PDF', 'Verify registration', 'Recover number', 'Register for free'],
+  hi: ['आधिकारिक MSME पोर्टल', 'प्रिंट या PDF सेव करें', 'पंजीकरण जाँचें', 'नंबर खोजें', 'मुफ्त पंजीकरण'],
+  kn: ['ಅಧಿಕೃತ MSME ಪೋರ್ಟಲ್', 'ಮುದ್ರಿಸಿ ಅಥವಾ PDF ಉಳಿಸಿ', 'ನೋಂದಣಿ ಪರಿಶೀಲಿಸಿ', 'ಸಂಖ್ಯೆ ಹುಡುಕಿ', 'ಉಚಿತ ನೋಂದಣಿ'],
+  ta: ['அதிகாரப்பூர்வ MSME தளம்', 'அச்சிட அல்லது PDF சேமிக்க', 'பதிவைச் சரிபார்க்க', 'எண்ணை மீட்க', 'இலவசப் பதிவு'],
+};
+const udyamPages = ['Udyam_Login.aspx', 'Udyam_Verify.aspx', 'ForgotRegNo.aspx', ''];
+
 export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string; locale?: BlogLocale }) {
   const article = localizedArticle(slug, locale);
   const language = blogLocale(locale);
@@ -27,6 +35,7 @@ export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string;
   </div>;
 
   const path = blogPath(locale, article.slug);
+  const serviceLink = publicServices.find(item => item.category === article.serviceCategory);
   const publishedAt = blogArticleDate(article);
   const modifiedAt = blogArticleModifiedDate(article);
   const dateLabel = new Intl.DateTimeFormat(language.hreflang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${publishedAt}T00:00:00Z`));
@@ -80,6 +89,13 @@ export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string;
         <h1>{article.title}</h1><p className="rbg-deck">{article.description}</p>
         <p className="rbg-byline">{blogUi(locale, 'by')} <Link href={'/blog/editorial-policy' as Href}>RegisterBox</Link> <span>·</span> <time dateTime={publishedAt}>{dateLabel}</time> <span>·</span> {blogReadMinutes(article)} {blogUi(locale, 'readMinutes')}</p>
         {modifiedAt !== publishedAt && <p className="rbg-byline">{blogUi(locale, 'updated')} <time dateTime={modifiedAt}>{modifiedLabel}</time></p>}
+        {slug === 'udyam-registration-fees-certificate-download' && <div className="rbg-answer rbg-quick-answer">
+          <strong>{udyamActions[locale][0]} · udyamregistration.gov.in</strong>
+          <nav className="rbg-quick-links" aria-label={udyamActions[locale][0]}>
+            {udyamPages.map((page, i) => <a key={page} href={`https://udyamregistration.gov.in/${page}`} target="_blank" rel="noopener noreferrer">{udyamActions[locale][i+1]} ↗</a>)}
+          </nav>
+          {locale === 'en' && <p>Have your number? Choose Print, verify the OTP on the government portal and select Save as PDF. <a href="#download">Get help with a missing OTP</a>. For a new application, <Link href="/services/udyam-registration">RegisterBox offers free preparation</Link>.</p>}
+        </div>}
         {signature && <div className="rbg-answer rbg-quick-answer">
           <p><strong>What can you price before getting a quote?</strong> If two directors each need a new <Link href="/services/digital-signature">individual signing certificate and token</Link>, the RegisterBox example is 2 × {blogPackagePrice(signature.amountPaise)} = {blogPackagePrice(2 * signature.amountPaise)} for signatures alone. Skip that cost if both already have suitable certificates.</p>
           <p>For the full setup cost, add applicable MCA charges, Karnataka stamp duty and the <Link href="/services/private-limited-company-registration">incorporation assistance quote</Link>. Check whether the quote already includes signatures before adding them.</p>
@@ -88,7 +104,13 @@ export default function BlogArticlePage({ slug, locale = 'en' }: { slug: string;
           <p><strong>What does Tatkal GST registration cost?</strong> The ordinary government application fee is ₹0. RegisterBox lists {blogPackagePrice(gst.amountPaise)} for <Link href="/services/gst-registration">GST registration assistance</Link>. This pays for preparation. It buys no priority with the tax authority. <Link href="/services/gst-registration#after-payment">See how to track your application and request a follow-up.</Link></p>
           <p>Instant GST registration is not guaranteed. Rules 9A and 14A provide faster routes for qualifying applications. The three-working-day period is separate from RegisterBox preparation time. Only the GST authority can issue your GSTIN. <a href="#official-fast-route">Check the official fast-track rules</a>.</p>
         </div>}
-        {answerFirst && <div className="rbg-answer rbg-quick-answer" id="quick-answer"><p>{article.intro[0]}</p><nav aria-label={blogUi(locale, 'onPage')} className="rbg-quick-links">{article.sections.slice(0, 3).map(section => <a key={section.id} href={`#${section.id}`}>{section.heading}</a>)}</nav></div>}
+        {answerFirst && <div className="rbg-answer rbg-quick-answer" id="quick-answer"><p>{article.intro[0]}</p><nav aria-label={blogUi(locale, 'onPage')} className="rbg-quick-links">{locale === 'en' && slug === 'shop-establishment-registration-karnataka' && <Link href="/blog/shop-and-establishment-registration-process">New registration guide →</Link>}
+            {locale === 'en' && slug === 'shop-and-establishment-registration-process' && <Link href="/blog/shop-establishment-registration-karnataka">Already applied? Login and certificate help →</Link>}
+            {article.sections.slice(0, 3).map(section => <a key={section.id} href={`#${section.id}`}>{section.heading}</a>)}</nav></div>}
+        {serviceLink && ['gst-registration-documents-and-address-proof', 'fssai-home-kitchen-cloud-kitchen', 'fssai-licence-cost-government-fees', 'shop-and-establishment-registration-process', 'shop-establishment-registration-karnataka', 'llp-vs-private-limited-company-startup', 'gstr-1-vs-gstr-3b'].includes(slug) &&
+          <nav className="rbg-quick-links" aria-label={blogUi(locale, 'serviceDetails')}>
+            <Link href={`/services/${serviceLink.slug}` as Href}>{locale === 'en' ? `${serviceLink.title} · fees and documents` : blogUi(locale, 'serviceDetails')} →</Link>
+          </nav>}
         {article.availabilityNote && <p className="rbg-availability" role="note"><strong>{blogUi(locale, 'available')}</strong> {article.availabilityNote}</p>}
         {!watchPage && <BlogActions article={article} compact locale={locale}/>}
       </header><BlogPricingLead article={article}/></div>

@@ -243,9 +243,9 @@ export const businessGuides: BlogArticle[] = [
   },
   {
     slug: 'shop-establishment-registration-karnataka',
-    title: 'Karnataka shop registration: login & certificate',
-    description: 'Check Karnataka shop registration applicability, documents, e-Karmika login, certificate status and renewal. Find the official portal and scoped assistance.',
-    modifiedAt: '2026-10-26',
+    title: 'e-Karmika login, status & shop certificate in Karnataka',
+    description: 'Open Karnataka’s official e-Karmika portal, track an existing shop application, check your certificate and check whether renewal applies.',
+    modifiedAt: '2026-12-24',
     reviewedAt: '2026-10-26',
     category: 'Registrations',
     serviceCategory: 'retail',
@@ -256,10 +256,31 @@ export const businessGuides: BlogArticle[] = [
     image: 'formation',
     imageAlt: 'Illustration of two founders planning at a desk with a storefront model and Bengaluru skyline',
     intro: [
-      'Karnataka shop and establishment registration concerns the establishment under State labour law. The Labour Department provides e-Karmika for online registration and later services. Check whether the requirements apply to your activity and premises; GST registration or company incorporation does not answer that question by itself.',
+      'Already applied? Open Karnataka’s e-Karmika portal and sign in with your existing account. Keep your acknowledgement handy, check for department queries and look for the certificate after approval. A payment receipt alone does not confirm approval.',
       'Use this guide for applicability, documents, an existing e-Karmika account, certificate checks and later changes in Karnataka, including Bengaluru. For a new application, our linked step-by-step online-process guide covers preparation through payment and the department’s decision.',
     ],
     sections: [
+      {
+        id: 'application',
+        heading: 'Sign in to an existing e-Karmika account',
+        paragraphs: [
+          'New applicants should follow the registration instructions on the official portal. Already registered online? The department tells existing users to reuse their username and password for renewals, amendments, closure and annual returns. Do not start a duplicate merely because a different person is handling the paperwork. Keep credentials and verification codes private.',
+          'The government registration fee depends on the employee band. Check the live portal’s fee information and the amount assessed for your application: its homepage and older downloadable manual display different figures. Ask the department to clarify a mismatch before paying. Any RegisterBox assistance fee is separate from the authority’s charge.',
+          'Check the final details, upload the requested records and pay through the official flow. Save the application acknowledgement and payment reference together. For a screen-by-screen preparation sequence, use our linked online-process guide.',
+        ],
+        sourceIds: ['ekarmika', 'ekarmika-sop'],
+        relatedSlugs: ['shop-and-establishment-registration-process'],
+      },
+      {
+        id: 'after-opening',
+        heading: 'Check status, save the certificate and review renewal',
+        paragraphs: [
+          'Open the application record in your account and check for a department query or decision. Once approved, open the issued certificate and save a PDF. If the certificate is missing, contact the department with your acknowledgement and payment reference. The procedure provides for an officer’s approval or rejection. A successful payment is only payment evidence, not proof of approval. Once the certificate is available, compare its business name and address with the application and keep a copy.',
+          'Use the existing official account for a later amendment or renewal. Check the issued certificate, applicable current rules and department instructions for your case; do not assume an old guide’s validity period or renewal charge still applies. Moving, opening a branch or changing the business should prompt a fresh review of what needs updating.',
+        ],
+        sourceIds: ['ekarmika', 'ekarmika-sop'],
+        relatedSlugs: ['shop-establishment-karnataka-fees-renewal', 'business-compliance-check-checklist', 'open-new-business-branch-gst'],
+      },
       {
         id: 'which-registration',
         heading: 'Where to apply, and who should check registration',
@@ -295,27 +316,6 @@ export const businessGuides: BlogArticle[] = [
           'Payment evidence required at the relevant stage.',
         ],
         sourceIds: ['ekarmika', 'ekarmika-sop'],
-      },
-      {
-        id: 'application',
-        heading: 'e-Karmika login, application and government fees',
-        paragraphs: [
-          'New applicants should follow the registration instructions on the official portal. Already registered online? The department tells existing users to reuse their username and password for renewals, amendments, closure and annual returns. Do not start a duplicate merely because a different person is handling the paperwork. Keep credentials and verification codes private.',
-          'The government registration fee depends on the employee band. Check the live portal’s fee information and the amount assessed for your application: its homepage and older downloadable manual display different figures. Ask the department to clarify a mismatch before paying. Any RegisterBox assistance fee is separate from the authority’s charge.',
-          'Check the final details, upload the requested records and pay through the official flow. Save the application acknowledgement and payment reference together. For a screen-by-screen preparation sequence, use our linked online-process guide.',
-        ],
-        sourceIds: ['ekarmika', 'ekarmika-sop'],
-        relatedSlugs: ['shop-and-establishment-registration-process'],
-      },
-      {
-        id: 'after-opening',
-        heading: 'Application status, certificate, amendment and renewal',
-        paragraphs: [
-          'After submission, check the application record through your official account and respond to any department query. The procedure provides for an officer’s approval or rejection. A successful payment is only payment evidence, not proof of approval. Once the certificate is available, compare its business name and address with the application and keep a copy.',
-          'Use the existing official account for a later amendment or renewal. Check the issued certificate, applicable current rules and department instructions for your case; do not assume an old guide’s validity period or renewal charge still applies. Moving, opening a branch or changing the business should prompt a fresh review of what needs updating.',
-        ],
-        sourceIds: ['ekarmika', 'ekarmika-sop'],
-        relatedSlugs: ['business-compliance-check-checklist', 'open-new-business-branch-gst'],
       },
       {
         id: 'prepare-for-help',

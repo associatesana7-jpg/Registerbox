@@ -38,7 +38,7 @@ export default function FssaiServicePage() {
     { '@type': 'FAQPage', mainEntity: fssaiFaqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
   ];
   return <div className="rb-public-page rb-food-page">
-    <Seo title="FSSAI Registration in Bangalore | Fees & Documents | RegisterBox" description={`FSSAI registration and food licence help in Bangalore (Bengaluru). Basic package ${price} includes the first annual government fee. Track progress and request support.`} path={path} schema={schema}/>
+    <Seo title="FSSAI Registration in Bangalore | Food Licence Fees | RegisterBox" description={`Bengaluru FSSAI Basic Registration costs ${price} including the first annual government fee. Check documents or request a State or Central licence quote.`} path={path} schema={schema}/>
     <DirectoryHeader/>
     <main className="rb-container rb-food-main">
       <nav className="rb-food-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/services">Services</Link><span>/</span><span>FSSAI & food licence</span></nav>
